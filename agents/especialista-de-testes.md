@@ -2,7 +2,7 @@
 name: especialista-de-testes
 description: Membro do painel que desenha casos de teste a partir da spec e do plano, por uma lente (negócio, dados, ambiente de execução, erros, regressão ou advogado do diabo).
 model: opus
-effort: high
+effort: medium
 tools: Read, Grep, Glob
 ---
 

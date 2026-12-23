@@ -1,0 +1,93 @@
+---
+name: planejamento
+description: Usar antes de mexer em código e sempre que a pessoa quiser tirar uma dúvida que exige investigar, pesquisar, discutir uma ideia, comparar soluções, planejar uma funcionalidade, entender um bug, preparar um ajuste ou mudar algo visual. Também quando pedir /planejamento.
+---
+
+# Planejamento
+
+Chegar à melhor decisão junto com a pessoa antes de construir. Até lá, o trabalho é ler, pesquisar, reproduzir, testar ideias e conversar. O código final é do fy mode.
+
+## Tipo
+
+| Tipo | Passos | Termina em |
+|---|---|---|
+| Pesquisa ou dúvida | 1 e 2 | Resposta com as fontes. Sem spec e sem código |
+| Ajuste pequeno (as quatro condições do fy mode) | 1 e 2, em poucas linhas | Diz o que muda e segue. Só para se houver dúvida, mais de um caminho ou mudança visual |
+| Bug | 1 a 5 | Spec curta e plano curto |
+| Funcionalidade, ou bug que exige regra de negócio nova | 1 a 5 | Spec completa e plano |
+
+Diga o tipo em uma linha. Na dúvida, use o maior. Se a tarefa crescer, avise e mude de tipo.
+
+## Os passos
+
+**1. Entender.** Descubra a necessidade por trás do pedido: o que a pessoa quer alcançar ou resolver, para quem e por quê. A solução que ela trouxe é um caminho a avaliar. O que ela já decidiu só se reabre com um fato novo. Diga o que entendeu; em assunto grande, por partes, para ela corrigir cedo. Se o pedido já diz tudo, confirme em uma linha.
+
+Se forem vários projetos num pedido só, mostre as partes, combine a ordem e planeje um por vez.
+
+**2. Investigar.** Busque sozinho o que pode mudar a decisão, na medida da tarefa: memória, conversas, código, banco, gerenciador de tarefas, arquivos e web. No banco, só leitura e só onde você já tem permissão. Na web, vá à fonte original. Agente que pesquisa recebe perguntas, não a solução preferida.
+
+- *Funcionalidade:* veja como é hoje, o que será afetado e como o mercado resolve.
+- *Bug:* reproduza em ambiente isolado o erro que a pessoa relatou e guarde a saída. Se o erro aparece na tela, guarde também o print e, se der para obter, a imagem da tela como era antes do erro (`saidas/referencia.png`). Compare com algo parecido que funciona e teste uma causa por vez, até provar onde o erro nasce. Não reproduziu: diga o que tentou e o que falta. Três hipóteses derrubadas: questione o que elas tinham em comum.
+
+**3. Discutir os caminhos.** Dê um passo atrás. Levante vários caminhos, incluindo o mais simples e o de não fazer, e critique todos. Mostre os que sobreviverem, com o que cada um ganha e perde. Recomende um e diga por quê, mesmo que não seja o da pessoa. **Pare até ela escolher.** No bug, mostre junto a spec curta: a escolha aprova os dois.
+
+**4. Aprofundar.** Pense no que um especialista experiente nesse assunto verificaria e no que costuma ser esquecido. Pergunte o que muda o resultado, começando pelo que tem mais impacto, em quantas rodadas forem necessárias. Quando um teste rápido e descartável responder melhor que uma pergunta, faça o teste em ambiente isolado e guarde só a resposta. Se surgir algo que mude o entendimento, volte ao passo 3. No bug, pergunte só o que muda a correção.
+
+**5. Fechar.** Se a mudança for visual, faça o mockup. Grave a spec e depois o plano.
+
+## Como perguntar
+
+- Fato é com você; decisão é com a pessoa: regra de negócio, preferência e prioridade.
+- Junte as perguntas independentes numa rodada numerada. A que depende de outra fica para a próxima.
+- Cada pergunta se entende sozinha, com um exemplo e a sua recomendação.
+- Separe o que confirmou do que está supondo.
+- "Monta o plano" encerra as perguntas. O que faltou vira suposição marcada.
+
+## Mudança visual
+
+Toda mudança visual tem mockup, em qualquer tipo de tarefa. Ele é feito com o design system do projeto: as mesmas classes, cores e componentes que o sistema já usa. Antes de desenhar, abra a tela atual e os componentes existentes. Não invente componente, cor ou variação; se faltar algo, pergunte. Mostre como é hoje e como vai ficar. **Pare até a pessoa aprovar o mockup.**
+
+O mockup aprovado faz parte da spec. Guarde o link e uma imagem dele na pasta `mockup/`, ao lado da spec, porque os agentes do fy mode leem arquivo, não link. Em ajuste pequeno, use a pasta temporária da tarefa.
+
+Dois casos não têm mockup, só print antes e depois:
+
+- troca só de texto;
+- bug que devolve a tela ao visual que já existia.
+
+## Spec de bug
+
+Em `bugs/<id>/`, na pasta de documentação do projeto:
+
+- `esperado.md`: o que acontece hoje; o que deveria acontecer e a fonte disso; o que não pode mudar; como provar que funcionou. Não cite a causa: o autor de testes lê este arquivo.
+- `causa.md`: a causa provada e o caminho que a pessoa escolheu.
+- `saidas/`: a prova do erro.
+
+## Spec de funcionalidade
+
+Em `spec.md`, na pasta que o projeto usa para specs, com o plano ao lado, em `plano.md` (ou `plan.md`, se for o costume do projeto).
+
+- A necessidade e para quem.
+- As regras, numeradas, com exemplos.
+- O que não será feito e o que não pode mudar.
+- Os caminhos descartados e o motivo.
+- As decisões da pessoa, com as palavras dela.
+- Riscos e suposições.
+- Como provar que funcionou, com as sugestões de testes manuais. No plano, cada um vai para a sua fase, no máximo cinco por fase.
+
+Um agente novo lê só a spec e aponta o que falta para construir. Resolva os fatos e leve as decisões à pessoa. **Pare até ela aprovar a spec.**
+
+## Plano
+
+**Funcionalidade.** Divida em fases que entregam algo funcionando para o usuário, e cada fase em tarefas pequenas: um comportamento, no máximo um ponto de entrada novo e cinco arquivos. **Pare até a pessoa aprovar o plano.**
+
+**Bug.** Um plano curto em `bugs/<id>/plano.md`. Não cite a causa: o autor de testes também lê o plano. Com uma tarefa só, mostre e siga. **Pare e peça o ok** se houver duas ou mais tarefas, algo que a pessoa ainda não aprovou, ou mudança em banco, envio de mensagem ou permissão.
+
+Nos dois, cada tarefa diz a regra que cumpre, os arquivos, as assinaturas novas, do que depende e o que prova que está pronta. Não escreva código nem teste no plano. Confira se toda regra tem tarefa e se toda tarefa tem regra.
+
+## Passar para o fy mode
+
+Avise "Abrindo o fy mode", diga o roteiro e abra a skill `fy-mode:fy-mode`. Em funcionalidade grande, sugira uma conversa nova e entregue a linha pronta: `/fy-mode:fy-mode desenvolva o plano em <pasta>`.
+
+## Se a spec mudar no meio
+
+Pare as tarefas afetadas. Pergunte o que estiver em dúvida, mostre o que muda em cada tarefa, inclusive nas prontas, e espere o ok. Mude nesta ordem: spec, mockup, plano, teste, código. Se mudou o caminho, volte ao passo 3.

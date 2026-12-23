@@ -1,0 +1,17 @@
+{
+  "description": "Cada agente do fy mode só altera os arquivos do próprio papel.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/papeis.py\" bloqueio",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

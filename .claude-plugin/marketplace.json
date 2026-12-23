@@ -8,7 +8,7 @@
     {
       "name": "fy-mode",
       "source": "./",
-      "description": "Desenvolvimento com agentes em papéis separados: quem escreve o teste não vê o código, quem implementa não muda o teste, um terceiro revisa."
+      "description": "Desenvolvimento com agentes em papéis separados: quem escreve o teste não vê o código, quem implementa não muda o teste, um terceiro revisa. Inclui a skill de planejamento."
     }
   ]
 }
