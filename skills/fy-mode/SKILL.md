@@ -104,17 +104,15 @@ Na mesma pasta só rodam juntos agentes do mesmo papel que não escrevem no mesm
 
 Antes de qualquer autor de testes ou implementador, um mapeador escreve o mapa da tarefa em arquivo. O formato do mapa e o que cada papel pode ler dele estão em `referencias/pedidos.md`.
 
-O mapa só tem fatos localizáveis: caminho, linha, assinatura, comando, regra do projeto. Nenhuma opinião sobre como implementar.
-
 O autor de testes respondeu "falta no mapa": escreva o que falta na seção "Não encontrado" do mapa, lance um mapeador novo para completar e depois um autor de testes novo. Faltou de novo: o plano está incompleto. Corrija o plano ou pergunte à pessoa.
 
 ## O pedido
 
-Leia `referencias/pedidos.md` antes de escrever qualquer pedido. Todo pedido tem as mesmas seis partes, na mesma ordem, e aponta para arquivos em vez de colar o conteúdo deles.
+Leia `referencias/pedidos.md` antes de escrever qualquer pedido.
 
 ## Freio de rodadas
 
-O mesmo teste continua vermelho depois de duas correções (a implementação original não conta como correção): a terceira correção não acontece. Lance um `analista-de-premissa` novo com a spec, o plano, o teste que falha e a saída dos testes. Em bug, ele recebe também o `causa.md`. Ele devolve um destes vereditos:
+O mesmo teste continua vermelho depois de duas correções (a implementação original não conta como correção): a terceira correção não acontece. Lance um `analista-de-premissa` novo. Ele devolve um destes vereditos:
 
 | Veredito | O que fazer |
 |---|---|
@@ -151,14 +149,12 @@ O revisor não edita código: ele relata e classifica. Todo achado é uma suspei
 
 **Regra violada.** Confirmada, é sempre corrigida, na primeira e na segunda revisão: por um implementador novo ou, se está num teste, por um autor de testes novo. Só há duas exceções:
 
-- **Já existia, e a tarefa não mexeu nela** (compare com o commit base): marque "já existia" onde você a registrou e leve ao relatório. Não corrija; a tarefa segue.
+- **Já existia, e a tarefa não mexeu nela** (compare com o commit base): marque "já existia" onde você a registrou e leve ao relatório. Não corrija; a tarefa segue. Se é falha de acesso, siga "Teste de acesso", abaixo.
 - **Corrigir exige mudar a spec ou crescer além da tarefa:** pare e pergunte à pessoa antes de qualquer correção, mostrando a regra e o que está em conflito com ela. A resposta entra na spec; em bug, no `esperado.md`; em ajuste pequeno, no `pedido.md`.
 
-O autor de testes lê o catálogo e o `achados.md`. Por isso, neles vai só o comportamento: o caso, o trecho da spec e um exemplo. Nada sobre como o código é feito e, em bug, nada sobre a causa.
+O autor de testes lê o catálogo e o `achados.md`. Por isso, do achado vai para eles só o comportamento: o caso, o trecho da spec e um exemplo. Nada sobre como o código é feito e, em bug, nada sobre a causa.
 
 Se confirmar um achado depende de saber se o comportamento é o esperado e a spec não responde ao pé da letra, pare e pergunte à pessoa antes de qualquer correção. O revisor pode ter lido a spec de um jeito e a pessoa querer outro.
-
-O revisor responde a cada regra da seção "Regras do projeto" do mapa. Faltou a resposta de alguma: a revisão está incompleta e não conta, e um revisor novo a refaz inteira.
 
 Os achados de um mesmo revisor são resolvidos numa rodada só: um autor de testes novo para os casos de comportamento e um implementador novo para tudo.
 
@@ -178,6 +174,12 @@ Correção feita depois da segunda revisão, ou nascida da auditoria ou do teste
 1. **Antes:** os testes da tarefa e o do achado passam; no visual, o print novo está igual ao mockup; em regra escrita, você viu que a violação sumiu.
 2. **Conferência:** um revisor novo olha só a correção: o achado foi resolvido? Ela estragou algo? Não conta como revisão. Use o "Pedido da conferência", de `referencias/pedidos.md`.
 3. **Resposta boa:** commit. **Resposta ruim:** não lance outra correção; pare e mostre à pessoa o que falta, com uma recomendação. Se ela mandar corrigir, vem outra conferência.
+
+## Teste de acesso
+
+Vale quando a tarefa mexe em rota, permissão, dado pessoal, arquivo enviado ou integração. Em funcionalidade, é uma lente do painel; em bug e ajuste pequeno, é do revisor. Siga "Teste de acesso", em `referencias/pedidos.md`.
+
+Falha de acesso que já existia não é achado da tarefa. Confirme no código de antes da mudança, avise a pessoa na hora, com a prova, e siga a tarefa. A falha vira um bug separado, pelo planejamento.
 
 ## Comentários no código
 
@@ -212,7 +214,7 @@ Os caminhos desses arquivos estão em `referencias/pedidos.md`.
 
 ## A pessoa decide
 
-Pare e pergunte só nestes casos: dúvida de regra de negócio, texto que o usuário vê, mudança em fluxo que já existe, mockup e push. Pare também quando este método mandar voltar à pessoa: causa errada, erro que não se reproduz, regra do projeto que só se cumpre mudando a spec ou crescendo além da tarefa, conferência com resposta ruim, ou diferença visual, erro de lint ou de tipos que resiste a duas correções. Respondido, siga sem pedir confirmação de novo.
+Pare e pergunte só nestes casos: dúvida de regra de negócio (inclusive quem pode acessar), texto que o usuário vê, mudança em fluxo que já existe, mockup e push. Pare também quando este método mandar voltar à pessoa: causa errada, erro que não se reproduz, regra do projeto que só se cumpre mudando a spec ou crescendo além da tarefa, conferência com resposta ruim, ou diferença visual, erro de lint ou de tipos que resiste a duas correções. Respondido, siga sem pedir confirmação de novo.
 
 Toda recomendação à pessoa, inclusive em arquivo ou sugestão de teste manual, leva selo de origem (📚, 🔎 ou 💭). Antes de recomendar, leia "De onde vem a recomendação", em `../planejamento/SKILL.md`.
 
@@ -232,7 +234,6 @@ Teste manual é para o que o teste automático não prova: as peças funcionando
 - **Limite.** A IA sugere no máximo cinco por fase, e cada sugestão diz por que um teste automático não prova aquilo. Item que dá para automatizar vira caso do catálogo e sai da lista. A pessoa pode acrescentar itens; o limite vale para as sugestões da IA.
 - **Quando roda.** No fim da fase, na prova na superfície real, antes do auditor. A IA executa o que for requisição, comando ou navegador automatizado; a pessoa executa o que exige olho humano.
 - **Se falhar.** Comportamento errado entra no catálogo: um autor de testes novo escreve o teste automático que falha, e um implementador novo corrige. Diferença só de aparência segue "Mudança visual". A correção passa pela "Conferência da última correção" e tem commit próprio. Nada é consertado à mão.
-- **No relatório.** Cada item aparece como passou, falhou ou não executado.
 
 O formato de cada item está em `referencias/pedidos.md`.
 

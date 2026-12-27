@@ -78,7 +78,7 @@ Tudo o que um agente precisa ler está em arquivo. Em funcionalidade, na pasta d
 
 | Arquivo | Conteúdo |
 |---|---|
-| `catalogo-testes.md` | Casos de teste essenciais por tarefa, escolhidos pelo coordenador. Os de dúvida e os que tratam do que o usuário vê passaram pela pessoa. Achado de comportamento entra aqui |
+| `catalogo-testes.md` | No começo, uma linha por fase: a lente "acesso e segurança" entrou ou não, e por quê. Depois, os casos de teste essenciais por tarefa, escolhidos pelo coordenador. Os de dúvida e os que tratam do que o usuário vê passaram pela pessoa. Achado de comportamento entra aqui |
 | `mapas/<id-da-tarefa>.md` | O mapa da tarefa |
 | `conformidade.md` | Regra escrita que o código violou, com `arquivo:linha`. O autor de testes não recebe |
 | `opinioes.md` | Achados de classe "opinião", para o auditor da fase |
@@ -113,6 +113,32 @@ Valem nos três roteiros. Quem roda é o coordenador, com os comandos do mapa, e
 5. **O mesmo erro continua depois de duas correções:** pare e mostre à pessoa. O analista de premissa não entra aqui.
 
 Se o mapa diz que o projeto não tem lint nem tipos, nada disso se aplica, e o commit não espera por eles. Se só um existe, rode esse. Não instale ferramenta por conta própria.
+
+## Teste de acesso
+
+Vale quando a tarefa mexe em rota (ou no código que atende a rota), permissão, dado pessoal, arquivo enviado ou integração. São quatro casos:
+
+1. quem não entrou no sistema;
+2. quem entrou sem permissão;
+3. quem é de outra organização ou conta;
+4. entrada maliciosa ou grande demais.
+
+**Em funcionalidade**, os quatro casos são da lente "acesso e segurança". Antes de montar o painel, veja se alguma tarefa da fase mexe em algo da lista acima. A lente entra só se houver. Entrando ou não, escreva uma linha no começo do `catalogo-testes.md`, antes dos casos: `Fase <n>: a lente "acesso e segurança" <entrou ou não entrou>, porque <motivo>`.
+
+**Em bug e ajuste pequeno**, não há painel. O revisor confere os quatro casos no código que a tarefa mudou e responde no formato de "Revisor", abaixo.
+
+**Falha que a mudança criou:** é achado de comportamento. Se a spec não fala daquele acesso, registre o que era recusado antes e passou a ser aceito.
+
+**Falha que já existia**, em qualquer roteiro:
+
+1. Confirme: abra o código de antes da mudança. Se ele recusava, a mudança criou a falha, e vale o parágrafo acima.
+2. Avise a pessoa na hora, sem esperar o relatório: o `arquivo:linha`, o caminho que leva à falha, que ela já existia e que será tratada como um bug separado.
+3. Não a ponha no catálogo, no `achados.md`, no `conformidade.md` nem na correção da tarefa. Ela vira um bug com pasta própria, pelo planejamento.
+4. A tarefa em andamento segue normalmente, sem esperar esse bug.
+
+Se corrigir a falha é o que a própria tarefa pede, ela não é um bug separado: é achado de comportamento.
+
+**A spec não diz quem pode acessar:** é dúvida para a pessoa, em qualquer momento, inclusive na revisão. Não suponha, nem pelo que o código já faz. A parte que depende da resposta espera, sem teste nem código novo e sem commit. A resposta entra na spec; em bug, no `esperado.md`; em ajuste pequeno, no `pedido.md`.
 
 ## Formato do teste manual
 
@@ -167,19 +193,19 @@ O que a tarefa cita e não foi localizado.
 
 **Regras do projeto.** Entra toda regra que trata de um tipo de coisa que a tarefa toca: migration, consulta ao banco, tarefa em segundo plano, rota, tela, log. Na dúvida, a regra entra. Regra sobre comentários no código entra sempre. Cada uma tem número, frase copiada, arquivo e seção. Regra de arquivo fora do git entra sem a frase e sem resumo dela, só com o caminho e a seção: o mapa pode ir para o repositório, e a regra pessoal não. Nesse caso basta um item por seção, e quem lê o mapa abre o arquivo e considera cada regra dela. Se nenhuma regra se aplica, escreva isso.
 
-O mapa só tem fatos localizáveis. Ponto de entrada novo que o plano não define com assinatura vai para "Não encontrado": o plano é corrigido antes de o autor de testes começar.
+O mapa só tem fatos localizáveis: caminho, linha, assinatura, comando, regra do projeto. Nenhuma opinião sobre como implementar. Ponto de entrada novo que o plano não define com assinatura vai para "Não encontrado": o plano é corrigido antes de o autor de testes começar.
 
 ## Formato da resposta por papel
 
 **Mapeador.** O caminho do mapa escrito e a lista do que ficou em "Não encontrado".
 
-**Especialista de testes.** Lista de casos de teste por tarefa, cada um com: o que se faz, o que se espera, um exemplo concreto. No fim, as dúvidas de spec.
+**Especialista de testes.** Lista de casos de teste por tarefa, cada um com: o que se faz, o que se espera, um exemplo concreto. Na lente "acesso e segurança", os quatro casos de "Teste de acesso", ou por que algum não se aplica. No fim, as dúvidas de spec.
 
 **Autor de testes.** Os arquivos de teste criados, a saída dos testes falhando e, por teste, a linha da spec que ele cobre. Ou "falta no mapa" e o quê.
 
 **Implementador.** Os arquivos alterados, a saída dos testes da tarefa e dos contratos vizinhos, e o que ele precisou procurar fora do mapa. Ou "teste contradiz a spec", com o teste e o trecho da spec.
 
-**Revisor.** Primeiro o veredito: aprovado ou não. Depois, uma linha para cada regra da seção "Regras do projeto" do mapa, pelo número: "cumpre" ou "viola", com `arquivo:linha`, ou "não se aplica", com o motivo. Regra sem resposta deixa a revisão incompleta. Depois cada achado com classe (comportamento, regra escrita, visual ou opinião), `arquivo:linha` e a evidência. O revisor roda os testes da tarefa e cola a saída.
+**Revisor.** Primeiro o veredito: aprovado ou não. Depois, uma linha para cada regra da seção "Regras do projeto" do mapa, pelo número: "cumpre" ou "viola", com `arquivo:linha`, ou "não se aplica", com o motivo. Em bug e ajuste pequeno, também uma linha para cada um dos quatro casos de "Teste de acesso": "recusa" ou "falha", com `arquivo:linha`, ou "não se aplica", com o motivo. Se a tarefa não mexe em nada da lista de lá, uma linha só: "Acesso: não se aplica", com o motivo. Regra ou caso sem resposta deixa a revisão incompleta: ela não conta, e um revisor novo a refaz inteira. Depois cada achado com classe (comportamento, regra escrita, visual ou opinião), `arquivo:linha` e a evidência. Separada dos achados, a falha de acesso que já existia, com `arquivo:linha` e o caminho que leva a ela. O revisor roda os testes da tarefa e cola a saída.
 
 **Revisor, na conferência.** Para cada achado, as duas respostas, com `arquivo:linha` e a evidência: o achado foi resolvido, sim ou não; a correção estragou algo, sim ou não, e o quê. Depois, a saída dos testes da tarefa. Sem lista de regras e sem achado fora da correção.
 

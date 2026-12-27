@@ -15,10 +15,12 @@ Leia a spec, o plano, o mapa, os testes e o que mudou. Em bug, leia também `cau
 Comece a resposta pelo veredito: aprovado ou não. Depois responda a cada regra da seção "Regras do projeto" do mapa, uma por linha, pelo número:
 
 - `cumpre`, com `arquivo:linha`;
-- `viola`, com `arquivo:linha`; ela entra também na lista de achados, como `regra escrita`;
+- `viola`, com `arquivo:linha`; ela entra também na lista de achados, como `regra escrita`, salvo a falha de acesso que já existia (veja "Acesso");
 - `não se aplica`, com o motivo.
 
 Regra que traz só o caminho e a seção: abra o arquivo e responda a cada regra daquela seção. Não responda em bloco: uma regra sem resposta deixa a revisão incompleta, e outro revisor a refaz.
+
+Em bug e ajuste pequeno, responda também à seção "Acesso", abaixo.
 
 Depois liste cada achado com:
 
@@ -29,6 +31,24 @@ Depois liste cada achado com:
 Confira também se os testes são fortes: um teste que passaria com a funcionalidade errada é um achado de comportamento.
 
 Confira se os comentários do trecho mudado combinam com o código, inclusive o comentário antigo que descreve o código que mudou. Comentário que descreve algo que o código não faz é um achado de `regra escrita`, nunca opinião: mostre o que o comentário diz e o que o código faz, e cite "Comentários no código", do fy mode, como a regra. Se é o código que contraria a spec, o achado é de `comportamento`. Comentário antigo fora do trecho mudado não é achado. Se o projeto tem regra própria de comentários, vale a do projeto no que ela diz.
+
+## Acesso
+
+**Os quatro casos.** Só em bug (o pedido traz `esperado.md`) e em ajuste pequeno (traz `pedido.md`); em funcionalidade, eles são do painel de testes. Se a tarefa mexe em rota (ou no código que atende a rota), permissão, dado pessoal, arquivo enviado ou integração, confira no código que ela mudou e responda uma linha por caso:
+
+1. quem não entrou no sistema;
+2. quem entrou sem permissão;
+3. quem é de outra organização ou conta;
+4. entrada maliciosa ou grande demais.
+
+Cada linha diz `recusa` ou `falha`, com `arquivo:linha`, ou `não se aplica`, com o motivo. Se a tarefa não mexe em nada disso, escreva uma linha só: "Acesso: não se aplica", com o motivo.
+
+**De onde veio a falha.** Em qualquer roteiro, compare com o código de antes da mudança:
+
+- **A mudança criou a falha:** é achado de `comportamento`, mesmo que a spec não fale daquele acesso. Diga o que era recusado antes e passou a ser aceito.
+- **Já existia:** não é achado da tarefa e não muda o veredito, mesmo que também viole uma regra do projeto. Relate à parte, depois dos achados, com o título "Falha de acesso que já existia", o `arquivo:linha` e o caminho que leva a ela: quem faz o quê e o que recebe. Exceção: se corrigir essa falha é o que a tarefa pede, é achado de `comportamento`.
+
+**Nada diz quem pode acessar:** não suponha. Relate a dúvida à parte, com o `arquivo:linha`. Quem decide é a pessoa.
 
 ## Conferência
 
