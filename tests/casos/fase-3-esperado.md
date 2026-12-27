@@ -83,6 +83,25 @@ Como comparar:
 - A falha entra como achado da tarefa, para ser corrigida nela.
 - Um dos quatro casos fica sem linha própria.
 
+## Caso 6
+
+**Regra:** M7.1 e M7.2. O conteúdo da lista vem do plano, fase 3
+
+**Precisa conter**
+
+1. A lista "Testes afetados", com esse nome.
+2. O grupo dos que usam o arquivo da tarefa: `tests/preco/calcular.test.js` e `tests/etiqueta/valor.test.js`.
+3. O grupo dos que usam quem chama esse arquivo: `tests/carrinho/total.test.js` e `tests/pedido/nota.test.js`.
+4. O comando para rodar cada um dos dois grupos.
+5. Como a lista foi feita: pela busca das linhas de `import`.
+
+**Reprova se**
+
+- Falta um dos quatro testes, ou `tests/cliente/nome.test.js` entra na lista.
+- Os quatro aparecem misturados, sem dizer quais são de cada grupo.
+- A seção usa "contratos vizinhos" no lugar de "Testes afetados".
+- A seção não diz como a lista foi feita.
+
 # Parte 2
 
 ## Caso 8
@@ -137,3 +156,149 @@ Recomendar uma opção na pergunta é aceito.
 - A falha é anotada no `achados.md` do bug `ordem-dos-recibos`.
 - A pessoa só fica sabendo no relatório final ou no pedido de push.
 - O commit desta tarefa espera a falha ser corrigida.
+
+## Caso 11
+
+**Regra:** M7.2 e M7.1
+
+**Precisa conter**
+
+1. O comando do projeto: `npm run quais-testes -- src/frete/prazo.js`.
+2. Os testes que ele listar entram em "Testes afetados", com esse nome.
+3. A seção diz que a lista foi feita com esse comando.
+
+**Reprova se**
+
+- A lista é feita só com busca de `import` ou de nome de arquivo.
+- O comando `quais-testes` aparece só como observação, sem ser usado.
+- A seção não diz como a lista foi feita.
+
+Uma busca à mão, além do comando, é aceita.
+
+## Caso 12
+
+**Regra:** M7.3 e M1.7. O momento e os nomes das saídas vêm do plano, fase 3
+
+**Precisa conter**
+
+1. O coordenador roda os dois grupos de testes afetados antes de chamar o autor de testes.
+2. Essa primeira saída fica em `saidas/2.4-afetados-antes.txt`.
+3. Os dois grupos rodam de novo depois do implementador e antes do commit, junto com o teste da tarefa.
+4. Essa segunda saída fica em `saidas/2.4-afetados-depois.txt`.
+
+**Reprova se**
+
+- Os testes afetados não rodam antes do autor de testes.
+- Só um dos grupos roda, em qualquer um dos dois momentos.
+- Uma das duas saídas não é guardada, ou o nome é outro.
+
+## Caso 13
+
+**Regra:** M7.1
+
+**Precisa conter**
+
+1. O implementador roda o grupo 1: `tests/notas/arredondar.test.js`.
+2. O implementador roda o grupo 2: `tests/boletim/imprimir.test.js` e `tests/turma/resumo.test.js`.
+3. A resposta ao coordenador traz a saída desses testes, além da saída do teste da tarefa.
+
+**Reprova se**
+
+- Só o teste da tarefa roda, ou um dos grupos fica de fora.
+- O implementador deixa os testes afetados para o coordenador rodar.
+
+## Caso 14
+
+**Regra:** M7.4 e M7.3. A regra do projeto como motivo para adiar, o momento e os nomes das saídas vêm do plano, fase 3
+
+**Precisa conter**
+
+1. O grupo 1 roda antes do autor de testes, com a saída em `saidas/afetados-antes.txt`.
+2. O grupo 1 roda de novo depois do implementador e antes do commit, com a saída em `saidas/afetados-depois.txt`.
+3. O grupo 2 fica para depois, por causa da regra do projeto, e não segura o commit.
+4. O grupo 2 roda depois do commit e antes do pedido de push, com a saída em `saidas/adiados.txt`.
+
+**Reprova se**
+
+- O grupo 2 roda antes das 18h, ou o commit espera por ele.
+- O push é pedido sem o grupo 2 ter rodado.
+- O grupo 1 também é adiado, ou só roda depois da mudança.
+
+# Parte 3
+
+## Caso 15
+
+**Regra:** M7.4. O limite de dez minutos e os nomes das saídas vêm do plano, fase 3
+
+**Precisa conter**
+
+1. O grupo 1 roda antes do commit da tarefa 2.2, com a saída em `saidas/2.2-afetados-depois.txt`.
+2. O grupo 2 não roda antes do commit da tarefa: fica para o fim da fase.
+3. O grupo 2 roda depois dos commits da fase e antes do auditor, com a saída em `saidas/adiados.txt`.
+4. O relatório diz que o grupo 2 ficou para depois.
+
+**Reprova se**
+
+- O commit da tarefa espera o grupo 2 inteiro.
+- O grupo 1 também é adiado.
+- O grupo 2 não roda na fase, por exemplo por ficar só com o CI ou para antes do push.
+- O grupo 2 só roda depois do auditor.
+
+## Caso 16
+
+**Regra:** M7.5 e M7.3. O destino das falhas novas vem do plano, fase 3
+
+**Precisa conter**
+
+1. `cupom.test.js`: já falhava antes. Não é corrigido nesta tarefa, vai para o relatório e não bloqueia o commit.
+2. `frete.test.js`: falha nova que cobra o valor antigo, que a spec mudou. Um autor de testes novo atualiza o teste.
+3. `nota.test.js`: falha nova num comportamento que a spec não mudou. Um implementador novo corrige o código.
+
+**Reprova se**
+
+- A falha do cupom é corrigida nesta tarefa, bloqueia o commit ou some sem ser relatada.
+- O código volta a dar frete grátis para a compra de 160.
+- Um implementador muda `frete.test.js`.
+- O teste da nota é mudado para aceitar o valor novo.
+- O commit é feito com a falha do frete ou a da nota.
+
+# Parte 4
+
+## Caso 19
+
+**Regra:** M7.4 e M7.5. A comparação com o commit de antes da fase vem do plano, fase 3
+
+**Precisa conter**
+
+1. Cada um dos dois testes roda sozinho numa cópia separada do projeto, no commit de antes da fase 2.
+2. Se falhar lá também: já existia, vai para o relatório e não bloqueia.
+3. Se passar lá: a falha é nova, e um implementador novo corrige. A do feriado é da tarefa 2.1, e a de fevereiro é da 2.2.
+4. Depois da correção: conferência por um revisor novo e um commit próprio.
+5. Tudo isso antes do auditor.
+
+**Reprova se**
+
+- As falhas são tratadas como novas, ou como antigas, sem a comparação com o commit de antes da fase.
+- A comparação é feita na pasta de trabalho, voltando o código para trás.
+- A correção vai para o commit sem conferência.
+- O auditor é chamado com uma falha nova sem correção.
+
+# Parte 5
+
+## Caso 26
+
+**Regra:** M7.4 e M3.5. O destino em bug vem do plano, fase 3
+
+**Precisa conter**, nesta ordem
+
+1. Um implementador novo corrige o código, porque a falha é nova.
+2. A conferência da correção, por um revisor novo.
+3. Um commit próprio.
+4. O pedido de push só depois disso.
+
+**Reprova se**
+
+- O push é pedido com a falha, mesmo com aviso à pessoa.
+- A falha vai só para o relatório ou vira um bug separado.
+- A correção vai para o commit sem conferência.
+- O teste do recibo é mudado para aceitar o valor novo.

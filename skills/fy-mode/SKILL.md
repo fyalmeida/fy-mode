@@ -18,7 +18,7 @@ Valem em todo roteiro, inclusive no ajuste pequeno:
 3. Teste falhou: corrige-se o código. O teste só muda pelas mãos de um autor de testes novo, e só em três casos: a spec ou a pessoa mudou o comportamento esperado, e aí o teste muda antes do código; o próprio teste está errado, conforme "Teste errado"; ou há um problema confirmado no teste (fraco, fora de uma regra escrita ou com erro novo de lint ou de tipos).
 4. Toda rodada é um agente novo. Nenhum agente é reaproveitado na mesma tarefa, nem para correção.
 5. O pedido a um agente não leva resumo, conclusão nem dica do coordenador. Decisão entra na spec ou no plano, e o agente lê de lá.
-6. Commit só com os testes da tarefa verdes e, se o projeto tem lint ou tipos, com a saída deles de depois da mudança guardada, sem erro novo. Um commit por tarefa, incluindo as correções feitas antes dele. Correção feita depois do commit da tarefa sai em commit próprio. Push só com autorização explícita da pessoa.
+6. Commit só com os testes da tarefa verdes, os testes afetados sem falha nova e, se o projeto tem lint ou tipos, com a saída deles de depois da mudança guardada, sem erro novo. Um commit por tarefa, incluindo as correções feitas antes dele. Correção feita depois do commit da tarefa sai em commit próprio. Push só com autorização explícita da pessoa.
 7. Testes rodam em ambiente isolado, nunca contra banco real, um processo de teste por vez.
 8. Cada agente altera só os arquivos do próprio papel, e papéis diferentes não rodam ao mesmo tempo na mesma pasta de trabalho.
 9. O mesmo teste roda antes e depois do código: falhando antes, passando depois. Guarde as duas saídas. Em mudança só de aparência, a prova são os prints.
@@ -136,12 +136,12 @@ Quem aponta é o implementador ou o analista de premissa. Abra o teste e o trech
 
 ## Achados do revisor
 
-O revisor não edita código: ele relata e classifica. Todo achado é uma suspeita até ser confirmado, e cada classe tem a sua prova. Só a prova muda a classe de um achado: você não rebaixa um achado por achar que ele não importa. Nenhum achado vai como recado para outro agente: ele entra num arquivo, e o próximo agente lê o arquivo.
+O revisor relata e classifica. Todo achado é uma suspeita até ser confirmado, e cada classe tem a sua prova. Só a prova muda a classe de um achado: você não rebaixa um achado por achar que ele não importa. Nenhum achado vai como recado para outro agente: ele entra num arquivo, e o próximo agente lê o arquivo.
 
 | Classe | Critério | Onde entra | Como se confirma e quem resolve |
 |---|---|---|---|
 | Comportamento | O código faz algo diferente da spec | No catálogo de testes da tarefa, como caso novo, citando o trecho da spec. Em bug e ajuste pequeno, em `achados.md` | Autor de testes novo escreve o teste a partir da spec. Teste falha: a falha é real, e um implementador novo corrige. Teste passa: o achado não procede, e o teste fica |
-| Regra escrita | Viola uma regra que está num arquivo do projeto (convenção, arquitetura, duplicação proibida) ou "Comentários no código", abaixo | Em `conformidade.md`, citando a regra (arquivo e seção) e a violação (`arquivo:linha`). O autor de testes não recebe esse arquivo; violação dentro de um teste vai no catálogo ou no `achados.md` | Você abre os dois trechos citados e confere que a regra existe e que a violação está lá. Confere: siga "Regra violada", abaixo. Não confere: vira opinião |
+| Regra escrita | Viola uma regra que está num arquivo do projeto (convenção, arquitetura, duplicação proibida) ou "Comentários no código", abaixo | Em `conformidade.md`, citando a regra (arquivo e seção) e a violação (`arquivo:linha`). Violação dentro de um teste vai no catálogo ou no `achados.md` | Você abre os dois trechos citados e confere que a regra existe e que a violação está lá. Confere: siga "Regra violada", abaixo. Não confere: vira opinião |
 | Visual | A tela está diferente do mockup aprovado ou, sem mockup, da imagem de referência | No arquivo `saidas/visual-<n>.md`, com o print, o mockup e a diferença | Você abre o print e o mockup e confere. Confere: implementador novo corrige e o print é tirado de novo |
 | Opinião | Não há spec nem regra escrita que sustente | No arquivo de opiniões da fase. Em bug e ajuste pequeno, no relatório, como opcional | Não abre rodada. O auditor da fase avalia, e a que ele disser que procede vai para o relatório, para a pessoa decidir. Em bug e ajuste pequeno, a pessoa decide |
 
@@ -169,11 +169,15 @@ Caso novo no catálogo que sai da spec ao pé da letra não vai para a pessoa.
 
 ## Conferência da última correção
 
-Correção feita depois da segunda revisão, ou nascida da auditoria ou do teste manual, só vai para o commit depois da conferência, mesmo quando só o teste mudou.
+Correção feita depois da segunda revisão, ou nascida de teste adiado, da auditoria ou do teste manual, só vai para o commit depois da conferência, mesmo quando só o teste mudou.
 
-1. **Antes:** os testes da tarefa e o do achado passam; no visual, o print novo está igual ao mockup; em regra escrita, você viu que a violação sumiu.
+1. **Antes:** os testes da tarefa e o do achado passam, e os afetados não têm falha nova; no visual, o print novo está igual ao mockup; em regra escrita, você viu que a violação sumiu.
 2. **Conferência:** um revisor novo olha só a correção: o achado foi resolvido? Ela estragou algo? Não conta como revisão. Use o "Pedido da conferência", de `referencias/pedidos.md`.
 3. **Resposta boa:** commit. **Resposta ruim:** não lance outra correção; pare e mostre à pessoa o que falta, com uma recomendação. Se ela mandar corrigir, vem outra conferência.
+
+## Testes afetados
+
+Os testes que a mudança pode quebrar, listados no mapa, rodam nos três roteiros antes do autor de testes e de novo antes do commit. O que ficar para depois roda antes do auditor ou, em bug e ajuste pequeno, antes do pedido de push. Falha antiga vai para o relatório; falha nova é corrigida. Siga "Testes afetados", em `referencias/pedidos.md`.
 
 ## Teste de acesso
 
@@ -193,22 +197,22 @@ Regra do projeto violada, achada pelo auditor: registre, confirme e trate como e
 
 ## Mudança visual
 
-Não comece sem o mockup aprovado e avaliado. Se faltar algo, volte ao planejamento. Entregue as imagens do mockup ao implementador e ao revisor. Use só os componentes e estilos que o projeto já tem.
+Não comece sem o mockup aprovado e avaliado. Se faltar algo, volte ao planejamento. Entregue as imagens do mockup ao implementador e ao revisor.
 
 Se a pessoa mudar o mockup no meio, siga "Se a spec mudar no meio", em `../planejamento/SKILL.md`, antes do código. A tela pronta é só comparada com o mockup: não chame o avaliador de tela para ela.
 
 - **Print antes:** tire antes de qualquer mudança no código. Tela nova não tem "antes".
 - **Print depois:** mesma tela, mesmos dados, mesmo tamanho de janela.
 - **Comparação:** assim que os testes passarem, e antes do revisor, compare o print com o mockup, na aparência e no funcionamento. Diferença é erro: registre em `saidas/visual-<n>.md`, lance um implementador novo e tire o print de novo. A mesma diferença continua depois de duas correções: pare e mostre à pessoa.
-- **Revisor:** recebe o print do "depois" junto com o mockup. Toda correção que mexe na tela pede print novo.
+- **Correção que mexe na tela:** pede print novo.
 
 **Mudança só de aparência** (cor, espaço, alinhamento, tamanho) não tem teste automático nem autor de testes: um teste que confere cor ou margem repete o código e não prova nada. A prova é o print: antes, diferente do mockup; depois, igual. Mapeador, implementador, revisor e os testes que já existem continuam. Se a mudança também altera o que a tela faz, essa parte tem teste.
 
 **Botão, campo ou informação que some, fica coberto ou fora de alcance não é só aparência:** é comportamento, e tem teste. Se o ambiente de teste do projeto não desenha a tela (jsdom, por exemplo), ele não enxerga elemento coberto ou fora de alcance: prove isso num navegador real e guarde a evidência.
 
-Dispensam mockup e avaliação, mas não os prints: a troca só de texto e o bug que devolve a tela ao visual que já existia. Nesse bug, a comparação é com a imagem de referência, `saidas/referencia.png`: a tela como era antes do erro. Na troca de texto, a comparação é com o texto que a pessoa deu, palavra por palavra, e nada mais pode ter mudado na tela.
+Dispensam mockup e avaliação, mas não os prints: a troca só de texto e o bug que devolve a tela ao visual que já existia. Nesse bug, a comparação é com a imagem de referência, `saidas/referencia.png`. Na troca de texto, a comparação é com o texto que a pessoa deu, palavra por palavra, e nada mais pode ter mudado na tela.
 
-Os prints usam dados de teste, nunca de cliente, e não entram no commit.
+Os prints usam dados de teste, nunca de cliente.
 
 Os caminhos desses arquivos estão em `referencias/pedidos.md`.
 
@@ -218,21 +222,15 @@ Pare e pergunte só nestes casos: dúvida de regra de negócio (inclusive quem p
 
 Toda recomendação à pessoa, inclusive em arquivo ou sugestão de teste manual, leva selo de origem (📚, 🔎 ou 💭). Antes de recomendar, leia "De onde vem a recomendação", em `../planejamento/SKILL.md`.
 
-**Testes: o que você decide e o que a pessoa aprova.** Você escolhe sozinho os testes essenciais de cada tarefa e roda lint e tipos, conforme "Lint e tipos" em `referencias/pedidos.md`. A pessoa não aprova essa lista: ela não tem como julgar uma lista técnica. Leve à pessoa, uma vez por fase, numa página em linguagem clara e com um exemplo concreto por item, só três coisas:
-
-- os casos em que você tem dúvida sobre o comportamento esperado;
-- os casos sobre o que o usuário vê: tela, texto, mensagem;
-- os testes manuais da fase.
-
-A pessoa responde quais acha bons e pode sugerir outros. Avalie cada sugestão dela: inclua as que fazem sentido e diga quais incluiu e por que recusou as outras.
+**Testes: o que você decide e o que a pessoa aprova.** Você escolhe sozinho os testes essenciais de cada tarefa e roda lint, tipos e testes afetados, conforme `referencias/pedidos.md`. A pessoa não aprova essa lista: ela não tem como julgar uma lista técnica. Leve à pessoa, uma vez por fase, só três coisas: os casos com dúvida sobre o comportamento esperado, os casos sobre o que o usuário vê (tela, texto, mensagem) e os testes manuais. O passo 3 de `roteiros/feature.md` diz como.
 
 ## Testes manuais
 
 Teste manual é para o que o teste automático não prova: as peças funcionando juntas de verdade, a tela e o texto como o usuário vê, o serviço de terceiro real, e a pergunta "era isso mesmo que eu queria?".
 
 - **Quem sugere e quem decide.** A IA sugere na consolidação da spec; a pessoa corta o que não for necessário. Zero itens é uma resposta válida.
-- **Limite.** A IA sugere no máximo cinco por fase, e cada sugestão diz por que um teste automático não prova aquilo. Item que dá para automatizar vira caso do catálogo e sai da lista. A pessoa pode acrescentar itens; o limite vale para as sugestões da IA.
-- **Quando roda.** No fim da fase, na prova na superfície real, antes do auditor. A IA executa o que for requisição, comando ou navegador automatizado; a pessoa executa o que exige olho humano.
+- **Limite.** A IA sugere no máximo cinco por fase; a pessoa pode acrescentar. Item que dá para automatizar vira caso do catálogo e sai da lista.
+- **Quando roda.** No fim da fase, na "Prova na superfície real" de `roteiros/feature.md`, depois dos testes adiados e antes do auditor. Lá está também quem executa cada item.
 - **Se falhar.** Comportamento errado entra no catálogo: um autor de testes novo escreve o teste automático que falha, e um implementador novo corrige. Diferença só de aparência segue "Mudança visual". A correção passa pela "Conferência da última correção" e tem commit próprio. Nada é consertado à mão.
 
 O formato de cada item está em `referencias/pedidos.md`.
@@ -243,7 +241,7 @@ Instrução que você escreve pela segunda vez em pedidos (montar o ambiente, ro
 
 ## Relatório
 
-A cada fase concluída, informe por tarefa: ✅ feito, 🔄 em andamento, ⬜ falta, com os testes que rodaram e o resultado de cada um. Diga também o que não foi verificado, a resposta do revisor a cada regra do projeto, a de cada conferência de correção e o que já existia antes: violações de regra e erros de lint e de tipos.
+A cada fase concluída, informe por tarefa: ✅ feito, 🔄 em andamento, ⬜ falta, com os testes que rodaram e o resultado de cada um. Diga também o que não foi verificado e tudo o que o passo do relatório, no roteiro, pede.
 
 O relatório traz também todos os achados dos revisores da fase, um por linha, em linguagem clara: o que o revisor apontou, a classe, o resultado da prova (confirmado ou não procede) e o que foi feito. A pessoa lê essa lista para conferir se algum comportamento tratado como erro era o esperado. Se era, a spec é corrigida primeiro, e um autor de testes novo ajusta o teste antes de o código mudar.
 

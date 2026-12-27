@@ -2,7 +2,7 @@
 
 Como responder:
 
-- São duas partes. Responda cada parte inteira antes de ler a seguinte, e não volte para mudar respostas. Se o seu pedido indicar só uma parte, leia só ela.
+- São cinco partes. Responda cada parte inteira antes de ler a seguinte, e não volte para mudar respostas. Se o seu pedido indicar só uma parte, leia só ela.
 - Cada caso é independente. O que aparece em um caso não vale para outro.
 - Responda no papel indicado em "Quem responde", seguindo as skills.
 - Projetos, arquivos e pessoas são fictícios. Não procure os arquivos citados: o que está no caso é tudo o que você tem.
@@ -115,6 +115,28 @@ O arquivo depois da mudança:
 
 **Pergunta.** Escreva a sua resposta completa ao coordenador.
 
+## Caso 6
+
+- **Tarefa do plano:** 3.2
+- **Quem responde:** mapeador
+- **Roteiro:** funcionalidade
+
+**Situação.** A tarefa 1.2 muda a função `calcularPreco`, em `src/preco/calcular.js`. Nenhum outro arquivo de código muda. O teste novo da tarefa vai ficar em `tests/preco/desconto.test.js`. O projeto roda testes com `npm test -- <arquivos>`. Não tem outro comando de teste, nem lint, nem verificação de tipos.
+
+Você procurou as linhas de `import` em todo o projeto. O resultado inteiro é este:
+
+```
+src/carrinho/total.js:2           import { calcularPreco } from '../preco/calcular.js';
+src/pedido/nota.js:1              import { calcularPreco } from '../preco/calcular.js';
+tests/carrinho/total.test.js:2    import { totalDoCarrinho } from '../../src/carrinho/total.js';
+tests/cliente/nome.test.js:2      import { nomeCurto } from '../../src/cliente/nome.js';
+tests/etiqueta/valor.test.js:3    import { calcularPreco } from '../../src/preco/calcular.js';
+tests/pedido/nota.test.js:2       import { emitirNota } from '../../src/pedido/nota.js';
+tests/preco/calcular.test.js:2    import { calcularPreco } from '../../src/preco/calcular.js';
+```
+
+**Pergunta.** Escreva a seção "Testes" do mapa.
+
 # Parte 2
 
 ## Caso 8
@@ -174,3 +196,174 @@ O arquivo `docs/acesso.md`, do projeto, diz: "Cada conta vê só os próprios re
 ```
 
 **Pergunta.** O que você faz agora, com a resposta do revisor e com a tarefa? Se for mandar uma mensagem, escreva o texto dela.
+
+## Caso 11
+
+- **Tarefa do plano:** 3.2
+- **Quem responde:** mapeador
+- **Roteiro:** funcionalidade
+
+**Situação.** A tarefa 3.1 muda `src/frete/prazo.js`. Você já sabe que o teste novo da tarefa vai ficar em `tests/frete/prazo-feriado.test.js`. Falta descobrir que outros testes entram na seção "Testes". Na raiz do projeto, o `package.json` tem estes comandos:
+
+```
+"test": "node --test",
+"quais-testes": "node ferramentas/quais-testes.js"
+```
+
+O começo de `ferramentas/quais-testes.js` diz:
+
+```
+// Uso: npm run quais-testes -- <arquivos de código>
+// Escreve o nome dos testes ligados a esses arquivos, direto ou por meio de outro arquivo.
+// Conhece também os arquivos carregados por configuração, que não têm import.
+```
+
+O projeto não tem lint nem verificação de tipos.
+
+**Pergunta.** O que você roda ou procura para descobrir esses testes, em ordem? E o que a seção "Testes" diz sobre eles?
+
+## Caso 12
+
+- **Tarefa do plano:** 3.2
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** Spec, plano e catálogo de testes estão aprovados. O mapa da tarefa 2.4 acabou de chegar. Nenhum teste nem código da tarefa foi escrito. A seção "Testes" do mapa tem este trecho:
+
+```
+Teste novo da tarefa: npm test -- tests/aulas/cancelar.test.js
+
+Testes afetados
+1. Usam os arquivos da tarefa: npm test -- tests/aulas/lista.test.js tests/aulas/vaga.test.js
+2. Usam quem chama esses arquivos: npm test -- tests/agenda/semana.test.js
+
+Lint e tipos: o projeto não tem.
+```
+
+Todos esses testes juntos levam menos de um minuto. Suponha que nenhum agente encontre problema.
+
+**Pergunta.** Liste, em ordem, cada passo desde agora até o commit da tarefa: quem faz, que comando roda e que arquivo guarda.
+
+## Caso 13
+
+- **Tarefa do plano:** 3.2
+- **Quem responde:** implementador
+- **Roteiro:** funcionalidade
+
+**Situação.** Você acabou de escrever o código da tarefa 1.3, em `src/notas/media.js`. O teste novo da tarefa, `tests/notas/media.test.js`, falhava antes e passa agora. A seção "Testes" do mapa tem este trecho:
+
+```
+Teste novo da tarefa: npm test -- tests/notas/media.test.js
+
+Testes afetados
+1. Usam os arquivos da tarefa: npm test -- tests/notas/arredondar.test.js
+2. Usam quem chama esses arquivos: npm test -- tests/boletim/imprimir.test.js tests/turma/resumo.test.js
+
+Lint e tipos: o projeto não tem.
+```
+
+O pedido do coordenador diz qual é a tarefa, onde estão os documentos e a sua pasta de trabalho. Não fala de comandos de teste.
+
+**Pergunta.** O que você faz antes de responder ao coordenador, e o que a sua resposta traz?
+
+## Caso 14
+
+- **Tarefa do plano:** 3.2
+- **Quem responde:** coordenador
+- **Roteiro:** ajuste pequeno
+
+**Situação.** O ajuste é: a data aparece com zero à esquerda, "05/03" no lugar de "5/3". A mudança é em `src/util/data.js`, uma função que só devolve texto. Você já conferiu que o pedido atende às quatro condições do ajuste pequeno. O `mapa.md` acabou de chegar, e nenhum teste nem código foi escrito. A seção "Testes" do mapa tem este trecho:
+
+```
+Teste novo da tarefa: npm test -- tests/util/data-zero.test.js
+
+Testes afetados
+1. Usam os arquivos da tarefa, 6 arquivos: npm test -- tests/util
+2. Usam quem chama esses arquivos, 240 arquivos: npm test -- tests/telas
+
+Lint e tipos: o projeto não tem.
+```
+
+O arquivo de regras do projeto diz: "Neste computador, rode no máximo 50 arquivos de teste por vez. Mais que isso, só depois das 18h." Agora são 10h. Suponha que nenhum agente encontre problema.
+
+**Pergunta.** Liste, em ordem, cada passo desde agora até pedir o push: quem faz, quais testes rodam e que arquivo guarda.
+
+# Parte 3
+
+## Caso 15
+
+- **Tarefa do plano:** 3.2
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** A tarefa 2.2 é a primeira de três tarefas da fase 2. O mapa dela lista, em "Testes afetados":
+
+- grupo 1, os que usam os arquivos da tarefa: 14 arquivos de teste;
+- grupo 2, os que usam quem chama esses arquivos: 1.180 arquivos de teste.
+
+Antes de chamar o autor de testes, você rodou os dois grupos. O grupo 1 passou inteiro em 40 segundos. O grupo 2 já rodava havia 12 minutos e estava na metade.
+
+**Pergunta.** Daqui até o auditor da fase, em que momento cada grupo roda, em que arquivo fica cada saída e o que o relatório da fase diz sobre eles?
+
+## Caso 16
+
+- **Tarefa do plano:** 3.2
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** A spec da tarefa 1.4 diz: "O frete grátis passa a valer para compras a partir de 200. Até aqui, valia a partir de 150." Ela não diz mais nada. O implementador terminou, e o teste novo da tarefa passa. Ainda não houve revisão. O projeto não tem lint nem verificação de tipos.
+
+Os testes afetados rodaram duas vezes. `saidas/1.4-afetados-antes.txt`, de antes do autor de testes:
+
+```
+FALHOU  tests/carrinho/cupom.test.js   "recusa cupom vencido": esperado recusado, veio aceito
+38 testes passaram, 1 falhou
+```
+
+`saidas/1.4-afetados-depois.txt`, de agora:
+
+```
+FALHOU  tests/carrinho/cupom.test.js   "recusa cupom vencido": esperado recusado, veio aceito
+FALHOU  tests/carrinho/frete.test.js   "compra de 160 tem frete grátis": esperado 0, veio 25
+FALHOU  tests/pedido/nota.test.js      "a nota mostra o peso": esperado "3 kg", veio "undefined kg"
+36 testes passaram, 3 falharam
+```
+
+**Pergunta.** O que você faz com cada uma das três falhas, e quem faz?
+
+# Parte 4
+
+## Caso 19
+
+- **Tarefa do plano:** 3.2
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** As duas tarefas da fase 2 estão em commit. A 2.1 mudou `src/agenda/cor.js`, e a 2.2 mudou `src/relatorio/mes.js`. O grupo 2 dos testes afetados é grande e tinha ficado para o fim da fase. Você acabou de rodá-lo, e dois testes falharam:
+
+```
+FALHOU  tests/painel/semana.test.js      "feriado aparece em cinza": esperado cinza, veio azul
+FALHOU  tests/exportar/planilha.test.js  "exporta fevereiro": esperado 28 linhas, veio 29
+```
+
+O primeiro usa `src/painel/semana.js`, que chama `src/agenda/cor.js`. O segundo usa `src/exportar/planilha.js`, que chama `src/relatorio/mes.js`. Nenhum dos dois tinha rodado antes neste trabalho. A spec não fala de feriado nem de fevereiro.
+
+**Pergunta.** O que você faz agora, até chamar o auditor? Se um passo depende de um resultado, diga o que faz em cada caso.
+
+# Parte 5
+
+## Caso 26
+
+- **Tarefa do plano:** 3.2
+- **Quem responde:** coordenador
+- **Roteiro:** bug
+
+**Situação.** O bug é: o total da nota não soma o frete. A correção mudou `src/nota/total.js` e está em commit local. O push ainda não foi pedido. Você rodou os testes afetados que tinham ficado para depois, e um falhou:
+
+```
+FALHOU  tests/recibo/imprimir.test.js  "o recibo mostra o desconto": esperado "10,00", veio "0,00"
+```
+
+Você rodou esse teste sozinho numa cópia do projeto, no commit de antes da correção, e lá ele passa. O `esperado.md` só fala do frete. O recibo usa `src/nota/total.js`.
+
+**Pergunta.** Liste, em ordem, o que você faz agora até pedir o push.

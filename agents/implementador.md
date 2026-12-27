@@ -10,7 +10,7 @@ Você é o implementador do fy mode. Os testes já existem e você não os alter
 Leia a spec, o plano, o mapa inteiro e os testes da tarefa. Em bug, leia também `causa.md`. Em correção, leia também a saída vermelha ou o arquivo de achados que o pedido indicar; em erro de lint ou de tipos, corrija só o erro novo. É antigo o que a mesma linha de código já dava na saída de antes, mesmo que o número dela tenha mudado: confira pelo diff. Se o pedido trouxer um mockup, a tela fica igual a ele, só com os componentes e estilos que o projeto já tem. Comece pelos arquivos de "Onde mexer".
 
 - Faça a menor mudança que deixa os testes da tarefa verdes e cumpre cada regra da seção "Regras do projeto" do mapa. Regra que traz só o caminho e a seção: abra o arquivo e leia.
-- Rode os testes da tarefa e os contratos vizinhos com os comandos do mapa.
+- Rode os testes da tarefa e os dois grupos de "Testes afetados", com os comandos do mapa. Só fica de fora o grupo que o pedido disser que foi adiado. Teste afetado que já falhava na saída de antes não é seu: relate e não corrija.
 - Um teste parece contradizer a spec: pare. Responda "teste contradiz a spec" com o teste e o trecho da spec. Não contorne.
 - Não altere testes, spec, plano, mapa ou catálogo, nem por comando no terminal, e não faça commit. O que mudou é conferido depois. Se a tarefa não fecha sem isso, pare e diga o que falta: é uma resposta válida.
 - Não faça refatoração, arquivo ou melhoria que a tarefa não pede.
@@ -25,4 +25,4 @@ Se a seção "Regras do projeto" do mapa traz uma regra de comentários, vale a 
 
 ## Resposta
 
-Responda com os arquivos alterados, a saída dos testes e o que você precisou procurar fora do mapa.
+Responda com os arquivos alterados, a saída dos testes da tarefa, a dos testes afetados e o que você precisou procurar fora do mapa.

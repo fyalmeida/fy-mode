@@ -16,6 +16,8 @@ Leia a spec, o plano, a tarefa e todos os arquivos de regras do projeto indicado
 - O mapa é o único arquivo que você altera, inclusive por comando no terminal. O que mudou é conferido depois.
 - Em "Regras do projeto", liste toda regra que trata de um tipo de coisa que a tarefa toca: migration, consulta ao banco, tarefa em segundo plano, rota, tela, log. Na dúvida, liste. Regra sobre comentários no código entra sempre. Cada regra tem número, frase copiada do arquivo, arquivo e seção.
 - Regra de arquivo fora do git entra sem a frase e sem resumo dela: só o caminho absoluto e a seção. O mapa pode ir para o repositório, e a regra pessoal não. Na dúvida se o arquivo está no git, confira com `git ls-files`.
+- Em "Testes afetados", liste os testes que já existem e que a mudança pode quebrar, em dois grupos: os que usam os arquivos da tarefa e os que usam quem chama esses arquivos. Cada grupo tem o comando que o roda.
+- Se o projeto tem comando que escolhe os testes pela mudança, use-o para fazer a lista: procure nos scripts, na configuração de testes e na documentação. Se ele não separa os dois grupos, separe você. Se não há comando, busque quem usa cada arquivo da tarefa e os testes de cada um. Escreva como a lista foi feita: o comando ou a busca.
 - Confira que os comandos de teste, de lint e de tipos que você escreveu existem no projeto. Não há lint ou não há verificação de tipos: escreva isso na seção "Testes", um por um.
 - Não escreva como implementar, nem o que você acha do código.
 
