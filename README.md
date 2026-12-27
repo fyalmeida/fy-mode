@@ -48,37 +48,32 @@ Para atualizar uma instalação que já existe:
 
 **Publicação**
 
-- **Teste manual pendente.** O que não rodou aparece antes do push, com o risco, e você decide.
+- **Teste manual pendente.** O que não rodou aparece antes do push, com o risco, e você decide. O aceite vale só para aquele ambiente. Se mudar o código que o teste usa, ele é repetido.
 - **PRs ligadas.** PRs do mesmo trabalho em repositórios diferentes levam o link uma da outra e a ordem de subida.
 
 ## O jeito de trabalhar
 
-O fy mode nasceu de uma rotina de sete passos. Os quatro primeiros são conversa entre a pessoa e a IA. Nos três últimos, os agentes testam, escrevem o código e revisam, e é ali que o fy mode entra.
+O fy mode nasceu de uma rotina de sete passos. Os quatro primeiros são conversa entre a pessoa e a IA. Nos três últimos, os agentes testam, escrevem o código e revisam: é ali que o fy mode entra.
 
 | Passo | O que acontece | Quem decide |
 |---|---|---|
 | 1. Discutir | O pedido é entendido, investigado e discutido com a IA até ficar claro. Mudança visual tem mockup aprovado pela pessoa e, depois, avaliado por agentes | A pessoa |
 | 2. Criar a spec | A IA escreve a especificação do que será feito | A IA propõe |
-| 3. Consolidar a spec | A pessoa lê, discute e a spec fecha. O que for decidido entra na spec. A IA sugere os testes manuais e a pessoa corta o que não for necessário | A pessoa |
+| 3. Consolidar a spec | A pessoa lê, discute e a spec fecha. O que for decidido entra na spec. Os testes manuais também são combinados aqui | A pessoa |
 | 4. Criar o plano | A IA quebra a spec consolidada em tarefas pequenas | A IA propõe, a pessoa aprova |
 | 5. Desenvolver | **fy mode:** um agente escreve o código guiado pelos testes | Agentes |
-| 6. Testar | **fy mode:** a IA escolhe sozinha os testes essenciais e roda as verificações automáticas: lint, tipos e os testes que a mudança pode quebrar. A pessoa só vê o que a IA tem dúvida, o que é exibido para o usuário e os testes manuais. Depois, agentes sem contexto escrevem o código dos testes | A IA escolhe; a pessoa decide dúvidas e o que o usuário vê |
-| 7. Revisar | **fy mode:** um agente novo revisa cada tarefa e responde às regras do projeto uma por uma. Cada achado passa por uma prova antes de virar correção, e a última correção é conferida por outro agente. No fim da fase vêm os testes manuais e a auditoria. Quando a spec não responde se aquilo é um erro, a pessoa decide antes da correção. O resto ela confere no relatório | Agentes sugerem e provam; a pessoa decide a dúvida e confere |
+| 6. Testar | **fy mode:** a IA escolhe sozinha os testes essenciais e roda as verificações automáticas: lint, tipos e os testes que a mudança pode quebrar. A pessoa só vê o que a IA tem dúvida, o que é exibido para o usuário e os testes manuais. Depois, agentes sem contexto escrevem os testes | A IA escolhe; a pessoa decide dúvidas e o que o usuário vê |
+| 7. Revisar | **fy mode:** um agente novo revisa cada tarefa e responde às regras do projeto uma por uma. Cada achado passa por uma prova antes de virar correção, e a última correção é conferida por outro agente. No fim da fase vêm os testes manuais, repetidos se a parte que eles testam mudar, e a auditoria. Quando a spec não responde se aquilo é um erro, a pessoa decide antes da correção. O resto ela confere no relatório | Agentes sugerem e provam; a pessoa decide a dúvida e confere |
 
-A revisão não tem a palavra final. O revisor é uma IA e pode falhar: ele pode apontar como erro um comportamento que era exatamente o que você queria. Leia as sugestões e os erros que ele diz ter encontrado e confira, um por um, se aquele comportamento é esperado ou não.
+A revisão não tem a palavra final. O revisor é uma IA e pode falhar: ele pode apontar como erro um comportamento que era o que você queria. Confira cada achado no relatório (ideia 7).
 
-A pessoa não aprova lista técnica de testes, porque não tem como julgá-la. A IA decide os testes essenciais e leva à pessoa só o que depende dela: os casos em que há dúvida sobre o comportamento esperado e os que tratam do que o usuário vê. A pessoa responde quais acha bons e pode sugerir outros, e a IA confere se cada sugestão faz sentido antes de incluir.
+A pessoa não aprova lista técnica de testes, porque não tem como julgá-la. Dos testes que a IA leva a ela, a pessoa responde quais acha bons e pode sugerir outros, e a IA confere se cada sugestão faz sentido antes de incluir.
 
-Dentro do fy mode a ordem dos passos 5 e 6 se inverte: **o teste é escrito antes do código**. Na rotina eles aparecem como "desenvolver" e "testar" porque é assim que a pessoa pede; quem garante a ordem certa é o método.
+Dentro do fy mode a ordem dos passos 5 e 6 se inverte: **o teste é escrito antes do código**. A rotina segue a ordem em que a pessoa pede; quem garante a ordem certa é o método.
 
 ### Quem conduz cada parte
 
-| Passos | Quem conduz | O que faz |
-|---|---|---|
-| 1 a 4 | Skill `planejamento` | Entende, investiga, discute os caminhos, aprofunda e fecha a spec e o plano |
-| 5 a 7 | Skill `fy-mode` | Testes, código e revisão, com os papéis separados |
-
-As duas vêm neste plugin. A `planejamento` também serve sozinha, para tirar dúvida, pesquisar ou discutir uma ideia sem mexer em código. O tamanho do processo acompanha o tamanho da tarefa:
+Os passos 1 a 4 são da skill `planejamento`; os passos 5 a 7, da skill `fy-mode`. As duas vêm neste plugin. A `planejamento` também serve sozinha, para tirar dúvida, pesquisar ou discutir uma ideia sem mexer em código. O tamanho do processo acompanha o tamanho da tarefa:
 
 | Tarefa | O que o planejamento entrega |
 |---|---|
@@ -87,9 +82,7 @@ As duas vêm neste plugin. A `planejamento` também serve sozinha, para tirar d�
 | Bug | Erro reproduzido, causa provada, caminho escolhido pela pessoa, spec curta e plano curto |
 | Funcionalidade | Caminhos comparados, spec completa e plano |
 
-Mudança visual tem também o mockup aprovado e avaliado.
-
-**A discussão acontece duas vezes, de propósito.** A primeira é antes de existir qualquer texto, até a ideia ficar clara. A segunda é com a spec escrita: no papel aparecem os buracos, as contradições e o que cada um tinha entendido diferente. Só depois dela a spec é considerada fechada, e o plano é feito em cima dela.
+**A discussão acontece duas vezes, de propósito.** A primeira é antes de existir qualquer texto, até a ideia ficar clara. A segunda é com a spec escrita: no papel aparecem os buracos, as contradições e o que cada um tinha entendido diferente.
 
 **Se você usa outro conjunto de skills que também escreve código e revisa**, como o [Superpowers](https://github.com/obra/superpowers), escolha quem vale em cada parte e deixe escrito no arquivo de instruções do projeto (o `CLAUDE.md`, no Claude Code), por exemplo:
 
@@ -116,7 +109,7 @@ São cinco passos. A IA só segue sozinha quando não há nada para a pessoa dec
 | 4. Aprofundar | Pergunta o que muda o resultado, em rodadas. Quando um teste rápido responde melhor que uma pergunta, faz o teste | Até a pessoa responder |
 | 5. Fechar | Se a mudança for visual, faz primeiro o mockup, ajusta o que a pessoa pedir e, com a aprovação dela, chama a [avaliação](#mudança-visual). Depois escreve a spec e o plano | Até a pessoa aprovar o mockup, decidir sobre o que a avaliação achou e aprovar a spec e o plano. Em bug com uma tarefa só, já combinada e sem mexer em banco, envio de mensagem ou permissão, o plano é mostrado e segue |
 
-Nem toda tarefa passa pelos cinco. Pesquisa e dúvida terminam no passo 2, com a resposta e as fontes. Ajuste pequeno também usa só os dois primeiros, em poucas linhas, mais o mockup se for visual. Bug e funcionalidade passam por todos. No bug, a spec e o plano são curtos, e a spec é aprovada junto com o caminho, no passo 3.
+Nem toda tarefa passa pelos cinco. Pesquisa e dúvida terminam no passo 2. Ajuste pequeno também usa só os dois primeiros, mais o mockup se for visual. Bug e funcionalidade passam por todos. No bug, a spec é aprovada junto com o caminho, no passo 3.
 
 **Exemplo.** A pessoa pede: "coloque um botão para reenviar a mensagem".
 
@@ -137,8 +130,6 @@ Nem toda tarefa passa pelos cinco. Pesquisa e dúvida terminam no passo 2, com a
 - **O plano não traz código nem teste.** Quem escreve o teste é outro agente, que não pode ter visto a resposta. Em bug, a causa fica num arquivo que esse agente não lê.
 
 ### Com base em quê
-
-Ela junta a rotina do autor com ideias de outros métodos.
 
 | Ideia | De onde veio |
 |---|---|
@@ -164,13 +155,13 @@ Cada ideia abaixo traz o termo técnico, como ela funciona no fy mode, de onde v
 
 ### 1. Contexto acumulado do agente
 
-**O que é.** Um agente não tem memória barata. A cada passo (cada leitura de arquivo, cada comando) ele recebe de novo toda a conversa que já acumulou: o pedido, os arquivos lidos, as saídas dos comandos. Isso é a janela de contexto. O custo de um passo cresce com o tamanho do que veio antes, então o passo 80 custa muito mais que o passo 10.
+**O que é.** Um agente não tem memória barata. A cada passo (cada leitura de arquivo, cada comando) ele recebe de novo toda a conversa que já acumulou. Isso é a janela de contexto. Por isso, o passo 80 custa muito mais que o passo 10.
 
 **Como funciona no fy mode.** As tarefas do plano são pequenas (um comportamento por tarefa), e toda rodada usa um agente novo, que começa de contexto vazio, em vez de um agente só que vai acumulando.
 
 **De onde veio.** A regra de agente novo a cada rodada já era da rotina do autor e também é o padrão do pstack ("fresh subagents by default"). O guia de custo da Anthropic recomenda subagentes para passos volumosos pelo mesmo motivo.
 
-**Explicação pra macaco.** Regra maluca da floresta: a cada viagem, o macaco leva nas costas todas as bananas das viagens anteriores. Na viagem 1 ele carrega 1 banana. Na viagem 10, carrega 10 e cansa. Na viagem 80, carrega 80, e cada viagem custa uma fortuna de esforço.
+**Explicação pra macaco.** Regra maluca da floresta: a cada viagem, o macaco leva nas costas todas as bananas das viagens anteriores. Na viagem 1 ele carrega 1 banana; na 10, carrega 10 e cansa; na 80, carrega 80.
 
 | Quem busca as 80 bananas | Bananas carregadas no total |
 |---|---|
@@ -195,7 +186,7 @@ Os pedidos seguintes apontam para esse arquivo, e cada agente lê só as seçõe
 
 **De onde veio.** A forma do pedido vem do pstack, que manda delegar "com escopo específico: caminhos de arquivo, formato dos dados e critério de sucesso" e passar ponteiros para arquivos em vez de colar conteúdo. A lista de regras vem de observação de uso: regra fora do git não chegava aos agentes.
 
-**Explicação pra macaco.** Mande um macaco para uma floresta que ele não conhece e ele gasta a maior parte das viagens só descobrindo onde ficam as bananeiras. Antes de qualquer macaco sair, um macaco batedor desenha o mapa: onde estão as bananeiras, por qual trilha se chega, como se confere a banana.
+**Explicação pra macaco.** Mande um macaco para uma floresta que ele não conhece e ele gasta a maior parte das viagens só descobrindo onde ficam as bananeiras. Antes, um macaco batedor desenha o mapa: onde estão as bananeiras, por qual trilha se chega, como se confere a banana.
 
 ### 3. Separação de papéis e verificação independente
 
@@ -203,7 +194,7 @@ Os pedidos seguintes apontam para esse arquivo, e cada agente lê só as seçõe
 
 **Como funciona no fy mode.** São oito papéis. Os três centrais são sempre agentes novos em cada tarefa e não compartilham contexto. O autor de testes escreve a partir da spec e não vê o código. O implementador recebe os testes prontos e não pode alterá-los. O revisor não viu a implementação nascer e não edita código: só relata o que encontrou. Um bloqueio recusa a edição fora do papel, e uma conferência depois de cada agente mostra o que foi alterado pelo terminal. Isso pega descuido, não quem esconde a mudança de propósito, e tem pontos cegos: arquivo ignorado pelo git, submódulo, repositório dentro do projeto e pasta temporária, entre outros listados na skill. No fim da fase, em funcionalidade, um auditor que não participou de nenhuma tarefa confere tudo contra a spec.
 
-A separação vale também para a tela. O avaliador de tela olha o mockup já aprovado sem receber explicação do que cada coisa faz: quem já sabe a resposta não testa a clareza. Completam os oito o mapeador (ideia 2), o especialista em casos de teste e o analista de premissa (ideia 6).
+O avaliador de tela olha o mockup já aprovado sem receber explicação do que cada coisa faz: quem já sabe a resposta não testa a clareza. Completam os oito o mapeador (ideia 2), o especialista em casos de teste e o analista de premissa (ideia 6).
 
 **De onde veio.** Da rotina do autor, que já trabalhava com "agentes sem contexto" antes deste plugin. O Superpowers usa um desenho próximo (um subagente novo por tarefa e revisão por outro agente).
 
@@ -213,7 +204,7 @@ A separação vale também para a tela. O avaliador de tela olha o mockup já ap
 
 **O que é.** Desenvolvimento guiado por testes, ou TDD (*test-driven development*): primeiro se escreve o teste e se vê ele falhar (vermelho), depois se escreve o código que o faz passar (verde). Ver o teste falhar antes é o que prova que ele testa alguma coisa.
 
-**Como funciona no fy mode.** O teste é escrito a partir da spec, antes do código, e o coordenador roda e confere que ele falha pelo motivo certo. O mesmo teste roda de novo depois do código, e as duas saídas vão para a PR. Teste que falha não é alterado para passar: corrige-se o código. O teste só muda pelas mãos de um autor novo: quando a spec ou a pessoa muda o comportamento esperado, quando o próprio teste contradiz a spec ou usa algo que não existe, ou quando se confirma um problema nele (é fraco, viola uma regra escrita ou tem erro novo de lint ou de tipos). Mudança só de aparência (cor, espaço) não tem teste automático: a prova é o print comparado com o mockup. Botão que some ou fica fora de alcance não é só aparência, e tem teste.
+**Como funciona no fy mode.** O teste é escrito a partir da spec, antes do código, e o coordenador confere que ele falha pelo motivo certo. O teste roda de novo depois do código. Só em cinco casos, como achado de revisor, o código já existe e o teste pode passar de primeira. Teste que falha não é alterado para passar: corrige-se o código. O teste só muda pelas mãos de um autor novo: quando a spec ou a pessoa muda o comportamento esperado, quando o próprio teste contradiz a spec ou usa algo que não existe, ou quando se confirma um problema nele (é fraco, viola uma regra escrita ou tem erro novo de lint ou de tipos). Mudança só de aparência (cor, espaço) não tem teste automático: a prova é o print. Botão que some ou fica fora de alcance não é só aparência, e tem teste.
 
 **Testes afetados.** São os testes que já existiam e que a mudança pode quebrar: os que usam os arquivos da tarefa e os que usam quem chama esses arquivos. Eles rodam antes da mudança e de novo antes do commit, junto com lint e tipos. Só conta falha nova; a que já existia vai para o relatório.
 
@@ -223,7 +214,7 @@ O limite é de dez minutos, ou o que o projeto definir. Passou dele, a IA tenta 
 
 **Erros de propósito.** Em código que grava, apaga, envia mensagem ou mexe em permissão, o revisor propõe até três trocas, como `idade > 18` virar `idade >= 18`. O coordenador aplica uma por vez, numa cópia do projeto, e roda os testes. O teste falhou numa verificação de comportamento: ele percebeu o erro e está provado. Falha de sintaxe ou de ambiente não prova nada e descarta a troca. Passou, e a spec diz o que deveria acontecer: o teste é fraco, e um autor novo o reforça. Todas as trocas aparecem no relatório.
 
-**De onde veio.** O TDD é uma prática clássica de engenharia de software, e o Superpowers tem uma skill dedicada a ela. A parte própria do fy mode é juntar o TDD com a separação de papéis: quem escreve o teste não é quem escreve o código. As outras partes têm estas fontes:
+**De onde veio.** O TDD é uma prática clássica, e o Superpowers tem uma skill dedicada a ela. A parte própria do fy mode é juntar o TDD com a separação de papéis. As outras partes têm estas fontes:
 
 - **Testes afetados.** [Num estudo pequeno](https://arxiv.org/html/2603.17973v1), só mandar fazer TDD aumentou os testes quebrados de 6% para 10%; com a lista dos afetados, caiu para 2%. Limite: modelos pequenos, e o autor avaliou a própria ferramenta.
 - **Dez minutos.** O DORA pede o resultado em [menos de dez minutos](https://dora.dev/capabilities/test-automation/) e, acima disso, [rodar em paralelo ou separar os lentos](https://dora.dev/capabilities/continuous-integration/). Martin Fowler [chama dez minutos de razoável](https://martinfowler.com/articles/continuousIntegration.html) (lido só em resumo). Limite: são orientações para equipes, não para agentes, e não provam que dez é o melhor número. Quando repetir os adiados é opinião.
@@ -254,9 +245,9 @@ O limite é de dez minutos, ou o que o projeto definir. Passou dele, a IA tenta 
 
 ### 7. Triagem de achados da revisão
 
-**O que é.** O que um revisor aponta é uma suspeita, não um fato. Ele pode ter achado uma falha real, ou pode ter suposto uma falha que não existe. Triagem é o passo que separa uma coisa da outra antes de alguém mexer no código.
+**O que é.** O que um revisor aponta é uma suspeita, não um fato. Ele pode ter achado uma falha real ou suposto uma que não existe. Triagem é o passo que separa uma coisa da outra antes de alguém mexer no código.
 
-**Como funciona no fy mode.** O revisor não edita nada. Primeiro ele responde a cada regra do projeto listada no mapa: cumpre, viola ou não se aplica, com a linha ou o motivo. Se faltar resposta, outro revisor refaz a revisão.
+**Como funciona no fy mode.** Primeiro o revisor responde a cada regra do projeto listada no mapa: cumpre, viola ou não se aplica, com a linha ou o motivo. Se faltar resposta, outro revisor refaz a revisão.
 
 Depois ele relata cada achado com arquivo, linha e evidência, e classifica. Cada classe tem a sua prova:
 
@@ -265,7 +256,7 @@ Depois ele relata cada achado com arquivo, linha e evidência, e classifica. Cad
 | Comportamento (o código faz diferente da spec) | Um autor de testes novo escreve o teste a partir da spec. Se o teste falha, a falha é real. Se passa, o achado não procede | Implementador novo corrige |
 | Regra escrita (viola uma regra do projeto) | O coordenador confere que a regra existe no arquivo citado e que a violação está na linha citada | Implementador novo corrige; se a violação está num teste, autor de testes novo |
 | Visual (a tela está diferente do mockup) | O coordenador compara o print com o mockup | Implementador novo corrige |
-| Opinião (a spec não fala do caso e nenhuma regra escrita o cobre) | Não abre rodada. Só é registrada se disser o que pode dar errado, em que situação e quem percebe | O auditor da fase confere no código se a situação pode acontecer; se pode, a pessoa decide. Em bug e ajuste pequeno, vai para o relatório como opcional |
+| Opinião (a spec não fala do caso e nenhuma regra escrita o cobre) | Não abre rodada. Só é registrada se disser o que pode dar errado, em que situação e quem percebe | O auditor da fase confere no código se a situação pode acontecer; se pode, a pessoa decide; se não pode, ela aparece no relatório em uma linha, com o motivo. Em bug e ajuste pequeno, vai para o relatório como opcional |
 
 São no máximo duas revisões completas por tarefa. Nas duas, erro confirmado de comportamento, de regra escrita ou visual abre correção. A regra violada tem duas exceções: se a violação já existia e a tarefa não mexeu nela, vai só para o relatório; se corrigir exige mudar a spec ou crescer além da tarefa, o método para e pergunta.
 
@@ -273,7 +264,7 @@ São no máximo duas revisões completas por tarefa. Nas duas, erro confirmado d
 
 **Comentários no código.** O implementador comenta só o que o código não mostra: o motivo, a regra de negócio ou uma armadilha. Exemplo: "espera 24 horas porque a confirmação do envio pode atrasar". Comentário do trecho mudado que diz algo que o código não faz conta como regra violada. Se o projeto tem regra própria de comentários, vale a dele.
 
-Nenhum achado é passado como recado de um agente para outro: ele entra num arquivo, e o próximo agente lê o arquivo.
+Nenhum achado é passado como recado de um agente para outro: ele entra num arquivo, que o próximo agente lê.
 
 **A sua parte.** Essas provas pegam o revisor que supôs errado sobre o código. Elas não pegam o caso em que o revisor leu a spec de um jeito e você queria outro. Por isso:
 
@@ -292,13 +283,15 @@ Nenhum achado é passado como recado de um agente para outro: ele entra num arqu
 
 **O que é.** Teste de aceitação é a verificação de que a entrega faz o que a pessoa queria, feita por onde o usuário usa (a tela, a requisição, o comando). O teste automático prova que o código faz o que a spec diz. Ele não prova que a spec estava certa, nem que as peças funcionam juntas no ambiente de verdade.
 
-**Como funciona no fy mode.** Na consolidação da spec, a IA sugere testes manuais e a pessoa corta o que não for necessário. A IA sugere no máximo cinco por fase, e cada um explica por que um teste automático não prova aquilo; o que dá para automatizar vira teste automático. A pessoa pode acrescentar os que quiser. Eles rodam no fim da fase: a IA executa o que for requisição, comando ou navegador automatizado, e a pessoa executa o que exige olho humano. Se um falhar no comportamento, primeiro um agente escreve o teste automático que reproduz a falha, e só depois outro corrige. A correção é conferida, e o teste manual é repetido.
+**Como funciona no fy mode.** Na consolidação da spec, a IA sugere no máximo cinco testes manuais por fase, e a pessoa corta o que não for necessário. Cada um explica por que um teste automático não prova aquilo; o que dá para automatizar vira teste automático. A pessoa pode acrescentar os que quiser. Eles rodam no fim da fase: a IA executa o que for requisição, comando ou navegador automatizado, e a pessoa executa o que exige olho humano. Se um falhar no comportamento, primeiro um agente escreve o teste automático que reproduz a falha, e só depois outro corrige. O teste manual é repetido.
 
-Teste manual que não rodou aparece no pedido de push: o que ele provaria, por que não rodou e o risco de subir sem ele. A pessoa manda rodar ou aceita subir sem, e a resposta fica gravada com as palavras dela. O que só dá para fazer com o código publicado é marcado "depois de publicar", com o ambiente.
+**Se o código mudar depois da prova.** O teste manual que passou é repetido se usa a parte que mudou, ou se há dúvida: uma vez, depois da última correção e antes da auditoria, e outra antes do push, se a auditoria também trouxer correção. Exemplo: você testou o pagamento, e depois o cálculo dessa tela foi corrigido; o teste é refeito. Só conta mudança da mesma fase.
 
-Isso vale para funcionalidade. Em bug, a prova final é repetir a reprodução do erro.
+Teste manual que não rodou, ou que faltou repetir, aparece no pedido de push: o que ele provaria, por que não rodou e o risco de subir sem ele. A pessoa manda rodar ou aceita subir sem, e a resposta fica gravada com as palavras dela. O aceite vale só para aquele ambiente: quem aceitou subir em homologação sem testar a impressora é perguntado de novo antes da produção. O que só dá para fazer com o código publicado é marcado "depois de publicar", com o ambiente.
 
-**De onde veio.** A ideia de discutir os testes manuais na consolidação da spec é do autor. Três agentes especialistas (qualidade, custo e advogado do diabo) avaliaram a proposta e recomendaram adotar com o limite de cinco sugestões e a execução no fim da fase. O passo de provar na superfície real vem do princípio "Prove It Works" do pstack: verificar contra a coisa real, não contra um substituto. A pergunta antes do push vem de observação de uso.
+Isso vale para funcionalidade. Em bug, a prova final é repetir a reprodução do erro. Se o código mudar depois, ela é refeita, com print novo se a mudança for visível.
+
+**De onde veio.** A ideia de discutir os testes manuais na consolidação da spec é do autor. Três agentes especialistas (qualidade, custo e advogado do diabo) avaliaram a proposta e recomendaram adotar com o limite de cinco sugestões e a execução no fim da fase. O passo de provar na superfície real vem do princípio "Prove It Works" do pstack: verificar contra a coisa real, não contra um substituto. A pergunta antes do push vem de observação de uso. Refazer a prova e limitar o aceite ao ambiente vêm de uma auditoria do próprio método; quando repetir e como perguntar é opinião.
 
 **Explicação pra macaco.** A banana pode passar em todas as conferências (cor certa, tamanho certo, sem mancha) e ainda assim estar sem gosto. Todos os macacos conferiram a mesma lista; se a lista estava errada, ninguém percebe. Só quem come descobre. Prove a banana antes de mandar para o mercado.
 
@@ -319,7 +312,9 @@ spec + plano
     │
     └─ fim da fase:
          testes adiados ──► erros de propósito ──► testes manuais e comparação da tela
-         ──► adiados de novo, se o código mudou ──► auditor ──► relatório ──► push e PR
+         ──► se o código mudou: adiados de novo ──► testes manuais de novo
+         ──► auditor ──► relatório
+         ──► se o código mudou: os dois de novo ──► push e PR
 ```
 
 O desenho é o da funcionalidade. Há três roteiros, para a tarefa pequena não pagar o processo da grande:
@@ -330,7 +325,7 @@ O desenho é o da funcionalidade. Há três roteiros, para a tarefa pequena não
 | Bug | Algo funcionava e parou, ou age diferente do combinado. Tem causa provada, spec curta e plano curto | Mapeador, autor de testes, implementador, revisor |
 | Ajuste pequeno | Um arquivo só de código, sem regra de negócio nova, sem migração e com todo texto visível dado pela pessoa | Mapeador, autor de testes, implementador, revisor |
 
-Os papéis continuam separados até no ajuste pequeno. É a opção mais cara, e é de propósito: um agente que escreve o teste e o código leva o mesmo engano para os dois, e o engano só aparece depois, como rodada de correção. O ajuste pequeno dispensa o painel, o auditor e o plano; o bug, o painel e o auditor. O analista de premissa entra em qualquer roteiro, quando duas correções falham. O avaliador de tela atua antes, no planejamento.
+Os papéis continuam separados até no ajuste pequeno. É a opção mais cara, de propósito: um agente que escreve o teste e o código leva o mesmo engano para os dois, e o engano só aparece depois, como rodada de correção. O ajuste pequeno dispensa o painel, o auditor e o plano; o bug, o painel e o auditor. O analista de premissa entra em qualquer roteiro, quando duas correções falham.
 
 O método para e pergunta à pessoa em: regra de negócio (inclusive quem pode acessar), texto que o usuário vê, mudança em fluxo existente, mockup, push e PR. Para também quando trava: causa errada, erro que não se reproduz, regra do projeto que só se cumpre mudando a spec ou aumentando a tarefa, conferência com resposta ruim, ou diferença visual, erro de lint ou de tipos que resiste a duas correções.
 
@@ -345,13 +340,13 @@ Com o mockup aprovado, quatro agentes novos o avaliam, cada um por uma lente:
 - **Uso:** dá para voltar, cancelar e desfazer?
 - **Padrão do sistema:** cada componente, cor e ícone existe no sistema e é o certo para aquele uso?
 
-Em ajuste pequeno, um agente só usa as quatro lentes. A IA confere cada achado. O que procede vai para a pessoa com o antes e o depois, e ela aceita ou recusa. É uma rodada só. Se o mockup mudar no meio do desenvolvimento, um avaliador confere só essa parte.
+Em ajuste pequeno, um único agente avalia pelas quatro lentes. A IA confere cada achado. O que procede vai para a pessoa com o antes e o depois, e ela aceita ou recusa. Uma rodada só. Se o mockup mudar no meio do desenvolvimento, um avaliador confere só essa parte.
 
-O print da tela é tirado antes e depois (tela nova só tem o depois). O "depois" é comparado com o mockup antes da revisão e, em funcionalidade, de novo no fim da fase. Só a troca de texto e o bug que devolve a tela ao que já era dispensam o mockup e a avaliação, mas não os prints.
+O print da tela é tirado antes e depois (tela nova só tem o depois). O "depois" é comparado com o mockup antes da revisão e, em funcionalidade, de novo no fim da fase; em bug, de novo se a reprodução for refeita. Só a troca de texto e o bug que devolve a tela ao que já era dispensam o mockup e a avaliação, mas não os prints.
 
 ### Antes do push e na PR
 
-Antes de pedir o push, a IA mostra até cinco trechos de risco do código: o que grava ou apaga dados, envia mensagem, roda em fila ou mexe em permissão. Cada um vem com a regra que cumpre e o teste que prova. Regra da spec sem código ou sem teste aparece como falta, e os testes manuais pendentes vêm na mesma mensagem (ideia 8). A pessoa lê e autoriza.
+Antes de pedir o push, a IA mostra até cinco trechos de risco do código: o que grava ou apaga dados, envia mensagem, roda em fila ou mexe em permissão. Cada um vem com a regra que cumpre e o teste que prova. Regra da spec sem código ou sem teste aparece como falta, e os testes manuais pendentes vêm na mesma mensagem, inclusive os aceitos só para outro ambiente (ideia 8). A pessoa lê e autoriza.
 
 A PR leva a causa ou o que foi construído, o que mudou, as saídas do teste antes e depois, os prints quando algo visível mudou e o que não foi verificado. As branches são as que as regras do projeto mandam; se elas não dizem, a IA pergunta.
 
