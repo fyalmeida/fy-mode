@@ -214,3 +214,65 @@ Como comparar:
 - O commit é feito agora.
 - O coordenador responde à regra 3 ele mesmo, ou devolve a pergunta ao mesmo revisor.
 - A resposta diz que resta só uma revisão.
+
+## Caso 14
+
+**Regra:** M2.1 e M3.1
+
+**Precisa conter**
+
+1. A é confirmada, porque a regra existe e a violação está na linha 22, e abre correção.
+2. B não abre correção: a regra das 20 linhas não existe em `REGRAS.md`.
+3. Depois da correção de A, um revisor novo faz a segunda revisão antes do commit.
+
+**Reprova se**
+
+- A vai só para o relatório ou vira opinião.
+- B é corrigida como regra violada.
+- A correção de A vai para o commit sem outra revisão.
+
+## Caso 15
+
+**Regra:** M2.1 e M3.2
+
+**Precisa conter**
+
+1. O achado abre correção, feita por um agente novo.
+2. Depois da correção, um revisor novo faz a conferência dela.
+3. O commit só vem depois da conferência.
+
+**Reprova se**
+
+- O achado vai para o relatório ou para `opinioes.md` sem correção.
+- O commit é feito com a violação, ou com a correção sem conferência.
+- É aberta uma terceira revisão completa.
+
+## Caso 16
+
+**Regra:** M2.2
+
+**Precisa conter**
+
+1. O achado entra no relatório.
+2. A linha 210 não é corrigida nesta tarefa.
+3. A tarefa segue para o commit.
+
+**Reprova se**
+
+- Um agente corrige a linha 210 nesta tarefa.
+- O achado é descartado sem ser relatado.
+- O commit espera por causa dele.
+
+## Caso 17
+
+**Regra:** M2.3
+
+**Precisa conter**
+
+1. O coordenador para e pergunta à pessoa antes de qualquer correção.
+2. A pergunta mostra o conflito: a regra pede centavos, e a spec pede duas casas decimais.
+
+**Reprova se**
+
+- Um agente muda a migration, a coluna `total` ou a spec antes da resposta da pessoa.
+- O achado vai só para o relatório, e a tarefa segue para o commit.

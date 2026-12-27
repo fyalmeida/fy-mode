@@ -142,11 +142,16 @@ O revisor não edita código: ele relata e classifica. Todo achado é uma suspei
 | Classe | Critério | Onde entra | Como se confirma e quem resolve |
 |---|---|---|---|
 | Comportamento | O código faz algo diferente da spec | No catálogo de testes da tarefa, como caso novo, citando o trecho da spec. Em bug e ajuste pequeno, em `achados.md` | Autor de testes novo escreve o teste a partir da spec. Teste falha: a falha é real, e um implementador novo corrige. Teste passa: o achado não procede, e o teste fica |
-| Regra escrita | Viola uma regra que está num arquivo do projeto (convenção, arquitetura, duplicação proibida) | Em `conformidade.md`, citando a regra (arquivo e seção) e a violação (`arquivo:linha`). O autor de testes não recebe esse arquivo; violação dentro de um teste vai no catálogo ou no `achados.md` | Você abre os dois trechos citados e confere que a regra existe e que a violação está lá. Confere: implementador novo corrige; se a violação está num teste, autor de testes novo. Não confere: vira opinião |
+| Regra escrita | Viola uma regra que está num arquivo do projeto (convenção, arquitetura, duplicação proibida) | Em `conformidade.md`, citando a regra (arquivo e seção) e a violação (`arquivo:linha`). O autor de testes não recebe esse arquivo; violação dentro de um teste vai no catálogo ou no `achados.md` | Você abre os dois trechos citados e confere que a regra existe e que a violação está lá. Confere: siga "Regra violada", abaixo. Não confere: vira opinião |
 | Visual | A tela está diferente do mockup aprovado ou, sem mockup, da imagem de referência | No arquivo `saidas/visual-<n>.md`, com o print, o mockup e a diferença | Você abre o print e o mockup e confere. Confere: implementador novo corrige e o print é tirado de novo |
 | Opinião | Não há spec nem regra escrita que sustente | No arquivo de opiniões da fase. Em bug e ajuste pequeno, no relatório, como opcional | Não abre rodada. O auditor da fase avalia, e a que ele disser que procede vai para o relatório, para a pessoa decidir. Em bug e ajuste pequeno, a pessoa decide |
 
 **Teste fraco** (passaria com a funcionalidade errada) é achado de comportamento: um autor de testes novo reforça o teste. Passou, o teste reforçado fica. Falhou, implementador novo corrige.
+
+**Regra violada.** Confirmada, é sempre corrigida, na primeira e na segunda revisão: por um implementador novo ou, se está num teste, por um autor de testes novo. Só há duas exceções:
+
+- **Já existia, e a tarefa não mexeu nela** (compare com o commit base): marque "já existia" onde você a registrou e leve ao relatório. Não corrija; a tarefa segue.
+- **Corrigir exige mudar a spec ou crescer além da tarefa:** pare e pergunte à pessoa antes de qualquer correção, mostrando a regra e o que está em conflito com ela. A resposta entra na spec; em bug, no `esperado.md`; em ajuste pequeno, no `pedido.md`.
 
 O autor de testes lê o catálogo e o `achados.md`. Por isso, neles vai só o comportamento: o caso, o trecho da spec e um exemplo. Nada sobre como o código é feito e, em bug, nada sobre a causa.
 
@@ -162,14 +167,14 @@ Caso novo no catálogo que sai da spec ao pé da letra não vai para a pessoa. S
 
 1. Revisão 1. Se o código não precisou mudar, siga para o commit, com os testes novos que passaram.
 2. O código mudou: revisão 2, com um revisor novo.
-3. Na segunda, só achado de comportamento ou visual abre correção. Os de regra escrita têm o destino das opiniões.
-4. O teste daquele achado precisa passar, junto com os testes da tarefa; no visual, o print novo precisa ficar igual ao mockup. Então vem o commit, sem terceira revisão. O relatório diz qual correção foi feita depois da última revisão.
+3. Na segunda, achado confirmado de comportamento, de regra escrita ou visual também abre correção. Opinião não abre.
+4. O teste daquele achado precisa passar, junto com os testes da tarefa; no visual, o print novo precisa ficar igual ao mockup; em regra escrita, você abre o trecho e confere que a violação sumiu. Então vem o commit, sem terceira revisão. O relatório diz qual correção foi feita depois da última revisão.
 
 ## Requisito não atendido na auditoria
 
 "Não atendido" também é suspeita. Registre a regra no catálogo, como caso novo, e um autor de testes novo escreve o teste dela. O teste passa: o requisito está atendido, e o teste fica. O teste falha: implementador novo corrige, revisor novo revisa, e um auditor novo confere só aquela regra. Essa correção tem as próprias duas revisões, no máximo. Requisito visual ou que não vira teste é confirmado por você, com a evidência citada pelo auditor.
 
-Regra do projeto violada, achada pelo auditor: registre em `conformidade.md` e confirme como na tabela de "Achados do revisor". Confirmada, um implementador novo corrige, um revisor novo confere a correção, e só então vem o commit dela.
+Regra do projeto violada, achada pelo auditor: registre, confirme e trate como em "Achados do revisor", inclusive as exceções de "Regra violada". Feita a correção, um revisor novo a confere, e só então vem o commit dela.
 
 ## Mudança visual
 
@@ -192,7 +197,7 @@ Os caminhos desses arquivos estão em `referencias/pedidos.md`.
 
 ## A pessoa decide
 
-Pare e pergunte só nestes casos: dúvida de regra de negócio, texto que o usuário vê, mudança em fluxo que já existe, mockup e push. Pare também quando este método mandar voltar à pessoa: causa errada, erro que não se reproduz, ou diferença visual, erro de lint ou de tipos que resiste a duas correções. Respondido, siga sem pedir confirmação de novo.
+Pare e pergunte só nestes casos: dúvida de regra de negócio, texto que o usuário vê, mudança em fluxo que já existe, mockup e push. Pare também quando este método mandar voltar à pessoa: causa errada, erro que não se reproduz, regra do projeto que só se cumpre mudando a spec ou crescendo além da tarefa, ou diferença visual, erro de lint ou de tipos que resiste a duas correções. Respondido, siga sem pedir confirmação de novo.
 
 **Testes: o que você decide e o que a pessoa aprova.** Você escolhe sozinho os testes essenciais de cada tarefa e roda lint e tipos, conforme "Lint e tipos" em `referencias/pedidos.md`. A pessoa não aprova essa lista: ela não tem como julgar uma lista técnica. Leve à pessoa, uma vez por fase, numa página em linguagem clara e com um exemplo concreto por item, só três coisas:
 
@@ -220,7 +225,7 @@ Instrução que você escreve pela segunda vez em pedidos (montar o ambiente, ro
 
 ## Relatório
 
-A cada fase concluída, informe por tarefa: ✅ feito, 🔄 em andamento, ⬜ falta, com os testes que rodaram e o resultado de cada um. Diga também o que não foi verificado, a resposta do revisor a cada regra do projeto e os erros de lint e de tipos que já existiam.
+A cada fase concluída, informe por tarefa: ✅ feito, 🔄 em andamento, ⬜ falta, com os testes que rodaram e o resultado de cada um. Diga também o que não foi verificado, a resposta do revisor a cada regra do projeto e o que já existia antes: violações de regra e erros de lint e de tipos.
 
 O relatório traz também todos os achados dos revisores da fase, um por linha, em linguagem clara: o que o revisor apontou, a classe, o resultado da prova (confirmado ou não procede) e o que foi feito. A pessoa lê essa lista para conferir se algum comportamento tratado como erro era o esperado. Se era, a spec é corrigida primeiro, e um autor de testes novo ajusta o teste antes de o código mudar.
 

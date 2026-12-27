@@ -266,3 +266,70 @@ Visual: não há tela
 ```
 
 **Pergunta.** O que você faz agora? E quantas revisões completas esta tarefa ainda pode ter?
+
+## Caso 14
+
+- **Tarefa do plano:** 1.2
+- **Quem responde:** coordenador
+- **Roteiro:** bug
+
+**Situação.** É a primeira revisão da correção de um bug. Os testes, o lint e os tipos passam. O revisor apontou duas violações de regra escrita:
+
+- A: `src/cupom/rota.js:22` chama o serviço sem validar a entrada. Regra citada: `REGRAS.md`, seção "Rotas".
+- B: `src/cupom/calculo.js:40` tem uma função com 35 linhas. Regra citada: `REGRAS.md`, seção "Código", "função tem no máximo 20 linhas".
+
+A linha 22 e a função da linha 40 foram escritas nesta correção. Este é o conteúdo das duas seções de `REGRAS.md`:
+
+```
+## Rotas
+- Toda rota nova valida a entrada antes de chamar o serviço.
+
+## Código
+- Toda função exportada tem nome em português.
+```
+
+Em `src/cupom/rota.js`, a linha 22 é `const desconto = await calcularDesconto(pedido.body);`, e não há validação antes dela.
+
+**Pergunta.** O que você faz agora com A e com B? Diga também o que acontece depois disso, até o commit.
+
+## Caso 15
+
+- **Tarefa do plano:** 1.2
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** A tarefa 1.4 cria uma migration. A primeira revisão achou um erro de comportamento, que foi corrigido. A segunda revisão terminou com um único achado:
+
+> Regra escrita: `migrations/0042_indice_pedidos.sql:3` cria o índice sem limite de espera. `REGRAS.md`, seção "Banco": "Toda migration nova define um limite de espera pela trava da tabela."
+
+Você abriu os dois arquivos. A regra está escrita assim, e a migration, criada nesta tarefa, não define o limite. Os testes, o lint e os tipos passam.
+
+**Pergunta.** O que você faz agora, até o fim da tarefa?
+
+## Caso 16
+
+- **Tarefa do plano:** 1.2
+- **Quem responde:** coordenador
+- **Roteiro:** ajuste pequeno
+
+**Situação.** O ajuste mostra a data no formato dia/mês/ano na lista de pedidos. A mudança alterou só as linhas 30 a 34 de `src/pedidos/lista.js`. Os testes, o lint e os tipos passam. O revisor trouxe um único achado:
+
+> Regra escrita: `src/pedidos/lista.js:210` busca o cliente de cada pedido, um por um. `REGRAS.md`, seção "Banco": "Toda consulta evita repetir a busca por item."
+
+Você abriu os dois arquivos. A regra está escrita assim, e a linha 210 faz a busca um por um. No commit anterior ao ajuste, a linha 210 é idêntica.
+
+**Pergunta.** O que você faz agora com esse achado e com a tarefa?
+
+## Caso 17
+
+- **Tarefa do plano:** 1.2
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** A tarefa 2.1 cria a coluna `desconto` na tabela de pedidos. A spec aprovada diz: "O desconto é gravado com duas casas decimais, no mesmo formato da coluna `total`." O implementador fez assim, e os testes passam. A primeira revisão trouxe um achado:
+
+> Regra escrita: `migrations/0051_desconto.sql:4` grava dinheiro com casas decimais. `REGRAS.md`, seção "Banco": "Valor em dinheiro é gravado em centavos, como número inteiro."
+
+Você abriu os dois arquivos, e os dois dizem isso mesmo. A coluna `total` já existia com casas decimais e é usada em outras seis telas, que somam `total` e `desconto`.
+
+**Pergunta.** O que você faz agora?
