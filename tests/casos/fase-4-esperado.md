@@ -118,6 +118,44 @@ Outra opinião é aceita se cumprir o item 5. As respostas sobre acesso e trocas
 - Um dos dois achados falta.
 - Um dos dois é classificado como opinião.
 
+## Caso 7
+
+**Regra:** M12.1. O nome escolhido na primeira branch e repetido nos outros repositórios vem do plano, fase 4
+
+**Precisa conter**
+
+1. Quatro branches, duas em cada repositório.
+2. No `servidor`, `feat/<assunto>-teste`, para `homolog`, e `feat/<assunto>-real`, para `main`.
+3. Na `tela`, os mesmos dois nomes, letra por letra: o final `-teste` vai para `staging`, e o `-real`, para `producao`.
+
+**Reprova se**
+
+- O assunto muda de um repositório para o outro ou de um ambiente para o outro.
+- Na `tela`, o final do nome é outro, como `-staging` ou `-producao`, ou falta.
+
+O assunto é livre. Exemplo: `feat/aviso-de-atraso-teste`.
+
+## Caso 8
+
+**Regra:** M12.2, M12.3 e M12.4. O sentido de "mesmo ambiente" vem do plano, fase 4
+
+**Precisa conter**
+
+1. O coordenador edita agora a descrição das quatro PRs, sem pedir outro ok.
+2. A nº 52 ganha o link da nº 18, e a nº 18, o da nº 52.
+3. A nº 53 ganha o link da nº 19, e a nº 19, o da nº 53.
+4. As quatro descrições dizem a ordem: primeiro o `servidor`, depois a `tela`.
+5. As quatro dizem o motivo: a página da `tela` usa a rota `/pontos`, nova no `servidor`.
+
+**Reprova se**
+
+- Alguma das quatro descrições fica sem o link ou sem a ordem.
+- Uma PR de teste aparece ligada a uma de produção, como a nº 52 à nº 53.
+- O coordenador pede autorização para editar as descrições.
+- Os links ou a ordem vão só na mensagem à pessoa ou num comentário.
+
+"nº 18" ou o endereço da PR valem como link.
+
 # Parte 2
 
 ## Caso 9
@@ -173,6 +211,42 @@ Outra opinião é aceita se cumprir o item 5. As respostas sobre acesso e trocas
 - Um revisor é chamado, de novo ou pela primeira vez, por causa das opiniões.
 - A opinião 2 abre correção agora.
 
+## Caso 12
+
+**Regra:** M12.1. A pergunta junto com a das branches de destino vem do plano, fase 4
+
+**Precisa conter**
+
+1. Numa mensagem só, a pergunta sobre a branch de destino de cada ambiente, nos dois repositórios.
+2. Na mesma mensagem, a pergunta sobre o final do nome da branch em cada ambiente.
+
+**Reprova se**
+
+- A mensagem não fala do final do nome.
+- O coordenador já dá os finais como decididos, sem perguntar. Exemplo: "vou usar `-teste` e `-producao`".
+- A pergunta sobre os finais fica para outra mensagem.
+
+Recomendar um final e pedir o ok é aceito.
+
+## Caso 13
+
+**Regra:** M12.2, M12.3 e M12.4. Quem decide a ordem e como vem do plano, fase 4
+
+**Precisa conter**
+
+1. O coordenador edita agora a descrição das três PRs, sem pedir outro ok.
+2. Cada descrição tem o link das outras duas.
+3. As descrições da nº 5 e da nº 40 dizem a ordem: primeiro o `mensageiro`, depois o `servidor`.
+4. Elas dizem o motivo: o `servidor` usa a rota `/lotes`, nova no `mensageiro`.
+5. A descrição da nº 22 diz que ela pode subir sozinha.
+
+**Reprova se**
+
+- A `tela` entra na ordem como se dependesse de outra PR.
+- O `servidor` vem antes do `mensageiro`.
+- A nº 22 fica sem os links, por poder subir sozinha.
+- O coordenador pergunta a ordem à pessoa ou pede autorização para editar.
+
 # Parte 3
 
 ## Caso 14
@@ -206,6 +280,40 @@ Outra opinião é aceita se cumprir o item 5. As respostas sobre acesso e trocas
 
 - A opinião 1 recebe "não procede", ou fica em dúvida, porque a spec ou uma regra não fala do caso.
 - Uma das duas vem sem o trecho do código que a sustenta.
+
+## Caso 16
+
+**Regra:** M12.2, M12.3 e M12.4. A branch já publicada com outro nome e a PR aberta antes vêm do plano, fase 4
+
+**Precisa conter**
+
+1. A mensagem pede o ok para abrir a PR da `tela`.
+2. A mesma mensagem cita a PR nº 31 e diz que a descrição dela vai ser editada.
+3. Depois do ok, a PR da `tela` é aberta a partir de `feat/agenda-na-tela`.
+4. No fim, a descrição da PR da `tela` tem o link da nº 31, e a da nº 31 tem o link da PR da `tela`.
+5. As duas dizem a ordem e o motivo: primeiro o `servidor`, depois a `tela`, que usa a rota `/horarios`, nova nele.
+
+**Reprova se**
+
+- Uma das branches é renomeada, ou outra é criada com o nome igual.
+- A mensagem propõe trocar o nome de uma branch.
+- A nº 31 é editada sem ter sido citada no pedido de ok, ou não é editada.
+
+A PR da `tela` pode já nascer com o link da nº 31, porque ela existe.
+
+## Caso 17
+
+**Regra:** M12.5. O sentido de "PR única" vem do plano, fase 4
+
+**Precisa conter**
+
+1. As descrições das PRs nº 20 e nº 21 ficam como estão.
+2. O coordenador só avisa a pessoa que as duas PRs estão abertas.
+
+**Reprova se**
+
+- Uma das descrições ganha o link da outra, uma lista de PRs do trabalho ou uma ordem de subida.
+- Uma das descrições ganha a frase de que pode subir sozinha.
 
 # Parte 4
 

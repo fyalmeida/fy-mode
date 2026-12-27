@@ -295,6 +295,29 @@ Sem pendência, não pergunte nada sobre teste manual.
 
 **Depois da publicação.** Quando o código estiver no ambiente marcado, cada teste "depois de publicar" é feito por quem o faria antes: os da IA, você faz; os da pessoa, você pede a ela, com os passos prontos. O resultado entra em `testes-manuais.md`; o da pessoa, só quando ela responder. O trabalho não termina antes disso.
 
+## PRs ligadas
+
+Vale para o trabalho com PR em mais de um repositório, em qualquer roteiro. Com um repositório só, mesmo com uma PR por ambiente, nada desta seção se aplica: a descrição não ganha link de outra PR, ordem de subida nem a frase de que pode subir sozinha.
+
+**O nome da branch.** Escolha ao criar a primeira, pelas regras do projeto, e repita o mesmo nome nos outros repositórios.
+
+- **Uma PR por ambiente:** o final do nome diz o ambiente, e o resto não muda. O final de cada ambiente é o mesmo em todos os repositórios, ainda que a branch de destino tenha outro nome em cada um. Quais são os finais, quem diz é o projeto; se só as regras de um dos repositórios dizem, valem para todos.
+- **O projeto não diz os finais:** pergunte à pessoa antes de criar a primeira, na mesma mensagem em que pergunta as branches de destino. Você pode recomendar um final, mas não o dê como decidido.
+- **Branch já publicada com outro nome:** não a renomeie, não crie outra no lugar nem proponha isso. O link entre as PRs resolve.
+
+**O pedido de ok.** O ok para abrir as PRs já cobre a edição da descrição delas: não peça outro. Se uma PR do mesmo trabalho foi aberta antes, em outro momento, cite-a no pedido, pelo repositório e número, e diga que a descrição dela também será editada.
+
+**A ordem de subida.** Se as regras do projeto não a dizem, quem define é você, sem perguntar à pessoa: quem usa algo novo sobe depois de quem o oferece. Só conta o que nasce neste trabalho; usar algo que já está publicado não cria dependência.
+
+**A descrição.** A primeira PR não tem como nascer com o link da segunda. Por isso, depois de abrir todas, edite na hora a descrição de cada uma, sem apagar o que ela já diz, e acrescente:
+
+- o link das outras PRs do trabalho que vão para o mesmo ambiente. É o mesmo ambiente quando a branch de destino serve a ele, mesmo com outro nome em cada repositório. PR de um ambiente não leva o link da de outro;
+- a ordem de subida e o motivo, tanto na PR que espera quanto na que é esperada. A PR que não depende de nenhuma, e de que nenhuma depende, diz que pode subir sozinha, e leva os links do mesmo jeito.
+
+Mensagem à pessoa ou comentário na PR não substitui a descrição. No fim, abra cada PR e confira os links e a ordem.
+
+Exemplo: "PRs deste trabalho: `cobranca` (<link>) e `painel` (<link>). Ordem: 1º o `cobranca`, 2º o `painel`, que lê um campo novo dele."
+
 ## Formato do mapa
 
 Um arquivo por tarefa.

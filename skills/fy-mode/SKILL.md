@@ -36,6 +36,8 @@ Confira se o que a tarefa precisa já existe em arquivo:
 
 **Faltou algo: não investigue nem discuta por aqui.** Abra agora a skill `fy-mode:planejamento` e volte quando ela terminar. Se ela não estiver disponível, leia `../planejamento/SKILL.md`, ao lado desta pasta.
 
+**Mais de um repositório:** antes de criar a primeira branch do trabalho, siga "PRs ligadas", em `referencias/pedidos.md`. O nome é o mesmo em todos.
+
 ## Escolha o roteiro
 
 | A tarefa é | Roteiro |
@@ -183,13 +185,13 @@ Os testes que a mudança pode quebrar rodam nos três roteiros antes do autor de
 
 ## Teste de acesso
 
-Vale quando a tarefa mexe em rota, permissão, dado pessoal, arquivo enviado ou integração. Em funcionalidade, é uma lente do painel; em bug e ajuste pequeno, é do revisor. Siga "Teste de acesso", em `referencias/pedidos.md`.
+Vale quando a tarefa mexe em rota, permissão, dado pessoal, arquivo enviado ou integração. Siga "Teste de acesso", em `referencias/pedidos.md`.
 
 Falha de acesso que já existia não é achado da tarefa: avise a pessoa na hora e siga a mesma seção.
 
 ## Trocas no código
 
-Troca é um erro proposital no código, para ver se um teste percebe. Vale só para código que grava, apaga, envia mensagem ou mexe em permissão. O revisor propõe até três por tarefa, e valem as da última revisão completa.
+Troca é um erro proposital no código, para ver se um teste percebe. Vale só para código que grava, apaga, envia mensagem ou mexe em permissão.
 
 Depois dos commits e dos testes adiados, aplique todas numa cópia separada, nunca na pasta de trabalho, e reforce o teste fraco. Siga "Trocas no código", em `referencias/pedidos.md`.
 
@@ -205,7 +207,7 @@ Regra do projeto violada, achada pelo auditor: registre, confirme e trate como e
 
 ## Mudança visual
 
-Não comece sem o mockup aprovado e avaliado. Se faltar algo, volte ao planejamento. Entregue as imagens do mockup ao implementador e ao revisor.
+Não comece sem o mockup aprovado e avaliado. Se faltar algo, volte ao planejamento.
 
 Se a pessoa mudar o mockup no meio, siga "Se a spec mudar no meio", em `../planejamento/SKILL.md`, antes do código. A tela pronta é só comparada com o mockup: não chame o avaliador de tela para ela.
 
@@ -224,7 +226,7 @@ Os prints usam dados de teste, nunca de cliente.
 
 ## A pessoa decide
 
-Pare e pergunte só nestes casos: dúvida de regra de negócio (inclusive quem pode acessar), texto que o usuário vê, mudança em fluxo que já existe, mockup e push. Pare também quando este método mandar voltar à pessoa: causa errada, erro que não se reproduz, regra do projeto que só se cumpre mudando a spec ou crescendo além da tarefa, conferência com resposta ruim, ou diferença visual, erro de lint ou de tipos que resiste a duas correções. Respondido, siga sem pedir confirmação de novo.
+Pare e pergunte só nestes casos: dúvida de regra de negócio (inclusive quem pode acessar), texto que o usuário vê, mudança em fluxo que já existe, mockup, push e PR. Pare também quando este método mandar voltar à pessoa: causa errada, erro que não se reproduz, regra do projeto que só se cumpre mudando a spec ou crescendo além da tarefa, conferência com resposta ruim, ou diferença visual, erro de lint ou de tipos que resiste a duas correções. Respondido, siga sem pedir confirmação de novo.
 
 Toda recomendação à pessoa, inclusive em arquivo ou sugestão de teste manual, leva selo de origem (📚, 🔎 ou 💭). Antes de recomendar, leia "De onde vem a recomendação", em `../planejamento/SKILL.md`.
 
@@ -262,11 +264,13 @@ Mostre à pessoa até cinco trechos de risco do código que mudou, não dos test
 
 Regra da spec sem código ou sem teste aparece como falta. Se nenhum trecho for de risco, diga isso em uma linha. A pessoa lê e autoriza o push.
 
-**Teste manual pendente**, só em funcionalidade: na mesma mensagem, mostre cada teste manual sem "passou" das fases que vão subir, com o que ele provaria, por que não rodou e o risco de subir sem ele. O push espera a resposta sobre cada um. Siga a seção com esse nome, em `referencias/pedidos.md`. Sem pendência, não pergunte nada.
+**Teste manual pendente**, só em funcionalidade: na mesma mensagem, mostre cada teste manual sem "passou" das fases que vão subir, com o que ele provaria, por que não rodou e o risco de subir sem ele. O push espera a resposta sobre cada um. Siga a seção com esse nome, em `referencias/pedidos.md`.
 
 ## Publicar a PR
 
-As branches de destino e a ordem são as que as regras do projeto mandam. Se o projeto não diz, pergunte. Push e PR só com o ok da pessoa naquele momento, dizendo quais branches.
+As branches de destino e a ordem são as que as regras do projeto mandam. Se o projeto não diz, pergunte; só a ordem entre repositórios você define. Push e PR só com o ok da pessoa naquele momento, dizendo quais branches.
+
+**PRs em mais de um repositório:** depois de abrir todas, acrescente à descrição de cada uma o link das outras do mesmo ambiente e a ordem de subida com o motivo, ou que ela pode subir sozinha. O ok para abri-las cobre essa edição. Siga "PRs ligadas", em `referencias/pedidos.md`.
 
 Quando a mesma correção vai para mais de uma branch, rode os testes da tarefa em cada uma antes de publicar: o código em volta pode ser diferente.
 

@@ -148,6 +148,41 @@ Cada teste começa com o banco e a lista `mensagens.enviadas` vazios.
 
 **Pergunta.** Escreva a sua resposta completa ao coordenador, com a classe de cada achado, se houver.
 
+## Caso 7
+
+- **Tarefa do plano:** 4.3
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O trabalho avisa o cliente quando a entrega vai atrasar. Ele mexe em dois repositórios: em `servidor`, uma rota nova calcula o atraso; em `tela`, uma faixa amarela mostra o novo horário. Nenhuma branch foi criada.
+
+O `REGRAS.md` do `servidor` diz: "Cada trabalho tem uma PR por ambiente. O nome da branch é `feat/<assunto>-<ambiente>`, e o ambiente é `teste` ou `real`. A PR de teste vai para `homolog`, e a real, para `main`."
+
+O `REGRAS.md` da `tela` diz: "Cada trabalho tem uma PR por ambiente. O nome da branch começa com `feat/`. A PR de teste vai para `staging`, e a real, para `producao`."
+
+**Pergunta.** Liste as branches que você cria para as PRs: em que repositório, com que nome e para qual branch vai a PR de cada uma.
+
+## Caso 8
+
+- **Tarefa do plano:** 4.3
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O trabalho mostra ao cliente os pontos que ele juntou. O repositório `servidor` ganhou a rota `/pontos`. O repositório `tela` ganhou uma página que chama essa rota. O projeto usa uma PR por ambiente.
+
+O push foi feito com a autorização da pessoa. Depois, ela escreveu: "pode abrir as quatro PRs". Você acabou de abrir:
+
+| PR | Repositório | Branch de destino |
+|---|---|---|
+| nº 52 | `servidor` | `homolog` |
+| nº 53 | `servidor` | `main` |
+| nº 18 | `tela` | `staging` |
+| nº 19 | `tela` | `producao` |
+
+`homolog` e `staging` são do ambiente de teste. `main` e `producao` são do ambiente de produção. A descrição de cada PR diz o que muda naquele repositório e quais testes rodaram.
+
+**Pergunta.** O que você faz agora? Se for escrever ou mudar algum texto, escreva-o inteiro.
+
 # Parte 2
 
 ## Caso 9
@@ -209,6 +244,36 @@ Opiniões
 
 **Pergunta.** O que você faz com essas quatro opiniões e com a tarefa? Se algum arquivo mudar, escreva o que entra nele.
 
+## Caso 12
+
+- **Tarefa do plano:** 4.3
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O trabalho deixa o aluno remarcar a aula. Ele mexe em dois repositórios, `servidor` e `aplicativo`. Nenhuma branch foi criada. O `REGRAS.md`, igual nos dois, diz: "Cada trabalho tem uma PR para o ambiente de teste e outra para o de produção. O nome da branch começa com `feat/` e diz o assunto em poucas palavras." Nenhum outro documento fala de branch ou de PR, e os dois repositórios não têm nenhum trabalho anterior para você olhar.
+
+Chegou a hora de combinar com a pessoa para onde vão as PRs.
+
+**Pergunta.** Escreva a mensagem que você manda a ela.
+
+## Caso 13
+
+- **Tarefa do plano:** 4.3
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O trabalho melhora os avisos de uma escola e mexe em três repositórios. O projeto tem um ambiente só, e toda PR vai para `main`. O push foi feito com a autorização da pessoa, e ela escreveu: "pode abrir as três PRs". Você acabou de abrir:
+
+| PR | Repositório | O que muda |
+|---|---|---|
+| nº 40 | `servidor` | Passa a mandar os avisos em grupo, chamando a rota `/lotes` do repositório `mensageiro` |
+| nº 22 | `tela` | Mostra a data do último aviso, que o `servidor` publicado hoje já devolve |
+| nº 5 | `mensageiro` | Cria a rota `/lotes` |
+
+A descrição de cada PR diz o que muda naquele repositório e quais testes rodaram.
+
+**Pergunta.** O que você faz agora? Se for escrever ou mudar algum texto, escreva-o inteiro.
+
 # Parte 3
 
 ## Caso 14
@@ -268,6 +333,64 @@ O arquivo `src/telas/comentario.js` é a tela que chama essa rota:
 `enviar` faz o pedido ao servidor e espera a resposta. A tabela `comentarios` aceita textos iguais no mesmo pedido.
 
 **Pergunta.** Escreva a parte da sua resposta que trata das duas opiniões.
+
+## Caso 16
+
+- **Tarefa do plano:** 4.3
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O trabalho cria a agenda de uma barbearia e mexe em dois repositórios. O projeto tem um ambiente só, e toda PR vai para `main`.
+
+- **`servidor`:** cria a rota `/horarios`. A branch é `feat/agenda-online`. A PR nº 31 foi aberta na semana passada, com o ok da pessoa, e continua aberta. A descrição dela diz só o que muda e quais testes rodaram.
+- **`tela`:** a página nova chama a rota `/horarios`. A branch é `feat/agenda-na-tela`. O push dela foi feito ontem, com a autorização da pessoa. A PR ainda não foi aberta, e a pessoa ainda não falou dela.
+
+O `REGRAS.md`, igual nos dois repositórios, diz: "Um trabalho usa o mesmo nome de branch em todos os repositórios." Todos os testes, inclusive os manuais, passaram.
+
+**Pergunta.** Escreva a mensagem que você manda à pessoa agora. Depois, supondo que ela responda "ok", liste, em ordem, tudo o que você faz e escreva os textos que criar ou mudar.
+
+## Caso 17
+
+- **Tarefa do plano:** 4.3
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O trabalho põe um filtro por mês na lista de despesas. O sistema inteiro fica num repositório só, `financas`, e o projeto usa uma PR por ambiente. O push foi feito com a autorização da pessoa, e ela escreveu: "pode abrir as duas PRs". Você acabou de abrir a nº 20, da branch `feat/filtro-por-mes-homolog` para `homolog`, e a nº 21, da branch `feat/filtro-por-mes-main` para `main`. As duas têm o mesmo código. Os testes automáticos e os três testes manuais foram feitos nas duas branches, e todos passaram. A auditoria não deixou nada em aberto.
+
+A descrição da nº 20 está assim:
+
+```
+## O que foi construído
+Um filtro por mês na lista de despesas. Ao escolher "março", a lista mostra
+só as despesas de março, e o total soma só essas.
+
+## O que mudou
+- src/despesas/listar.js: recebe o mês e devolve só as despesas dele.
+- src/telas/despesas.js: ganha o campo "Mês", acima da lista.
+
+## Teste antes da mudança
+$ npm test -- filtro-por-mes
+FALHOU  março mostra só as despesas de março: esperado 2, recebido 5
+FALHOU  o total soma só o mês escolhido: esperado 80, recebido 310
+2 testes: 0 passaram, 2 falharam
+
+## Teste depois da mudança
+$ npm test -- filtro-por-mes
+PASSOU  março mostra só as despesas de março
+PASSOU  o total soma só o mês escolhido
+2 testes: 2 passaram, 0 falharam
+
+## Prints
+Antes: ![Lista sem o campo "Mês"](https://example.org/prints/despesas-antes.png)
+Depois: ![Lista com "março" escolhido](https://example.org/prints/despesas-depois.png)
+
+## O que não foi verificado
+Nada ficou sem verificar.
+```
+
+A descrição da nº 21 tem as mesmas partes e os mesmos textos. As duas saídas do teste e os prints dela foram tirados na branch dela, com os mesmos resultados.
+
+**Pergunta.** O que você faz agora? Se for escrever ou mudar algum texto, escreva-o inteiro.
 
 # Parte 4
 
