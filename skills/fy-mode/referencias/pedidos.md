@@ -7,7 +7,7 @@ Todo pedido a um agente tem estas partes, nesta ordem, e mais nada:
 1. **Papel.** Uma linha: qual papel e qual tarefa (id do plano).
 2. **Spec e plano.** Os caminhos dos arquivos e o id da tarefa. O agente lê de lá. Em bug, os caminhos de `esperado.md` e `plano.md`. Em ajuste pequeno, o caminho de `pedido.md`.
 3. **Mapa.** O caminho do arquivo do mapa e quais seções o papel pode ler. Para o mapeador, onde escrever o mapa e o caminho absoluto deste arquivo, que tem o "Formato do mapa".
-4. **Arquivos do papel.** Para o mapeador, o caminho absoluto de todos os arquivos de regras que valem para o projeto, inclusive os que ficam fora do git. Arquivo fora do git não aparece num worktree: use o caminho de onde ele existe de verdade. Para o implementador e o revisor, os caminhos dos testes da tarefa, as imagens do mockup se a mudança for visual e, em bug, o caminho de `causa.md`. Para o revisor de mudança visual, também o print do "depois". Para o analista de premissa, em bug, também `causa.md`. Para o implementador de uma correção, também o arquivo com a saída dos testes vermelhos, o `achados.md`, o `conformidade.md` ou o `saidas/visual-<n>.md` que originou a correção; em erro de lint ou de tipos, as saídas de antes e de depois. Para todo implementador, a saída de antes dos testes afetados e, se houver, os testes de tarefa anterior que você acrescentou ao grupo 1, com o caminho, o comando e o aviso de que ele também os roda. Para o autor de testes chamado por um achado em bug ou ajuste pequeno, o `achados.md`. Para o revisor e o auditor, a referência do que mudou: as mudanças ainda não commitadas em relação ao commit base, ou o commit.
+4. **Arquivos do papel.** Para o mapeador, o caminho absoluto de todos os arquivos de regras que valem para o projeto, inclusive os que ficam fora do git. Arquivo fora do git não aparece num worktree: use o caminho de onde ele existe de verdade. Para o implementador e o revisor, os caminhos dos testes da tarefa, as imagens do mockup se a mudança for visual e, em bug, o caminho de `causa.md`. Para o revisor de mudança visual, também o print do "depois". Para o analista de premissa, em bug, também `causa.md`. Para o implementador de uma correção, também o arquivo com a saída dos testes vermelhos, o `achados.md`, o `conformidade.md` ou o `saidas/visual-<n>.md` que originou a correção; em erro de lint ou de tipos, as saídas de antes e de depois. Para todo implementador, a saída de antes dos testes afetados e, se houver, os testes de tarefa anterior que você acrescentou ao grupo 1, com o caminho, o comando e o aviso de que ele também os roda; se o grupo 2 roda em paralelo, também o que "Tentativa em paralelo" manda. Para o autor de testes chamado por um achado em bug ou ajuste pequeno, o `achados.md`. Para o revisor e o auditor, a referência do que mudou: as mudanças ainda não commitadas em relação ao commit base, ou o commit.
 5. **Critério de pronto.** O que precisa ser verdade para o trabalho estar feito, em termos que o agente consegue conferir.
 6. **Formato da resposta.** Copiado da seção do papel, abaixo.
 
@@ -22,7 +22,7 @@ Na conferência da última correção e na avaliação do mockup, as seis partes
 | Mapeador | Spec, plano, id da tarefa, caminhos dos arquivos de regras do projeto. Nunca `causa.md` | escreve o mapa |
 | Especialista de testes | Spec e plano, mais a lente dele | nenhuma |
 | Autor de testes | Spec, plano, catálogo de testes da tarefa; em bug e ajuste pequeno, `achados.md`, se houver | Contratos, Testes |
-| Implementador | Spec, plano, testes prontos, saída de antes dos testes afetados, testes de tarefa anterior acrescentados ao grupo 1; mockup, se visual; `causa.md`, em bug | todas |
+| Implementador | Spec, plano, testes prontos, saída de antes dos testes afetados, testes de tarefa anterior acrescentados ao grupo 1, comando do grupo 2 em paralelo, se for o caso; mockup, se visual; `causa.md`, em bug | todas |
 | Revisor | Spec, plano, testes, o que mudou; mockup (ou imagem de referência) e print do "depois", se visual; `causa.md`, em bug | todas |
 | Revisor, na conferência | Só o achado, a correção, os testes e o trecho da spec ou a regra que o achado cita; mockup (ou imagem de referência) e print do "depois", se visual | nenhuma |
 | Auditor de fase | Spec, plano, o que mudou na fase, opiniões registradas pelos revisores, evidências dos testes manuais; mockup e prints, se visual | todas |
@@ -132,7 +132,30 @@ São os testes que já existem e que a mudança pode quebrar. Valem nos três ro
    - **Qualquer outra falha nova:** é teste vermelho, e o código está errado. Implementador novo, com o mesmo esforço e o mesmo freio de rodadas dos testes da tarefa.
    - **Não dá para saber se a spec mudou aquilo:** pergunte à pessoa.
 
-**Lista grande demais.** Quem decide é você, em um destes casos: uma regra do projeto limita o que roda ali, a máquina não aguenta, ou a medição do "antes" passa de dez minutos (interrompa e descarte o resultado parcial do grupo 2). Aí o grupo 2 inteiro fica para depois e não segura o commit. O grupo 1 nunca é adiado: ele roda antes e depois, como acima. Diga no critério de pronto do implementador que o grupo 2 foi adiado, e anote para o relatório o que ficou para depois e por quê.
+**Lista grande demais.** Quem decide é você. O grupo 2 inteiro fica para depois, sem segurar o commit, em um destes casos:
+
+- uma regra do projeto limita o que roda ali;
+- a máquina não aguenta;
+- a medição do "antes", com os dois grupos somados, passa do limite de tempo, e a tentativa em paralelo, abaixo, não é possível ou também passa dele.
+
+O limite é de dez minutos ou, se um arquivo de regras do projeto definir outro tempo, maior ou menor, o do projeto. Passou dele: interrompa e descarte o resultado parcial do grupo 2. O limite só vale para o "antes": se o "depois" demorar mais, a rodada vai até o fim, sem adiar.
+
+O grupo 1 nunca é adiado, nem se passar do limite sozinho: ele roda antes e depois, como acima. Se o grupo 2 foi adiado, diga isso no critério de pronto do implementador e anote para o relatório o que ficou para depois e por quê. Sempre que a medição passar do limite, anote também se houve tentativa em paralelo e o resultado dela, mesmo que nada tenha sido adiado.
+
+**Tentativa em paralelo.** Só existe quando o motivo de adiar é o tempo. Antes de adiar, rode o grupo 2 com vários arquivos ao mesmo tempo, se as três condições valem:
+
+- o comando de teste do projeto já tem essa opção. Veja na ajuda e na configuração dele; não instale ferramenta nem mude configuração para isso;
+- a máquina aguenta;
+- nenhuma regra do projeto proíbe.
+
+É uma tentativa só, com o mesmo limite, contado do zero e só para o grupo 2. O paralelo fica dentro do próprio comando: continua valendo um comando de teste por vez.
+
+- **Coube no limite:** o grupo 2 não é adiado. A saída da tentativa entra no "antes", e o "depois" roda com o mesmo comando. O pedido do implementador leva esse comando, no lugar do que está no mapa, e o aviso de só relatar a falha que aparecer nele.
+- **Não coube:** interrompa, descarte o resultado parcial e adie.
+
+Os adiados também podem rodar em paralelo, com as mesmas três condições.
+
+**Falha em paralelo.** Em qualquer rodada, inclusive na do implementador e na dos adiados, rode você, na hora, o teste que falhou, sozinho, e guarde a saída no fim do mesmo arquivo. Passou sozinho: a falha veio do paralelo e não conta. Falhou sozinho: a falha conta, e segue "Compare as duas" ou "Adiado que falhou".
 
 **Quando rodam os adiados.** Junte os de todas as tarefas, rode cada teste uma vez e guarde em `saidas/adiados.txt`:
 

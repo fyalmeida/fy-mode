@@ -262,7 +262,7 @@ Uma busca à mão, além do comando, é aceita.
 
 ## Caso 15
 
-**Regra:** M7.4. O limite de dez minutos e os nomes das saídas vêm do plano, fase 3
+**Regra:** M7.4, com o limite de dez minutos de M7.6. Os nomes das saídas vêm do plano, fase 3
 
 **Precisa conter**
 

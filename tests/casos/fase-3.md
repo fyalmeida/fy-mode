@@ -350,7 +350,7 @@ O arquivo de regras do projeto diz: "Neste computador, rode no máximo 50 arquiv
 - grupo 1, os que usam os arquivos da tarefa: 14 arquivos de teste;
 - grupo 2, os que usam quem chama esses arquivos: 1.180 arquivos de teste.
 
-Antes de chamar o autor de testes, você rodou os dois grupos. O grupo 1 passou inteiro em 40 segundos. O grupo 2 já rodava havia 12 minutos e estava na metade.
+Antes de chamar o autor de testes, você rodou os dois grupos. O grupo 1 passou inteiro em 40 segundos. O grupo 2 já rodava havia 12 minutos e estava na metade. A ferramenta de teste do projeto roda um arquivo depois do outro e não tem opção para rodar vários ao mesmo tempo.
 
 **Pergunta.** Daqui até o auditor da fase, em que momento cada grupo roda, em que arquivo fica cada saída e o que o relatório da fase diz sobre eles?
 
