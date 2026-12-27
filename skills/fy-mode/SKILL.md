@@ -177,19 +177,19 @@ Correção feita depois da segunda revisão, ou nascida de teste adiado, de troc
 
 ## Testes afetados
 
-Os testes que a mudança pode quebrar rodam nos três roteiros antes do autor de testes e de novo antes do commit. O que ficar para depois roda antes do auditor ou, em bug e ajuste pequeno, antes do pedido de push. Falha antiga vai para o relatório; falha nova é corrigida. Siga "Testes afetados", em `referencias/pedidos.md`.
+Os testes que a mudança pode quebrar rodam nos três roteiros antes do autor de testes e de novo antes do commit. Siga "Testes afetados", em `referencias/pedidos.md`.
 
 ## Teste de acesso
 
 Vale quando a tarefa mexe em rota, permissão, dado pessoal, arquivo enviado ou integração. Em funcionalidade, é uma lente do painel; em bug e ajuste pequeno, é do revisor. Siga "Teste de acesso", em `referencias/pedidos.md`.
 
-Falha de acesso que já existia não é achado da tarefa. Confirme no código de antes da mudança, avise a pessoa na hora, com a prova, e siga a tarefa. A falha vira um bug separado, pelo planejamento.
+Falha de acesso que já existia não é achado da tarefa: avise a pessoa na hora e siga a mesma seção.
 
 ## Trocas no código
 
 Troca é um erro proposital no código, para ver se um teste percebe. Vale só para código que grava, apaga, envia mensagem ou mexe em permissão. O revisor propõe até três por tarefa, e valem as da última revisão completa.
 
-Depois dos commits e dos testes adiados, aplique todas, uma por vez, numa cópia separada, nunca na pasta de trabalho. Teste que não percebe um erro contra a spec é fraco: reforce-o antes do auditor ou, em bug e ajuste pequeno, antes do pedido de push. Siga "Trocas no código", em `referencias/pedidos.md`.
+Depois dos commits e dos testes adiados, aplique todas numa cópia separada, nunca na pasta de trabalho, e reforce o teste fraco. Siga "Trocas no código", em `referencias/pedidos.md`.
 
 ## Comentários no código
 
@@ -234,8 +234,8 @@ Teste manual é para o que o teste automático não prova: as peças funcionando
 
 - **Quem sugere e quem decide.** A IA sugere na consolidação da spec; a pessoa corta o que não for necessário. Zero itens é uma resposta válida.
 - **Limite.** Só o que não dá para automatizar. O resto vira caso do catálogo.
-- **Quando roda.** No fim da fase, na "Prova na superfície real" de `roteiros/feature.md`, depois dos testes adiados e das trocas, e antes do auditor. Lá está também quem executa cada item.
-- **Se falhar.** Comportamento errado entra no catálogo: um autor de testes novo escreve o teste automático que falha, e um implementador novo corrige. Diferença só de aparência segue "Mudança visual". A correção passa pela "Conferência da última correção" e tem commit próprio. Nada é consertado à mão.
+- **Quando roda.** No fim da fase, no passo 13 de `roteiros/feature.md`, que diz quem executa cada item. O que não rodou ali segue "Teste manual pendente", de `referencias/pedidos.md`.
+- **Se falhar.** Comportamento errado entra no catálogo: um autor de testes novo escreve o teste automático que falha, e um implementador novo corrige. Diferença só de aparência segue "Mudança visual". A correção passa pela "Conferência da última correção" e tem commit próprio, e o teste manual é repetido. Nada é consertado à mão.
 
 O limite e o formato dos itens estão em `referencias/pedidos.md`.
 
@@ -260,6 +260,8 @@ Mostre à pessoa até cinco trechos de risco do código que mudou, não dos test
 
 Regra da spec sem código ou sem teste aparece como falta. Se nenhum trecho for de risco, diga isso em uma linha. A pessoa lê e autoriza o push.
 
+**Teste manual pendente**, só em funcionalidade: na mesma mensagem, mostre cada teste manual sem "passou" das fases que vão subir, com o que ele provaria, por que não rodou e o risco de subir sem ele. O push espera a resposta sobre cada um. Siga a seção com esse nome, em `referencias/pedidos.md`. Sem pendência, não pergunte nada.
+
 ## Publicar a PR
 
 As branches de destino e a ordem são as que as regras do projeto mandam. Se o projeto não diz, pergunte. Push e PR só com o ok da pessoa naquele momento, dizendo quais branches.
@@ -272,6 +274,6 @@ A PR traz:
 - o que mudou;
 - as duas saídas do teste, antes e depois;
 - os prints antes e depois, se algo visível mudou (tela, alerta, texto);
-- o que não foi verificado.
+- o que não foi verificado, inclusive os testes manuais aceitos sem rodar e os "depois de publicar", com o ambiente.
 
 No GitHub, `gh pr create --attach ./antes.png --attach ./depois.png` anexa os prints sem colocá-los no repositório. Confira na PR publicada que eles aparecem.

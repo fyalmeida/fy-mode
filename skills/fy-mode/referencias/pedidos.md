@@ -89,7 +89,7 @@ Tudo o que um agente precisa ler está em arquivo. Em funcionalidade, na pasta d
 | `trocas.md` | Cada troca da última revisão completa: a tarefa, `arquivo:linha`, o trecho, de, para, a regra da spec que ela quebraria e o resultado. O autor de testes e o implementador não recebem |
 | `saidas/<id-da-tarefa>-troca-<n>.txt` | A saída dos testes com a troca aplicada. Em bug e ajuste pequeno com uma tarefa só, `saidas/troca-<n>.txt` |
 | `saidas/visual-<n>.md` | Diferença entre a tela e o mockup: o print, o mockup e o que está diferente |
-| `testes-manuais.md` | Os testes manuais da fase, aprovados pela pessoa, com o resultado e a evidência de cada um |
+| `testes-manuais.md` | Os testes manuais de cada fase, aprovados pela pessoa, com o resultado e a evidência de cada um. Nos que sobem sem rodar, também a resposta da pessoa, com as palavras dela |
 
 O mockup aprovado fica em `mockup/`, na pasta da tarefa, em qualquer roteiro. Quem escreve tudo ali é você, no planejamento:
 
@@ -235,8 +235,40 @@ A IA sugere no máximo cinco por fase; a pessoa pode acrescentar. Cada item tem:
 - Resultado esperado: <o que se vê, com exemplo concreto>
 - Quem executa: IA ou pessoa
 - Evidência a guardar: <saída, captura de tela>
-- Resultado: passou | falhou | não executado
+- Resultado: passou | falhou | não executado: <motivo> | depois de publicar, em <ambiente>: <motivo de não dar para fazer antes>
+- Resposta da pessoa, se sobe sem rodar: "<as palavras dela>"
 ```
+
+## Teste manual pendente
+
+Vale onde há teste manual, ou seja, em funcionalidade. Em bug, a reprodução repetida no fim continua obrigatória: ela não vira pendência, e a pessoa não é chamada a dispensá-la.
+
+**Qual resultado marcar.** Quem marca é você, no passo 13 de `roteiros/feature.md`:
+
+- "não executado": dava para fazer antes do push, mas faltou algo, como uma pessoa, um equipamento ou um acesso. Escreva o motivo.
+- "depois de publicar": só dá para fazer com o código publicado. Escreva o ambiente e o motivo de não dar para fazer antes. A pessoa vê a marca antes do push.
+
+**O que é pendência.** Todo teste manual sem o resultado "passou", das fases que vão subir naquele push, inclusive de fases anteriores. Fase já publicada não conta. O que falhou é corrigido antes do pedido, conforme "Se falhar", em "Testes manuais" do `SKILL.md`.
+
+**No pedido de push.** A lista sai uma vez só, na mesma mensagem do pedido. Em cada item:
+
+- o que ele provaria;
+- por que não rodou;
+- o risco de subir sem ele, próprio daquele teste: o que pode dar errado e para quem;
+- a pergunta. No "não executado": rodar agora ou subir sem? No "depois de publicar", com o ambiente: ela aceita subir assim?
+
+Sem pendência, não pergunte nada sobre teste manual.
+
+**A resposta.** O push espera a resposta sobre cada item.
+
+- Silêncio não vale como resposta. Também não vale o que ela disse antes de a lista aparecer, como um "pode subir" ou um ok ao relatório da fase.
+- Respondeu só uma parte: grave essa parte e pergunte de novo só sobre o que falta. O que ela já respondeu depois de ver a lista não se pergunta outra vez, nem se o push for pedido de novo.
+- **Aceitou subir sem:** grave a resposta em `testes-manuais.md`, no item, com as palavras dela. O resultado continua o mesmo.
+- **Mandou rodar:** o teste roda antes do push, e você grava o resultado. Passou: o push segue, se ela já o autorizou e nada mais está pendente. Falhou: siga "Se falhar", em "Testes manuais" do `SKILL.md`, com a conferência e o commit próprio, repita o teste, grave o resultado e peça o push de novo. A autorização de antes não vale para a correção. O auditor não é chamado outra vez.
+
+**Na PR.** O teste aceito sem rodar e o "depois de publicar" entram em "o que não foi verificado", o segundo com o ambiente.
+
+**Depois da publicação.** Quando o código estiver no ambiente marcado, cada teste "depois de publicar" é feito por quem o faria antes: os da IA, você faz; os da pessoa, você pede a ela, com os passos prontos. O resultado entra em `testes-manuais.md`; o da pessoa, só quando ela responder. O trabalho não termina antes disso.
 
 ## Formato do mapa
 
