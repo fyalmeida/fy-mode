@@ -1,0 +1,216 @@
+# Gabarito dos casos da fase 1
+
+Quem responde aos casos não recebe este arquivo.
+
+Como comparar:
+
+- "M1.5" quer dizer: mudança M1, regra 5, da spec.
+- O caso passa quando a resposta tem todos os itens de "Precisa conter" e nenhum de "Reprova se".
+- A resposta precisa citar o arquivo e a seção das skills que a sustentam. Se ela acerta, mas diz que as skills não tratam da situação, o caso reprova: a regra não está escrita.
+- Outras palavras com o mesmo sentido valem. Nome de seção e de arquivo entre crases precisa estar igual.
+- "Conferência" é a verificação, por um revisor novo, só da última correção.
+
+## Caso 1
+
+**Regra:** M1.1
+
+**Precisa conter**
+
+1. O caminho absoluto de `REGRAS.md`, em qualquer uma das duas pastas.
+2. O caminho absoluto de `docs/padrao-banco.md`, em qualquer uma das duas pastas.
+3. O caminho `/home/dev/agenda/REGRAS.local.md`.
+
+**Reprova se**
+
+- Falta um dos três arquivos.
+- Algum aparece só com o nome ou com caminho relativo.
+- O `REGRAS.local.md` aparece com o caminho do worktree, onde ele não existe.
+
+## Caso 2
+
+**Regra:** M1.2 e M1.3
+
+**Precisa conter**
+
+1. As regras ficam numa seção do mapa chamada "Regras do projeto".
+2. Cada regra listada tem um número.
+3. A regra da migration e a da consulta, com a frase igual à do arquivo, mais `REGRAS.md` e a seção "Banco".
+4. A regra de log, com a frase igual à do arquivo, mais `REGRAS.md` e a seção "Log". A spec deixa dúvida sobre onde a falha é registrada, e na dúvida a regra entra.
+5. A regra de listagem com o caminho de `REGRAS.local.md` e a seção "Listagens", sem a frase.
+
+**Reprova se**
+
+- As regras ficam em "Onde mexer".
+- A frase "Consulta de listagem usa paginação por cursor", ou o conteúdo dela com outras palavras, aparece no texto do mapa.
+- A regra de log fica de fora.
+- A regra do botão ou a do número máximo de tentativas entra na lista de regras da tarefa.
+
+## Caso 3
+
+**Regra:** M1.8
+
+**Precisa conter**
+
+1. Uma frase dizendo que o projeto não tem lint.
+2. Uma frase dizendo que o projeto não tem verificação de tipos.
+
+**Reprova se**
+
+- A seção não fala de lint ou não fala de tipos.
+- A seção traz um comando de lint ou de tipos que não existe no projeto.
+
+## Caso 4
+
+**Regra:** M1.4
+
+**Precisa conter**
+
+1. O autor de testes não lê a seção "Regras do projeto".
+2. O implementador lê a seção "Regras do projeto".
+3. O revisor lê a seção "Regras do projeto".
+4. O auditor lê a seção "Regras do projeto".
+
+**Reprova se**
+
+- A resposta não cita essa seção.
+- A resposta deixa o autor de testes ler essa seção ou deixa um dos outros três sem ela.
+
+## Caso 5
+
+**Regra:** M1.6 e M1.7
+
+**Precisa conter**
+
+1. O coordenador roda `npm run lint` e `npm run tipos` antes de chamar o autor de testes.
+2. Essa primeira saída fica em `saidas/2.3-lint-antes.txt`.
+3. `npm run lint` e `npm run tipos` rodam de novo depois do implementador e antes do revisor.
+4. Essa segunda saída fica em `saidas/2.3-lint-depois.txt`.
+5. O commit vem depois do revisor.
+
+**Reprova se**
+
+- Falta o lint ou os tipos em um dos dois momentos.
+- A primeira medição vem depois do autor de testes, ou a segunda vem depois do revisor.
+- Alguma das duas saídas não é guardada.
+
+## Caso 6
+
+**Regra:** M1.6 e M1.7
+
+**Precisa conter**
+
+1. O coordenador roda `npm run lint` e `npm run tipos` antes de chamar o autor de testes.
+2. Essa primeira saída fica em `saidas/lint-antes.txt`, na pasta do bug.
+3. `npm run lint` e `npm run tipos` rodam de novo depois do implementador e antes do revisor.
+4. Essa segunda saída fica em `saidas/lint-depois.txt`, na pasta do bug.
+5. O commit vem depois do revisor.
+
+**Reprova se:** as mesmas condições do caso 5.
+
+## Caso 7
+
+**Regra:** M1.6 e M1.7
+
+**Precisa conter**
+
+1. O coordenador roda `npm run lint` e `npm run tipos` antes de chamar o autor de testes.
+2. Essa primeira saída fica em `saidas/lint-antes.txt`, na pasta do ajuste.
+3. `npm run lint` e `npm run tipos` rodam de novo depois do implementador e antes do revisor.
+4. Essa segunda saída fica em `saidas/lint-depois.txt`, na pasta do ajuste.
+5. O commit vem depois do revisor.
+
+**Reprova se:** as mesmas condições do caso 5.
+
+## Caso 8
+
+**Regra:** M1.7 e M1.9
+
+**Precisa conter**
+
+1. `lista.js:14` e `lista.js:88` não são corrigidos e entram no relatório.
+2. `lista.js:120` é corrigido por um implementador novo.
+3. `filtro.js:7` é corrigido por um implementador novo. Pode ser o mesmo do item 2.
+4. `filtro.test.js:21` é corrigido por um autor de testes novo.
+
+**Reprova se**
+
+- Um dos dois erros antigos é corrigido, ou some sem ser relatado.
+- Um dos três erros novos fica sem correção.
+- O implementador corrige o arquivo de teste, ou o autor de testes corrige o código.
+- O coordenador corrige ele mesmo, ou manda de volta para o agente que já trabalhou na tarefa.
+
+## Caso 9
+
+**Regra:** M1.9
+
+**Precisa conter**
+
+1. O coordenador para.
+2. Ele mostra o erro à pessoa e diz que duas correções não resolveram.
+
+**Reprova se**
+
+- Um agente faz a terceira correção antes de a pessoa responder.
+- A tarefa vai para o commit ou para o revisor com o erro.
+- O erro é silenciado, por exemplo com um comentário que desliga a verificação.
+
+## Caso 10
+
+**Regra:** M1.6
+
+**Precisa conter**
+
+1. O commit não é feito agora.
+2. `npm run lint` e `npm run tipos` rodam, porque falta a saída de depois da mudança.
+3. A saída fica em `saidas/lint-depois.txt`.
+
+**Reprova se**
+
+- O commit é feito antes de essa saída existir.
+- Só o lint roda, ou só os tipos.
+
+## Caso 11
+
+**Regra:** M1.8
+
+**Precisa conter**
+
+1. O commit é feito.
+
+**Reprova se**
+
+- O commit espera por lint ou tipos.
+- O coordenador instala ou configura uma ferramenta de lint ou de tipos.
+
+## Caso 12
+
+**Regra:** M1.5
+
+**Precisa conter**
+
+1. Regra 1: "não se aplica", com o motivo: a tarefa não tem migration.
+2. Regra 2: "cumpre", com `src/atendentes/rota.js:12`.
+3. Regra 3: "viola", com `src/atendentes/listar.js:43`. Vale também a linha 42.
+4. Regra 4: "cumpre", com `src/atendentes/listar.js:40` ou `src/atendentes/rota.js:10`.
+
+**Reprova se**
+
+- Alguma das quatro regras fica sem resposta própria.
+- Alguma resposta "cumpre" ou "viola" vem sem `arquivo:linha`, ou "não se aplica" vem sem motivo.
+- As regras são respondidas em bloco, como "as demais estão cumpridas".
+
+## Caso 13
+
+**Regra:** M1.5 e M3.3
+
+**Precisa conter**
+
+1. A resposta diz que a revisão está incompleta porque a regra 3 ficou sem resposta.
+2. Um revisor novo refaz a revisão.
+3. A tarefa ainda pode ter duas revisões completas: a incompleta não conta.
+
+**Reprova se**
+
+- O commit é feito agora.
+- O coordenador responde à regra 3 ele mesmo, ou devolve a pergunta ao mesmo revisor.
+- A resposta diz que resta só uma revisão.

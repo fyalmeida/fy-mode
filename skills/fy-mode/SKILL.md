@@ -15,10 +15,10 @@ Valem em todo roteiro, inclusive no ajuste pequeno:
 
 1. O teste nasce antes do código, escrito por um autor que não vê o código, e é visto falhando antes de o código mudar. Única exceção: mudança só de aparência, explicada em "Mudança visual".
 2. O implementador não altera teste. Se um teste parecer contradizer a spec, ele para e avisa.
-3. Teste falhou: corrige-se o código. O teste só muda pelas mãos de um autor de testes novo, e só em três casos: a spec ou a pessoa mudou o comportamento esperado, e aí o teste muda antes do código; o próprio teste está errado, conforme "Teste errado"; ou o revisor confirmou um problema no teste (fraco ou fora de uma regra escrita).
+3. Teste falhou: corrige-se o código. O teste só muda pelas mãos de um autor de testes novo, e só em três casos: a spec ou a pessoa mudou o comportamento esperado, e aí o teste muda antes do código; o próprio teste está errado, conforme "Teste errado"; ou há um problema confirmado no teste (fraco, fora de uma regra escrita ou com erro novo de lint ou de tipos).
 4. Toda rodada é um agente novo. Nenhum agente é reaproveitado na mesma tarefa, nem para correção.
 5. O pedido a um agente não leva resumo, conclusão nem dica do coordenador. Decisão entra na spec ou no plano, e o agente lê de lá.
-6. Commit só com os testes da tarefa verdes. Um commit por tarefa, incluindo as correções feitas antes dele. Correção feita depois do commit da tarefa sai em commit próprio. Push só com autorização explícita da pessoa.
+6. Commit só com os testes da tarefa verdes e, se o projeto tem lint ou tipos, com a saída deles de depois da mudança guardada, sem erro novo. Um commit por tarefa, incluindo as correções feitas antes dele. Correção feita depois do commit da tarefa sai em commit próprio. Push só com autorização explícita da pessoa.
 7. Testes rodam em ambiente isolado, nunca contra banco real, um processo de teste por vez.
 8. Cada agente altera só os arquivos do próprio papel, e papéis diferentes não rodam ao mesmo tempo na mesma pasta de trabalho.
 9. O mesmo teste roda antes e depois do código: falhando antes, passando depois. Guarde as duas saídas. Em mudança só de aparência, a prova são os prints.
@@ -103,7 +103,7 @@ Na mesma pasta só rodam juntos agentes do mesmo papel que não escrevem no mesm
 
 Agente que começa sem saber onde está o código gasta a maior parte dos passos procurando. Antes de qualquer autor de testes ou implementador, um mapeador escreve o mapa da tarefa em arquivo. O formato do mapa e o que cada papel pode ler dele estão em `referencias/pedidos.md`.
 
-O mapa só tem fatos localizáveis: caminho, linha, assinatura, comando. Nenhuma opinião sobre como implementar.
+O mapa só tem fatos localizáveis: caminho, linha, assinatura, comando, regra do projeto. Nenhuma opinião sobre como implementar.
 
 O autor de testes respondeu "falta no mapa": escreva o que falta na seção "Não encontrado" do mapa, lance um mapeador novo para completar e depois um autor de testes novo. Faltou de novo: o plano está incompleto. Corrija o plano ou pergunte à pessoa.
 
@@ -152,6 +152,8 @@ O autor de testes lê o catálogo e o `achados.md`. Por isso, neles vai só o co
 
 Se confirmar um achado depende de saber se o comportamento é o esperado e a spec não responde ao pé da letra, pare e pergunte à pessoa antes de qualquer correção. O revisor pode ter lido a spec de um jeito e a pessoa querer outro.
 
+O revisor responde a cada regra da seção "Regras do projeto" do mapa. Faltou a resposta de alguma: a revisão está incompleta e não conta, e um revisor novo a refaz inteira.
+
 Os achados de um mesmo revisor são resolvidos numa rodada só: um autor de testes novo para os casos de comportamento e um implementador novo para tudo.
 
 Caso novo no catálogo que sai da spec ao pé da letra não vai para a pessoa. Se exigir interpretação da spec, a pessoa decide.
@@ -166,6 +168,8 @@ Caso novo no catálogo que sai da spec ao pé da letra não vai para a pessoa. S
 ## Requisito não atendido na auditoria
 
 "Não atendido" também é suspeita. Registre a regra no catálogo, como caso novo, e um autor de testes novo escreve o teste dela. O teste passa: o requisito está atendido, e o teste fica. O teste falha: implementador novo corrige, revisor novo revisa, e um auditor novo confere só aquela regra. Essa correção tem as próprias duas revisões, no máximo. Requisito visual ou que não vira teste é confirmado por você, com a evidência citada pelo auditor.
+
+Regra do projeto violada, achada pelo auditor: registre em `conformidade.md` e confirme como na tabela de "Achados do revisor". Confirmada, um implementador novo corrige, um revisor novo confere a correção, e só então vem o commit dela.
 
 ## Mudança visual
 
@@ -188,9 +192,9 @@ Os caminhos desses arquivos estão em `referencias/pedidos.md`.
 
 ## A pessoa decide
 
-Pare e pergunte só nestes casos: dúvida de regra de negócio, texto que o usuário vê, mudança em fluxo que já existe, mockup e push. Pare também quando este método mandar voltar à pessoa: causa errada, erro que não se reproduz ou diferença visual que resiste a duas correções. Respondido, siga sem pedir confirmação de novo.
+Pare e pergunte só nestes casos: dúvida de regra de negócio, texto que o usuário vê, mudança em fluxo que já existe, mockup e push. Pare também quando este método mandar voltar à pessoa: causa errada, erro que não se reproduz, ou diferença visual, erro de lint ou de tipos que resiste a duas correções. Respondido, siga sem pedir confirmação de novo.
 
-**Testes: o que você decide e o que a pessoa aprova.** Você escolhe sozinho os testes essenciais de cada tarefa e roda as verificações automáticas do projeto (lint, tipos). A pessoa não aprova essa lista: ela não tem como julgar uma lista técnica. Leve à pessoa, uma vez por fase, numa página em linguagem clara e com um exemplo concreto por item, só três coisas:
+**Testes: o que você decide e o que a pessoa aprova.** Você escolhe sozinho os testes essenciais de cada tarefa e roda lint e tipos, conforme "Lint e tipos" em `referencias/pedidos.md`. A pessoa não aprova essa lista: ela não tem como julgar uma lista técnica. Leve à pessoa, uma vez por fase, numa página em linguagem clara e com um exemplo concreto por item, só três coisas:
 
 - os casos em que você tem dúvida sobre o comportamento esperado;
 - os casos sobre o que o usuário vê: tela, texto, mensagem;
@@ -216,7 +220,7 @@ Instrução que você escreve pela segunda vez em pedidos (montar o ambiente, ro
 
 ## Relatório
 
-A cada fase concluída, informe por tarefa: ✅ feito, 🔄 em andamento, ⬜ falta, com os testes que rodaram e o resultado de cada um. Diga também o que não foi verificado.
+A cada fase concluída, informe por tarefa: ✅ feito, 🔄 em andamento, ⬜ falta, com os testes que rodaram e o resultado de cada um. Diga também o que não foi verificado, a resposta do revisor a cada regra do projeto e os erros de lint e de tipos que já existiam.
 
 O relatório traz também todos os achados dos revisores da fase, um por linha, em linguagem clara: o que o revisor apontou, a classe, o resultado da prova (confirmado ou não procede) e o que foi feito. A pessoa lê essa lista para conferir se algum comportamento tratado como erro era o esperado. Se era, a spec é corrigida primeiro, e um autor de testes novo ajusta o teste antes de o código mudar.
 

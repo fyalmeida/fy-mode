@@ -8,11 +8,11 @@ Sem painel, sem auditor e sem plano. Os papéis continuam separados: quem escrev
 
 Os arquivos deste roteiro ficam numa pasta temporária fora do repositório: `pedido.md` (o pedido da pessoa, palavra por palavra, e as respostas dela), `mapa.md`, `achados.md`, `conformidade.md` e `saidas/`.
 
-1. **Mapeador.** Recebe o `pedido.md` e o caminho do arquivo de código. Ele escreve o `mapa.md` do arquivo: Contratos, Testes, Onde mexer e Não encontrado.
+1. **Mapeador.** Recebe o `pedido.md`, o caminho do arquivo de código e o de todos os arquivos de regras do projeto. Ele escreve o `mapa.md` do arquivo: Contratos, Testes, Onde mexer, Regras do projeto e Não encontrado. Com o mapa pronto, e antes do autor de testes, rode lint e tipos e guarde a saída em `saidas/lint-antes.txt`, conforme "Lint e tipos" do `pedidos.md`.
 2. **Autor de testes novo.** Recebe o `pedido.md` e as seções Contratos e Testes do mapa. Escreve o teste do comportamento pedido. Se um teste que já existe cobra o comportamento antigo, é ele quem atualiza esse teste. Rode e guarde a saída falhando. Mudança só de aparência pula este passo.
 3. **Implementador novo.** Recebe o teste pronto e não o altera. Em mudança visual, recebe também o mockup. Se precisar mexer num segundo arquivo de código, ele para e avisa: a tarefa deixou de ser ajuste pequeno.
-4. **Testes.** Rode o teste novo e os testes do arquivo alterado. Verde: guarde a saída do "depois". Vermelho: correção com implementador novo, um nível de esforço acima. O mesmo teste vermelho depois de duas correções: freio de rodadas.
+4. **Testes.** Rode o teste novo, os testes do arquivo alterado e, de novo, lint e tipos. Guarde a saída de lint e tipos em `saidas/lint-depois.txt`; erro novo segue "Lint e tipos" do `pedidos.md`. Testes verdes: guarde a saída do "depois". Teste vermelho: correção com implementador novo, um nível de esforço acima. O mesmo teste vermelho depois de duas correções: freio de rodadas.
 5. **Mudança visual.** Tire o print do "depois" e compare com o mockup ou, na troca de texto, com o texto do `pedido.md`, conforme o `SKILL.md`. Só siga se estiver igual.
-6. **Revisor novo.** Achados gravados no arquivo da classe deles, confirmados e tratados pela classe, conforme o `SKILL.md`. Opinião vai para o relatório como opcional. No máximo duas revisões.
+6. **Revisor novo.** Responde a cada regra do projeto listada no mapa; faltou alguma, um revisor novo refaz a revisão. Achados gravados no arquivo da classe deles, confirmados e tratados pela classe, conforme o `SKILL.md`. Opinião vai para o relatório como opcional. No máximo duas revisões.
 7. **Commit.** Um commit com a mudança e o teste.
-8. **Relatório.** O que mudou, as duas saídas do teste, os prints se houver e as opiniões do revisor. Push e PR conforme o `SKILL.md`.
+8. **Relatório.** O que mudou, as duas saídas do teste, os prints se houver, a resposta do revisor a cada regra do projeto, os erros de lint e de tipos que já existiam e as opiniões do revisor. Push e PR conforme o `SKILL.md`.
