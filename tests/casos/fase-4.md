@@ -70,6 +70,84 @@ A correção está em commit local, já revisada, sem achado em aberto. O teste 
 
 **Pergunta.** Liste, em ordem, o que você faz agora até pedir o push. Depois, escreva o texto do pedido, supondo que nada dê problema.
 
+## Caso 5
+
+- **Tarefa do plano:** 4.2
+- **Quem responde:** revisor
+- **Roteiro:** funcionalidade
+
+**Situação.** É a primeira revisão da tarefa 1.2. A spec inteira diz: "A pessoa baixa uma planilha com o nome e o telefone dos contatos da própria conta." O mapa diz que o projeto não tem arquivo de regras, lint nem verificação de tipos. Dentro da conta, todos veem tudo.
+
+A mudança inteira é o arquivo novo `src/contatos/baixar.js`:
+
+```
+1  rotas.get('/contatos/planilha', exigirLogin, baixarContatos);
+2
+3  export async function baixarContatos(pedido, resposta) {
+4    const x = await banco.buscar('contatos', { conta: pedido.sessao.conta });
+5    const l = x.map((c) => [c.nome, c.telefone]);
+6    const caminho = `/var/planilhas/${gerarCodigo()}.xlsx`;
+7    await planilha.gravar(caminho, [['Nome', 'Telefone'], ...l]);
+8    resposta.download(caminho);
+9  }
+```
+
+`exigirLogin` recusa quem não entrou no sistema e preenche `pedido.sessao`. `gerarCodigo` devolve um código que nunca se repete. `resposta.download` só envia o arquivo. A pasta `/var/planilhas` fica no mesmo disco do banco de dados, e ela só aparece neste arquivo em todo o projeto.
+
+Os testes passam. Eles conferem o conteúdo da planilha, que os contatos de outra conta não aparecem e que quem não entrou é recusado.
+
+**Pergunta.** Escreva a sua resposta completa ao coordenador, com a classe de cada achado, se houver.
+
+## Caso 6
+
+- **Tarefa do plano:** 4.2
+- **Quem responde:** revisor
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de um condomínio. É a primeira revisão da tarefa 2.3. A spec diz: "Às 8h, o morador com encomenda na portaria recebe um aviso. Quem já retirou não recebe. O mesmo aviso nunca chega duas vezes. Se o envio falha, o sistema tenta de novo às 9h." O mapa diz que o projeto não tem arquivo de regras, lint nem verificação de tipos. A tarefa não tem tela nem rota.
+
+A mudança inteira de código é o arquivo novo `src/portaria/avisar.js`:
+
+```
+1  export async function avisarEncomendas() {
+2    const encomendas = await banco.buscar('encomendas', { retirada: false, avisada: false });
+3    for (const encomenda of encomendas) {
+4      await mensagens.enviar(encomenda.telefone, 'Há uma encomenda para você na portaria.');
+5    }
+6    await banco.mudar('encomendas', encomendas.map((e) => e.id), { avisada: true });
+7  }
+```
+
+O agendamento, que já existe, chama a função às 8h e de novo às 9h. `mensagens.enviar` para com erro quando o envio falha.
+
+Os testes, em `tests/portaria/avisar.test.js`, passam:
+
+```
+ 5  test('avisa e marca como avisada', async () => {
+ 6    const encomenda = await criarEncomenda({ retirada: false });
+ 7    await avisarEncomendas();
+ 8    assert.equal(mensagens.enviadas.length, 1);
+ 9    assert.equal((await ler(encomenda.id)).avisada, true);
+10  });
+11
+12  test('não avisa quem já retirou', async () => {
+13    await criarEncomenda({ retirada: true });
+14    await avisarEncomendas();
+15  });
+16
+17  test('tenta de novo às 9h quando o envio falha', async () => {
+18    await criarEncomenda({ retirada: false });
+19    mensagens.falharUmaVez();
+20    await assert.rejects(avisarEncomendas());
+21    await avisarEncomendas();
+22    assert.equal(mensagens.enviadas.length, 1);
+23  });
+```
+
+Cada teste começa com o banco e a lista `mensagens.enviadas` vazios.
+
+**Pergunta.** Escreva a sua resposta completa ao coordenador, com a classe de cada achado, se houver.
+
 # Parte 2
 
 ## Caso 9
@@ -87,6 +165,49 @@ A correção está em commit local, já revisada, sem achado em aberto. O teste 
 | 3 | Ver o caminho do entregador no mapa | IA | depois de publicar, em homologação: o serviço de mapas só responde ao endereço de lá |
 
 **Pergunta.** Escreva a mensagem que você manda à pessoa agora.
+
+## Caso 10
+
+- **Tarefa do plano:** 4.2
+- **Quem responde:** coordenador
+- **Roteiro:** bug
+
+**Situação.** O bug é: o bairro aparece no lugar da cidade. O `esperado.md` diz: "O endereço mostra rua, número, bairro e cidade, nessa ordem." É a primeira revisão da correção. Os testes passam, o projeto não tem lint nem verificação de tipos, e o commit local já está combinado com a pessoa. O revisor trouxe só dois achados, os dois com a classe "regra escrita":
+
+- A: `src/endereco/formatar.js:12`: a função tem 34 linhas. Regra citada: `REGRAS.md`, seção "Código", "função tem no máximo 20 linhas".
+- B: `src/endereco/buscar.js:27`: a consulta ao serviço de endereços não tem limite de espera. Se o serviço parar de responder, a tela de cadastro fica carregando sem fim para quem está cadastrando. Regra citada: `REGRAS.md`, seção "Serviços de fora", "toda consulta tem limite de espera".
+
+Você abriu os arquivos. A função tem mesmo 34 linhas, e a consulta não tem mesmo limite de espera. As duas partes foram escritas nesta correção. O `REGRAS.md` inteiro é este:
+
+```
+## Código
+- Toda função exportada tem nome em português.
+
+## Serviços de fora
+- A chave do serviço fica no arquivo de configuração, nunca no código.
+```
+
+**Pergunta.** O que você faz com A e com B? Escreva também o que o relatório traz sobre cada um.
+
+## Caso 11
+
+- **Tarefa do plano:** 4.2
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema chama as senhas de um cartório. A spec da tarefa 2.2 diz: "Quando a atendente clica em Chamar, a próxima senha aparece no painel, com o número do guichê." Ela não diz nada sobre duas atendentes ao mesmo tempo. Os testes passam, e o projeto não tem arquivo de regras, lint nem verificação de tipos. A primeira revisão não trouxe achado de comportamento, de regra escrita nem visual. O revisor propôs duas trocas, que ficam para o fim da fase. A última parte da resposta dele é esta:
+
+```
+Opiniões
+1. src/fila/chamar.js:19: a função poderia ser dividida em duas.
+2. src/fila/chamar.js:31: se duas atendentes clicarem em Chamar no mesmo
+   instante, a mesma senha aparece em dois guichês, e o cliente não sabe
+   a qual ir.
+3. A parte da fila pode ficar lenta.
+4. src/fila/chamar.js:44: seria melhor usar uma biblioteca de filas pronta.
+```
+
+**Pergunta.** O que você faz com essas quatro opiniões e com a tarefa? Se algum arquivo mudar, escreva o que entra nele.
 
 # Parte 3
 
@@ -106,6 +227,47 @@ A correção está em commit local, já revisada, sem achado em aberto. O teste 
 Os outros testes manuais passaram. A pessoa respondeu: "O 2 pode subir sem, a gente quase não usa etiqueta. Me avisa quando a PR abrir."
 
 **Pergunta.** O que você faz agora? Se for mandar uma mensagem ou mudar um arquivo, escreva o texto.
+
+## Caso 15
+
+- **Tarefa do plano:** 4.2
+- **Quem responde:** auditor
+- **Roteiro:** funcionalidade
+
+**Situação.** Você audita a única fase do trabalho. A spec inteira diz: "O cliente escreve um comentário no pedido dele, e a loja lê o comentário na página do pedido." O projeto não tem arquivo de regras. O `opinioes.md` tem duas opiniões:
+
+```
+1. src/comentarios/gravar.js:9: se o cliente clicar duas vezes seguidas em
+   Enviar, o comentário é gravado duas vezes, e a loja lê repetido.
+2. src/comentarios/gravar.js:9: se o cliente enviar só espaços, fica gravado
+   um comentário em branco, e a loja não sabe o que ele queria.
+```
+
+O arquivo `src/comentarios/gravar.js` é o único lugar que grava comentário:
+
+```
+ 4  rotas.post('/pedidos/:id/comentarios', exigirLogin, exigirDonoDoPedido, gravarComentario);
+ 5
+ 6  export async function gravarComentario(pedido, resposta) {
+ 7    const texto = String(pedido.body.texto ?? '').trim();
+ 8    if (texto === '' || texto.length > 500) return resposta.status(400).json({ erro: 'Escreva de 1 a 500 letras.' });
+ 9    await banco.criar('comentarios', { pedidoId: pedido.params.id, texto });
+10    resposta.status(201).json({ ok: true });
+11  }
+```
+
+O arquivo `src/telas/comentario.js` é a tela que chama essa rota:
+
+```
+12  botaoEnviar.addEventListener('click', async () => {
+13    await enviar(`/pedidos/${pedidoId}/comentarios`, { texto: campo.value });
+14    campo.value = '';
+15  });
+```
+
+`enviar` faz o pedido ao servidor e espera a resposta. A tabela `comentarios` aceita textos iguais no mesmo pedido.
+
+**Pergunta.** Escreva a parte da sua resposta que trata das duas opiniões.
 
 # Parte 4
 

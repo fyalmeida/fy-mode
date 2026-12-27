@@ -141,9 +141,11 @@ O revisor relata e classifica. Todo achado é uma suspeita até ser confirmado, 
 | Classe | Critério | Onde entra | Como se confirma e quem resolve |
 |---|---|---|---|
 | Comportamento | O código faz algo diferente da spec | No catálogo de testes da tarefa, como caso novo, citando o trecho da spec. Em bug e ajuste pequeno, em `achados.md` | Autor de testes novo escreve o teste a partir da spec. Teste falha: a falha é real, e um implementador novo corrige. Teste passa: o achado não procede, e o teste fica |
-| Regra escrita | Viola uma regra que está num arquivo do projeto (convenção, arquitetura, duplicação proibida) ou "Comentários no código", abaixo | Em `conformidade.md`, citando a regra (arquivo e seção) e a violação (`arquivo:linha`). Violação dentro de um teste vai no catálogo ou no `achados.md` | Você abre os dois trechos citados e confere que a regra existe e que a violação está lá. Confere: siga "Regra violada", abaixo. Não confere: vira opinião |
+| Regra escrita | Viola uma regra que está num arquivo do projeto (convenção, arquitetura, duplicação proibida) ou "Comentários no código", abaixo | Em `conformidade.md`, citando a regra (arquivo e seção) e a violação (`arquivo:linha`). Violação dentro de um teste vai no catálogo ou no `achados.md` | Você abre os dois trechos citados e confere que a regra existe e que a violação está lá. Confere: siga "Regra violada", abaixo. Não confere: vai ao relatório como "não procede", e só vira opinião se cumprir o critério dela |
 | Visual | A tela está diferente do mockup aprovado ou, sem mockup, da imagem de referência | No arquivo `saidas/visual-<n>.md`, com o print, o mockup e a diferença | Você abre o print e o mockup e confere. Confere: implementador novo corrige e o print é tirado de novo |
-| Opinião | Não há spec nem regra escrita que sustente | No arquivo de opiniões da fase. Em bug e ajuste pequeno, no relatório, como opcional | Não abre rodada. O auditor da fase avalia, e a que ele disser que procede vai para o relatório, para a pessoa decidir. Em bug e ajuste pequeno, a pessoa decide |
+| Opinião | A spec não fala do caso, nenhuma regra escrita o cobre, e o revisor diz o que pode dar errado, em que situação e quem percebe | Em `opinioes.md`. Em bug e ajuste pequeno, no relatório, como opcional | Não abre rodada. O auditor avalia, e a que procede vai para o relatório. A pessoa decide. Siga "Opinião", em `referencias/pedidos.md` |
+
+Opinião sem esses dados não conta como achado: não entra em arquivo nem no relatório.
 
 **Teste fraco** (passaria com a funcionalidade errada) é achado de comportamento: um autor de testes novo reforça o teste. Passou, o teste reforçado fica. Falhou, implementador novo corrige.
 
@@ -152,9 +154,9 @@ O revisor relata e classifica. Todo achado é uma suspeita até ser confirmado, 
 - **Já existia, e a tarefa não mexeu nela** (compare com o commit base): marque "já existia" onde você a registrou e leve ao relatório. Não corrija; a tarefa segue. Se é falha de acesso, siga "Teste de acesso", abaixo.
 - **Corrigir exige mudar a spec ou crescer além da tarefa:** pare e pergunte à pessoa antes de qualquer correção, mostrando a regra e o que está em conflito com ela. A resposta entra na spec; em bug, no `esperado.md`; em ajuste pequeno, no `pedido.md`.
 
-O autor de testes lê o catálogo e o `achados.md`. Por isso, do achado vai para eles só o comportamento: o caso, o trecho da spec e um exemplo. Nada sobre como o código é feito e, em bug, nada sobre a causa.
+O autor de testes lê o catálogo e o `achados.md`: neles entra só o comportamento, com o trecho da spec e um exemplo, nunca o código nem a causa.
 
-Se confirmar um achado depende de saber se o comportamento é o esperado e a spec não responde ao pé da letra, pare e pergunte à pessoa antes de qualquer correção. O revisor pode ter lido a spec de um jeito e a pessoa querer outro.
+Se a spec trata do caso, mas não responde ao pé da letra se o comportamento é o esperado, pare e pergunte à pessoa antes de qualquer correção. O revisor pode ter lido a spec de um jeito e a pessoa querer outro.
 
 Os achados de um mesmo revisor são resolvidos numa rodada só: um autor de testes novo para os casos de comportamento e um implementador novo para tudo.
 

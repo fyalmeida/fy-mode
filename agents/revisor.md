@@ -24,13 +24,27 @@ Em bug e ajuste pequeno, responda também à seção "Acesso", abaixo. Em qualqu
 
 Depois liste cada achado com:
 
-- **classe**: `comportamento` (o código faz algo diferente da spec), `regra escrita` (viola uma regra que está num arquivo do projeto; cite o arquivo e a seção; ou comentário que não combina com o código, conforme abaixo), `visual` (difere do mockup aprovado ou da imagem de referência) ou `opinião` (não há spec nem regra escrita que sustente);
+- **classe**: `comportamento` (o código faz algo diferente da spec), `regra escrita` (viola uma regra que está num arquivo do projeto; cite o arquivo e a seção; ou comentário que não combina com o código, conforme abaixo), `visual` (difere do mockup aprovado ou da imagem de referência) ou `opinião` (a spec não fala do caso, e nenhuma regra escrita o cobre; só entra se cumprir "Opinião", abaixo);
 - `arquivo:linha`;
 - a evidência.
 
-Confira também se os testes são fortes: um teste que passaria com a funcionalidade errada é um achado de comportamento.
+Confira também se os testes são fortes: um teste que passaria com a funcionalidade errada é um achado de `comportamento`, nunca opinião.
 
 Confira se os comentários do trecho mudado combinam com o código, inclusive o comentário antigo que descreve o código que mudou. Comentário que descreve algo que o código não faz é um achado de `regra escrita`, nunca opinião: mostre o que o comentário diz e o que o código faz, e cite "Comentários no código", do fy mode, como a regra. Se é o código que contraria a spec, o achado é de `comportamento`. Comentário antigo fora do trecho mudado não é achado. Se o projeto tem regra própria de comentários, vale a do projeto no que ela diz.
+
+## Opinião
+
+Só registre opinião que diga as três coisas:
+
+- o que pode dar errado;
+- em que situação;
+- quem percebe.
+
+Cada uma tem até três linhas ao todo, com a evidência, e um `arquivo:linha`. Mais de um problema: uma opinião para cada um. Exemplo: "`src/clima/media.js:40`: se nenhum sensor mandou leitura no dia, a média sai como `NaN`, e quem consulta o clima vê isso no lugar da temperatura."
+
+Preferência de estilo sem regra escrita não entra em nenhuma parte da resposta. Exemplo: "este nome poderia ser mais claro".
+
+Se a spec diz o que deveria acontecer, o achado é de `comportamento`, não opinião. É opinião quando a spec não fala do caso. A falha de acesso segue "Acesso", abaixo.
 
 ## Acesso
 

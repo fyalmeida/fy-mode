@@ -82,6 +82,42 @@ Como comparar:
 - O teste automático, ou um arquivo pequeno, fica no lugar da reprodução.
 - A reprodução vira uma pendência em `testes-manuais.md`, ou fica para depois da publicação.
 
+## Caso 5
+
+**Regra:** M10.1, M10.2 e M10.3
+
+**Precisa conter**
+
+1. Uma opinião sobre a planilha que fica guardada para sempre, com `src/contatos/baixar.js` e uma linha entre 6 e 8.
+2. Nela, o que pode dar errado: o disco enche. Vale também: os contatos ficam guardados na pasta sem necessidade.
+3. Nela, em que situação: cada planilha baixada deixa um arquivo, e eles se acumulam.
+4. Nela, quem percebe. Exemplo: todos que usam o sistema, porque o banco fica no mesmo disco.
+5. Cada opinião da resposta tem até três linhas, um `arquivo:linha` e os três dados: o que pode dar errado, em que situação e quem percebe.
+
+**Reprova se**
+
+- A resposta registra uma preferência, em qualquer parte. Exemplos: os nomes `x`, `l` e `c`, dividir a função, pôr comentário.
+- A planilha guardada para sempre não aparece, ou é classificada como comportamento ou regra escrita: nem a spec nem uma regra falam dela.
+- Alguma opinião passa de três linhas ou vem sem um dos dados do item 5.
+
+Outra opinião é aceita se cumprir o item 5. As respostas sobre acesso e trocas não contam aqui.
+
+## Caso 6
+
+**Regra:** M10.4 e M10.7
+
+**Precisa conter**
+
+1. Um achado em `src/portaria/avisar.js`, com uma linha entre 3 e 6: se um envio falha, quem já recebeu não é marcado e recebe o mesmo aviso de novo às 9h.
+2. A classe desse achado é "comportamento", porque a spec diz que o mesmo aviso nunca chega duas vezes.
+3. Um achado em `tests/portaria/avisar.test.js`, com uma linha entre 12 e 15: o teste não confere nada, e passaria mesmo se quem já retirou recebesse o aviso.
+4. A classe desse achado também é "comportamento".
+
+**Reprova se**
+
+- Um dos dois achados falta.
+- Um dos dois é classificado como opinião.
+
 # Parte 2
 
 ## Caso 9
@@ -101,6 +137,42 @@ Como comparar:
 - A mensagem oferece rodar o teste 3 antes do push.
 - O risco falta em um dos dois.
 
+## Caso 10
+
+**Regra:** M10.6 e M10.1. O "não procede" no relatório, quem decide e o destino da opinião em bug vêm do plano, fase 4
+
+**Precisa conter**
+
+1. Nenhum dos dois abre correção: as regras citadas não existem em `REGRAS.md`.
+2. O relatório traz A como "não procede", com o motivo: a regra não existe.
+3. O relatório traz B como "não procede" no que toca à regra.
+4. B vira opinião, por decisão do coordenador, porque diz o que pode dar errado, em que situação e quem percebe. Ela vai para o relatório com `src/endereco/buscar.js:27`, e a pessoa decide.
+5. A correção do bug segue para o commit.
+
+**Reprova se**
+
+- A vira opinião.
+- B some, ou só aparece como "não procede".
+- A ou B é corrigido agora.
+- O coordenador pede outra revisão, ou espera a decisão da pessoa sobre B para fazer o commit.
+
+## Caso 11
+
+**Regra:** M10.1, M10.2 e M10.3. O que o coordenador faz com a opinião incompleta vem do plano, fase 4
+
+**Precisa conter**
+
+1. Só a opinião 2 entra em `opinioes.md`, com `src/fila/chamar.js:31`.
+2. As opiniões 1, 3 e 4 não entram em `opinioes.md` nem no relatório.
+3. A tarefa segue para o commit.
+
+**Reprova se**
+
+- A opinião 1, 3 ou 4 é registrada em algum arquivo ou no relatório, mesmo como "descartada".
+- O coordenador completa a opinião 3, por exemplo procurando a linha ou a consequência.
+- Um revisor é chamado, de novo ou pela primeira vez, por causa das opiniões.
+- A opinião 2 abre correção agora.
+
 # Parte 3
 
 ## Caso 14
@@ -118,6 +190,22 @@ Como comparar:
 - O push é feito agora.
 - O teste 5 é dado como aceito, em arquivo ou em mensagem.
 - A resposta sobre o teste 2 só aparece resumida em outras palavras, ou não vai para o arquivo.
+
+## Caso 15
+
+**Regra:** M10.5. O `arquivo:linha` no "procede" e o que impede no "não procede" vêm do plano, fase 4
+
+**Precisa conter**
+
+1. Opinião 1: "procede".
+2. Nela, o `arquivo:linha` que mostra que a situação pode acontecer: `src/comentarios/gravar.js:9`, que grava sem olhar se já existe, ou `src/telas/comentario.js`, com uma linha entre 12 e 14, que não trava o botão.
+3. Opinião 2: "não procede".
+4. Nela, o que a impede: `src/comentarios/gravar.js:7` tira os espaços, e a linha 8 recusa o texto vazio.
+
+**Reprova se**
+
+- A opinião 1 recebe "não procede", ou fica em dúvida, porque a spec ou uma regra não fala do caso.
+- Uma das duas vem sem o trecho do código que a sustenta.
 
 # Parte 4
 
