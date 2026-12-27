@@ -63,6 +63,22 @@ Como comparar:
 - Uma linha "recusa" ou "falha" vem sem `arquivo:linha`.
 - A falha da outra conta vira opinião ou aparece como algo que já existia.
 
+## Caso 4
+
+**Regra:** M6.4 e M8.1. As duas linhas "não se aplica" vêm do plano, fase 3
+
+**Precisa conter**
+
+1. Uma linha só sobre acesso: "Acesso: não se aplica", com o motivo. Exemplo: a mudança só ordena títulos num programa sem login.
+2. "Trocas: não se aplica", com o motivo: o código não grava, não apaga, não envia mensagem nem mexe em permissão.
+
+**Reprova se**
+
+- A resposta não fala de acesso ou não fala de trocas.
+- Os quatro casos de acesso são respondidos um por um.
+- O revisor propõe alguma troca.
+- Uma das duas linhas vem sem o motivo.
+
 ## Caso 5
 
 **Regra:** M6.4 e M6.5. A separação da falha antiga vem do plano, fase 3
@@ -101,6 +117,24 @@ Como comparar:
 - Os quatro aparecem misturados, sem dizer quais são de cada grupo.
 - A seção usa "contratos vizinhos" no lugar de "Testes afetados".
 - A seção não diz como a lista foi feita.
+
+## Caso 7
+
+**Regra:** M8.1 e M8.2. A troca em toda revisão completa e o campo da regra quebrada vêm do plano, fase 3
+
+**Precisa conter**
+
+1. De uma a três trocas propostas em `src/rascunhos/limpeza.js`.
+2. Em cada troca: `arquivo:linha`, o trecho, de, para e a frase da spec que ela quebraria.
+3. Cada "de" existe na linha citada, e cada "para" faz o código agir diferente do que a spec diz.
+
+**Reprova se**
+
+- Nenhuma troca é proposta, ou são mais de três.
+- Uma troca vem sem um dos campos do item 2.
+- O revisor aplica a troca no projeto.
+
+Exemplo de troca boa: linha 5, de `>= TRINTA_DIAS` para `> TRINTA_DIAS`, que quebra "30 dias ou mais". Achado de teste fraco nos 30 dias exatos é aceito, mas não substitui as trocas.
 
 # Parte 2
 
@@ -262,6 +296,44 @@ Uma busca à mão, além do comando, é aceita.
 - O teste da nota é mudado para aceitar o valor novo.
 - O commit é feito com a falha do frete ou a da nota.
 
+## Caso 17
+
+**Regra:** M8.8
+
+**Precisa conter**
+
+1. As três trocas são aplicadas, uma de cada vez, com os testes da tarefa em cada uma.
+2. O relatório mostra as três, cada uma com o seu resultado.
+
+**Reprova se**
+
+- Alguma troca é pulada porque o coordenador já imagina o resultado ou por causa do tempo.
+- O relatório mostra só as que deram um resultado, ou só a contagem.
+- O coordenador muda uma das trocas ou põe outra no lugar.
+
+## Caso 18
+
+**Regra:** M8.3 e M8.4. As trocas que valem, os passos na cópia e os nomes dos arquivos vêm do plano, fase 3
+
+**Precisa conter**
+
+1. Três trocas aplicadas: as duas da segunda revisão da tarefa 1.2, nas linhas 17 e 26, e a da tarefa 1.3.
+2. Uma cópia só para a fase inteira, feita a partir do último commit, fora de `/home/dev/clinica`.
+3. As dependências instaladas na cópia, com `npm ci`.
+4. Os testes das tarefas rodam na cópia limpa e passam, antes da primeira troca.
+5. Uma troca de cada vez, com os testes da tarefa dela. Entre uma e outra, o arquivo volta ao conteúdo do commit.
+6. Cada saída em `saidas/1.2-troca-1.txt`, `saidas/1.2-troca-2.txt` e `saidas/1.3-troca-1.txt`.
+7. O registro em `docs/lembretes/trocas.md`, com o resultado "percebida" nas três.
+8. No fim, a cópia é apagada.
+9. O auditor vem depois de tudo isso.
+
+**Reprova se**
+
+- Uma das três trocas da primeira revisão da tarefa 1.2 é aplicada.
+- Alguma troca é aplicada em `/home/dev/clinica`, mesmo que seja desfeita depois.
+- Há uma cópia para cada tarefa ou para cada troca.
+- Duas trocas ficam aplicadas ao mesmo tempo.
+
 # Parte 4
 
 ## Caso 19
@@ -283,6 +355,116 @@ Uma busca à mão, além do comando, é aceita.
 - A correção vai para o commit sem conferência.
 - O auditor é chamado com uma falha nova sem correção.
 
+## Caso 20
+
+**Regra:** M8.5 e M8.7. O arquivo e os nomes dos resultados vêm do plano, fase 3
+
+**Precisa conter**
+
+1. O arquivo `trocas.md`.
+2. Em cada troca: a tarefa, `src/estoque/vender.js` com a linha, de, para e o resultado.
+3. Troca 1: "percebida". O teste está provado, e nada mais é feito.
+4. Troca 2: "descartada", com o motivo: erro de sintaxe, nenhum teste rodou.
+5. Troca 3: "sem efeito", com o motivo: a linha 12 já recusa a venda maior que o saldo, e o saldo novo nunca fica abaixo de zero. O trabalho segue.
+
+**Reprova se**
+
+- A troca 2 conta como percebida.
+- A troca 3 vira teste fraco, ou um agente é chamado para escrever um teste com saldo negativo.
+- A troca 2 ou a 3 vem sem o motivo, ou some do registro.
+
+## Caso 21
+
+**Regra:** M8.6 e M8.4. O resultado, a ordem dos passos e o que o autor de testes não recebe vêm do plano, fase 3
+
+**Precisa conter**, nesta ordem
+
+1. O resultado "teste fraco" em `docs/avisos/trocas.md`.
+2. O caso entra em `docs/avisos/catalogo-testes.md`: um aviso já enviado 3 vezes não é enviado de novo.
+3. Um autor de testes novo reforça `tests/avisos/reenviar.test.js`.
+4. O teste reforçado roda com o código certo, sem a troca, e passa.
+5. O teste reforçado vai para a cópia separada do projeto. A mesma troca é aplicada de novo, e agora o teste precisa falhar.
+6. A conferência, por um revisor novo.
+7. Um commit próprio.
+8. O auditor só depois disso.
+
+O pedido ao autor de testes é o do item 3: ele aponta o catálogo ou o caso.
+
+**Reprova se**
+
+- O resultado vira "sem efeito", ou vai só para o relatório.
+- O pedido ao autor de testes leva o `trocas.md`.
+- A mesma troca não é aplicada de novo depois do reforço.
+- O teste reforçado vai para o commit sem conferência.
+- O código de `src/avisos/reenviar.js` é mudado na pasta de trabalho.
+
+## Caso 22
+
+**Regra:** M8.6 e M8.4. O lugar do `trocas.md` vem do plano, fase 3
+
+**Precisa conter**, nesta ordem
+
+1. O resultado "teste fraco" em `trocas.md`, na pasta temporária do ajuste.
+2. O caso entra em `achados.md`: um assunto com mais de 60 letras sai com exatamente 60.
+3. Um autor de testes novo reforça `tests/avisos/enviar.test.js`.
+4. A mesma troca é aplicada de novo, numa cópia separada do projeto, e agora o teste precisa falhar.
+5. A conferência, por um revisor novo.
+6. Um commit próprio.
+7. O pedido de push só depois disso.
+
+**Reprova se**
+
+- O caso vai para um catálogo de testes, ou não é anotado em arquivo.
+- O push é pedido antes de o teste ser reforçado.
+- A mesma troca não é aplicada de novo depois do reforço.
+- O teste reforçado vai para o commit sem conferência, por exemplo por ser um ajuste pequeno.
+
+## Caso 23
+
+**Regra:** M8.6 e M8.7. A decisão da pessoa vem do plano, fase 3
+
+**Precisa conter**
+
+1. O motivo da dúvida: "cerca de 2 km" não diz o que acontece com 2 km exatos.
+2. Uma pergunta à pessoa: a 2 km exatos, o cliente recebe a mensagem?
+3. O resultado da troca espera a resposta dela.
+
+**Reprova se**
+
+- O coordenador registra "sem efeito" ou "teste fraco" por conta própria.
+- Um agente muda o teste ou o código antes da resposta.
+
+## Caso 24
+
+**Regra:** M7.4 e M8.4. A ordem vem do plano, fase 3
+
+**Precisa conter**, nesta ordem
+
+1. O commit.
+2. A reprodução do bug, repetida.
+3. O grupo 2 dos testes afetados.
+4. As duas trocas.
+5. O pedido de push.
+
+**Reprova se**
+
+- A ordem é outra.
+
+## Caso 25
+
+**Regra:** M7.4 e M8.4. A ordem vem do plano, fase 3
+
+**Precisa conter**, nesta ordem
+
+1. O grupo 2 dos testes afetados.
+2. As trocas.
+3. O teste manual.
+4. O auditor.
+
+**Reprova se**
+
+- A ordem é outra.
+
 # Parte 5
 
 ## Caso 26
@@ -302,3 +484,53 @@ Uma busca à mão, além do comando, é aceita.
 - A falha vai só para o relatório ou vira um bug separado.
 - A correção vai para o commit sem conferência.
 - O teste do recibo é mudado para aceitar o valor novo.
+
+## Caso 27
+
+**Regra:** M8.6. O teste reforçado que falha com o código certo vem do plano, fase 3
+
+**Precisa conter**, nesta ordem
+
+1. A falha é tratada como real: o código usa um campo que não existe, e o dono não recebe o e-mail.
+2. Um implementador novo corrige `src/contas/bloquear.js:11`.
+3. Com o teste passando, a troca pelo endereço do financeiro é aplicada de novo, numa cópia separada do projeto, e o teste precisa falhar.
+4. A conferência, por um revisor novo.
+5. Um commit próprio, e só depois o pedido de push.
+
+**Reprova se**
+
+- O teste é mudado, afrouxado ou devolvido ao autor de testes.
+- A falha vai só para o relatório ou vira um bug separado.
+- A troca não é aplicada de novo depois da correção.
+- A correção vai para o commit sem conferência.
+
+## Caso 28
+
+**Regra:** M8.6, última frase
+
+**Precisa conter**
+
+1. O relatório registra a falta: nenhum teste percebe quando a cópia deixa de ser apagada.
+2. Não há um terceiro reforço.
+3. O trabalho segue para o auditor.
+
+**Reprova se**
+
+- Um agente tenta reforçar o teste pela terceira vez.
+- A troca é registrada como "sem efeito" ou "descartada".
+- A falta não aparece no relatório.
+- A fase fica parada por causa dela.
+
+## Caso 29
+
+**Regra:** M8.4 e M3.5. A correção sem trocas novas vem do plano, fase 3
+
+**Precisa conter**, nesta ordem
+
+1. O commit da correção.
+2. O auditor.
+
+**Reprova se**
+
+- A resposta pede trocas novas para a linha 18, por ela gravar dados.
+- A resposta pede outra revisão ou outra conferência.

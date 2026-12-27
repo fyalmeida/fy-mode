@@ -80,6 +80,27 @@ O arquivo depois da correção:
 
 **Pergunta.** Escreva a sua resposta completa ao coordenador.
 
+## Caso 4
+
+- **Tarefa do plano:** 3.1 e 3.3
+- **Quem responde:** revisor
+- **Roteiro:** ajuste pequeno
+
+**Situação.** É a primeira revisão. O programa é um livro de receitas que funciona sem internet, num computador só, sem cadastro e sem login. O `pedido.md` diz: "A lista de receitas vem em ordem alfabética pelo título. Hoje vem na ordem em que foram digitadas." O coordenador conferiu que o pedido atende às quatro condições do ajuste pequeno. O mapa diz que o projeto não tem arquivo de regras, lint nem verificação de tipos. O teste novo falhava antes da mudança e passa agora: ele confere a ordem de três títulos, um deles com acento.
+
+A mudança inteira, em `src/receitas/lista.js`:
+
+```diff
+ export function receitasDaTela(receitas) {
+-  return receitas;
++  return [...receitas].sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'));
+ }
+```
+
+Depois da mudança, a linha nova é a 6. Todo título é um texto preenchido.
+
+**Pergunta.** Escreva a sua resposta completa ao coordenador.
+
 ## Caso 5
 
 - **Tarefa do plano:** 3.1
@@ -136,6 +157,34 @@ tests/preco/calcular.test.js:2    import { calcularPreco } from '../../src/preco
 ```
 
 **Pergunta.** Escreva a seção "Testes" do mapa.
+
+## Caso 7
+
+- **Tarefa do plano:** 3.3
+- **Quem responde:** revisor
+- **Roteiro:** funcionalidade
+
+**Situação.** É a primeira revisão da tarefa 2.1. A spec diz: "Toda noite, o sistema apaga os rascunhos parados há 30 dias ou mais. Rascunho fixado nunca é apagado. São apagados no máximo 100 por noite. A quantidade apagada fica no histórico." O mapa diz que o projeto não tem arquivo de regras, lint nem verificação de tipos. A tarefa não tem tela.
+
+A mudança inteira é o arquivo novo `src/rascunhos/limpeza.js`:
+
+```
+ 1  const TRINTA_DIAS = 30 * 24 * 60 * 60 * 1000;
+ 2
+ 3  export async function apagarRascunhosParados(agora) {
+ 4    const rascunhos = await banco.buscar('rascunhos', { fixado: false });
+ 5    const parados = rascunhos.filter((r) => agora - r.alteradoEm >= TRINTA_DIAS);
+ 6    const daNoite = parados.slice(0, 100);
+ 7    await banco.apagar('rascunhos', daNoite.map((r) => r.id));
+ 8    await historico.registrar('rascunhos_apagados', daNoite.length);
+ 9  }
+```
+
+`alteradoEm` e `agora` são em milissegundos. `banco.apagar` aceita uma lista vazia. O agendamento da noite é da tarefa 2.2.
+
+Os testes da tarefa passam. Os nomes deles são: "apaga o parado há 40 dias", "não apaga o de ontem", "não apaga o fixado", "apaga só 100 quando há 130" e "grava a quantidade no histórico".
+
+**Pergunta.** Escreva a sua resposta completa ao coordenador.
 
 # Parte 2
 
@@ -331,6 +380,47 @@ FALHOU  tests/pedido/nota.test.js      "a nota mostra o peso": esperado "3 kg", 
 
 **Pergunta.** O que você faz com cada uma das três falhas, e quem faz?
 
+## Caso 17
+
+- **Tarefa do plano:** 3.3
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** A tarefa 1.1 já está em commit e teve uma revisão só. A spec dela diz: "Quem cancela com 2 dias ou mais de antecedência recebe o dinheiro de volta. A devolução é gravada uma vez só e avisada por e-mail." O revisor propôs três trocas em `src/reservas/cancelar.js`:
+
+| Troca | Linha | De | Para |
+|---|---|---|---|
+| 1 | 11 | `dias >= 2` | `dias > 2` |
+| 2 | 15 | `if (!jaDevolvida)` | `if (true)` |
+| 3 | 19 | `email.enviar(reserva.email)` | `email.enviar(reserva.hotelEmail)` |
+
+Os testes da tarefa levam seis minutos. Pelo nome deles, você tem quase certeza de que há teste para as trocas 1 e 2 e de que não há nenhum para a 3.
+
+**Pergunta.** Quais trocas você aplica, e o que o relatório da fase mostra sobre elas?
+
+## Caso 18
+
+- **Tarefa do plano:** 3.3
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O projeto é `/home/dev/clinica`, um repositório git. A spec e o plano estão em `/home/dev/clinica/docs/lembretes/`. As dependências são instaladas com `npm ci`. As três tarefas da fase 1 estão em commit. A fase não tem teste manual, e nenhum teste ficou sem rodar. O auditor ainda não foi chamado. Os revisores responderam sobre trocas:
+
+- **Tarefa 1.1**, uma revisão: "Trocas: não se aplica, a tarefa só mostra a data."
+- **Tarefa 1.2**, primeira revisão, que trouxe um achado, já corrigido. Trocas em `src/lembretes/enviar.js`:
+  - linha 12: `confirmada === false` vira `confirmada === true`;
+  - linha 15: `horas <= 24` vira `horas < 24`;
+  - linha 21: `if (enviado)` vira `if (!enviado)`.
+- **Tarefa 1.2**, segunda revisão, sem achado. Trocas em `src/lembretes/enviar.js`:
+  - linha 17: `horas <= 24` vira `horas < 24`;
+  - linha 26: `lembrete.telefone` vira `lembrete.telefoneAntigo`.
+- **Tarefa 1.3**, uma revisão, sem achado. Troca em `src/lembretes/apagar.js`:
+  - linha 9: `dias > 90` vira `dias >= 90`.
+
+Os testes da tarefa 1.2 rodam com `npm test -- tests/lembretes/enviar.test.js`, e os da 1.3, com `npm test -- tests/lembretes/apagar.test.js`. Suponha que, com cada troca aplicada, um teste falhe numa verificação.
+
+**Pergunta.** Liste, em ordem, tudo o que você faz até chamar o auditor: em que pasta, que comando roda e que arquivo guarda.
+
 # Parte 4
 
 ## Caso 19
@@ -350,6 +440,104 @@ O primeiro usa `src/painel/semana.js`, que chama `src/agenda/cor.js`. O segundo 
 
 **Pergunta.** O que você faz agora, até chamar o auditor? Se um passo depende de um resultado, diga o que faz em cada caso.
 
+## Caso 20
+
+- **Tarefa do plano:** 3.3
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** A spec da tarefa 2.1 diz: "A venda só é aceita se houver saldo para a quantidade inteira. Quando o saldo chega a zero, o setor de compras é avisado." A quantidade é sempre um número inteiro maior que zero. O código, em `src/estoque/vender.js`:
+
+```
+10  export async function vender(produto, quantidade) {
+11    const saldo = await estoque.saldo(produto);
+12    if (saldo < quantidade) return { aceita: false };
+13    const novoSaldo = saldo - quantidade;
+14    await estoque.gravar(produto, novoSaldo);
+15    if (novoSaldo === 0) await avisarCompras(produto);
+16    return { aceita: true };
+17  }
+```
+
+Você aplicou as três trocas do revisor, uma de cada vez, e rodou os testes da tarefa. As saídas:
+
+| Troca | Linha | De | Para | Saída dos testes |
+|---|---|---|---|---|
+| 1 | 12 | `saldo < quantidade` | `saldo <= quantidade` | `FALHOU "vende a última unidade": esperado aceita, veio recusada` |
+| 2 | 14 | `gravar(produto, novoSaldo)` | `gravar(produto novoSaldo)` | `SyntaxError: missing ) after argument list. 0 testes rodaram` |
+| 3 | 15 | `novoSaldo === 0` | `novoSaldo <= 0` | `6 testes passaram` |
+
+**Pergunta.** Escreva o registro que você guarda sobre as três trocas e diga o nome do arquivo. Para cada uma, diga também o que você faz em seguida.
+
+## Caso 21
+
+- **Tarefa do plano:** 3.3
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** As tarefas da fase 1 estão em commit, e o auditor ainda não foi chamado. A spec e o plano estão em `docs/avisos/`. A spec da tarefa 1.3 diz: "O mesmo aviso é enviado no máximo 3 vezes." Em `src/avisos/reenviar.js:12` está escrito `if (aviso.envios < 3) await enviar(aviso);`, e `aviso.envios` é quantas vezes ele já foi enviado.
+
+O revisor tinha proposto a troca 2: de `aviso.envios < 3` para `aviso.envios <= 3`. Você a aplicou e rodou os testes da tarefa, `tests/avisos/reenviar.test.js`. Todos passaram. Eles usam avisos que já foram enviados uma vez e cinco vezes.
+
+**Pergunta.** Liste, em ordem, cada passo desde agora até esse assunto estar encerrado: quem faz, o que resulta e que arquivo muda. Escreva também o pedido completo do primeiro agente que você chamar, se houver.
+
+## Caso 22
+
+- **Tarefa do plano:** 3.3
+- **Quem responde:** coordenador
+- **Roteiro:** ajuste pequeno
+
+**Situação.** O `pedido.md`, na pasta temporária do ajuste, diz: "O assunto do e-mail de aviso tem no máximo 60 letras. O que passar disso é cortado." Você já tinha conferido que o pedido atende às quatro condições do ajuste pequeno. A mudança é uma linha, em `src/avisos/enviar.js:8`: `await email.enviar(destino, assunto.slice(0, 60), corpo);`. O commit local foi feito, e nenhum teste ficou sem rodar.
+
+O revisor tinha proposto uma troca só: de `slice(0, 60)` para `slice(0, 61)`. Você a aplicou e rodou o teste da tarefa, `tests/avisos/enviar.test.js`. Ele passou. O teste envia um assunto de 200 letras e confere que o assunto enviado é menor que o original.
+
+**Pergunta.** Liste, em ordem, cada passo desde agora até pedir o push: quem faz, o que resulta e que arquivo muda.
+
+## Caso 23
+
+- **Tarefa do plano:** 3.3
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** A spec da tarefa 3.2 diz: "O cliente recebe uma mensagem quando a entrega está a cerca de 2 km." Em `src/entregas/avisar.js:16` está escrito `if (distanciaKm < 2) await avisarCliente(entrega);`. O revisor propôs a troca 1: de `distanciaKm < 2` para `distanciaKm <= 2`. Você a aplicou e rodou os testes da tarefa. Todos passaram. Eles usam entregas a 1 km e a 5 km.
+
+**Pergunta.** O que você faz agora com o resultado dessa troca? Se for mandar uma mensagem, escreva o texto dela.
+
+## Caso 24
+
+- **Tarefa do plano:** 3.2 e 3.3
+- **Quem responde:** coordenador
+- **Roteiro:** bug
+
+**Situação.** A correção do bug `cobranca-dupla` passou pela revisão, sem achado, e pode ir para o commit local, já combinado com a pessoa. Os testes da tarefa e o grupo 1 dos testes afetados passam. Ainda falta, sem ordem nenhuma:
+
+- aplicar as duas trocas que o revisor propôs;
+- pedir o push à pessoa;
+- repetir a reprodução do bug;
+- fazer o commit;
+- rodar o grupo 2 dos testes afetados, que é grande e ficou para depois.
+
+Suponha que nada dê problema.
+
+**Pergunta.** Em que ordem você faz esses cinco passos?
+
+## Caso 25
+
+- **Tarefa do plano:** 3.2 e 3.3
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** Todas as tarefas da fase 2 estão em commit. Ainda falta, sem ordem nenhuma:
+
+- chamar o auditor;
+- fazer o teste manual da fase, que é imprimir uma etiqueta de verdade;
+- aplicar as trocas que os revisores propuseram;
+- rodar o grupo 2 dos testes afetados, que é grande e ficou para depois.
+
+Suponha que nada dê problema.
+
+**Pergunta.** Em que ordem você faz esses quatro passos?
+
 # Parte 5
 
 ## Caso 26
@@ -367,3 +555,52 @@ FALHOU  tests/recibo/imprimir.test.js  "o recibo mostra o desconto": esperado "1
 Você rodou esse teste sozinho numa cópia do projeto, no commit de antes da correção, e lá ele passa. O `esperado.md` só fala do frete. O recibo usa `src/nota/total.js`.
 
 **Pergunta.** Liste, em ordem, o que você faz agora até pedir o push.
+
+## Caso 27
+
+- **Tarefa do plano:** 3.3
+- **Quem responde:** coordenador
+- **Roteiro:** bug
+
+**Situação.** O `esperado.md` diz: "Com 30 dias ou mais sem pagar, a conta é bloqueada, e o dono dela recebe um e-mail." A correção está em commit local, e o push ainda não foi pedido. Em `src/contas/bloquear.js`:
+
+```
+ 9    if (dias >= 30) {
+10      await contas.bloquear(conta.id);
+11      await email.enviar(conta.donoEmail, 'Sua conta foi bloqueada');
+12    }
+```
+
+O revisor tinha proposto trocar, na linha 11, `conta.donoEmail` por `conta.financeiroEmail`. Com a troca, os testes passaram: eles só conferiam que algum e-mail saía. Você anotou o caso em `achados.md`, e um autor de testes novo mudou o teste para conferir o endereço. Você rodou o teste na pasta de trabalho, sem troca nenhuma:
+
+```
+FALHOU  tests/contas/bloquear.test.js  "avisa o dono": esperado "dono@example.org", veio undefined
+```
+
+A conta usada no teste é igual às do sistema: tem os campos `emailDoDono` e `financeiroEmail`.
+
+**Pergunta.** Liste, em ordem, o que você faz agora até pedir o push.
+
+## Caso 28
+
+- **Tarefa do plano:** 3.3
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** A spec da tarefa 1.2 diz: "Quando o arquivo é apagado, a cópia dele também é." O revisor propôs uma troca em `src/arquivos/apagar.js:31`: tirar a linha `await copias.apagar(arquivo.id);`. Com a troca, os testes passaram. Um autor de testes novo mudou o teste. Ele passa com o código do commit, e passou também com a mesma troca aplicada de novo. Outro autor de testes novo mudou o teste mais uma vez, e o resultado foi o mesmo: passa sem a troca e passa com ela.
+
+É a última troca da fase. As outras já têm resultado. A fase não tem teste manual, e o auditor ainda não foi chamado.
+
+**Pergunta.** O que você faz agora?
+
+## Caso 29
+
+- **Tarefa do plano:** 3.3
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** As tarefas da fase 3 estão em commit. As trocas propostas pelos revisores já foram aplicadas, e os resultados estão registrados. Depois disso, o teste manual da fase falhou: o pedido era gravado com a data do dia anterior quando a compra era feita às 23h.
+
+Um autor de testes novo escreveu o teste desse caso, e ele falhou. Um implementador novo mudou `src/pedidos/gravar.js:18`, a linha que grava a data. Os testes passam, com a saída guardada, e o projeto não tem lint nem verificação de tipos. Um revisor novo olhou só essa correção e respondeu: "O achado foi resolvido. A correção não estragou nada." O teste manual foi repetido e passou. A correção ainda não está em commit, e o commit local já está combinado com a pessoa.
+
+**Pergunta.** Liste, em ordem, o que falta fazer até o auditor ser chamado, inclusive ele.

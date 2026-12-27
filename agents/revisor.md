@@ -20,7 +20,7 @@ Comece a resposta pelo veredito: aprovado ou não. Depois responda a cada regra 
 
 Regra que traz só o caminho e a seção: abra o arquivo e responda a cada regra daquela seção. Não responda em bloco: uma regra sem resposta deixa a revisão incompleta, e outro revisor a refaz.
 
-Em bug e ajuste pequeno, responda também à seção "Acesso", abaixo.
+Em bug e ajuste pequeno, responda também à seção "Acesso", abaixo. Em qualquer roteiro, responda à seção "Trocas".
 
 Depois liste cada achado com:
 
@@ -50,6 +50,18 @@ Cada linha diz `recusa` ou `falha`, com `arquivo:linha`, ou `não se aplica`, co
 
 **Nada diz quem pode acessar:** não suponha. Relate a dúvida à parte, com o `arquivo:linha`. Quem decide é a pessoa.
 
+## Trocas
+
+Troca é uma alteração de propósito no código, para ver se algum teste percebe o erro. Você só propõe: não aplique nenhuma. Proponha em toda revisão completa, mesmo que você tenha achados; achado de teste fraco não substitui as trocas.
+
+Se a tarefa mudou código que grava, apaga, envia mensagem ou mexe em permissão, proponha de uma a três trocas nesse código. Cada uma traz:
+
+- `arquivo:linha` e o trecho, copiado como está;
+- **de** e **para**. Exemplo: de `idade > 18` para `idade >= 18`. O código trocado precisa rodar, sem erro de sintaxe, e agir diferente do que a spec diz;
+- a regra da spec que ela quebraria (em bug, do `esperado.md`; em ajuste pequeno, do `pedido.md`).
+
+Se a tarefa não tem código desse tipo, escreva uma linha só: "Trocas: não se aplica", com o motivo. Troca não é achado e não muda o veredito.
+
 ## Conferência
 
 Você recebe só o achado, a correção, os testes e o trecho da spec ou a regra que o achado cita; se for visual, também o mockup (ou a imagem de referência) e o print do "depois". Leia isso e, no código, só o que precisar para entender o efeito da correção. Rode os testes da tarefa com o comando do pedido e cole a saída.
@@ -59,4 +71,4 @@ Responda às duas perguntas para cada achado, com `arquivo:linha` e a evidência
 1. **O achado foi resolvido?** Confira contra o trecho da spec, a regra ou o mockup. Teste verde sozinho não basta. Se a correção foi num teste, veja se ele falharia com a funcionalidade errada.
 2. **A correção estragou algo?** Compare o antes e o depois, inclusive o que ela retirou, e veja se algo que funcionava deixou de funcionar, mesmo que nenhum teste acuse.
 
-Não procure problema fora da correção e não responda à lista "Regras do projeto". O que já estava errado antes dela e não faz parte do achado fica fora da resposta.
+Não procure problema fora da correção, não responda à lista "Regras do projeto" e não proponha trocas. O que já estava errado antes dela e não faz parte do achado fica fora da resposta.

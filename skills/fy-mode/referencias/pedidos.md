@@ -86,6 +86,8 @@ Tudo o que um agente precisa ler está em arquivo. Em funcionalidade, na pasta d
 | `saidas/<id-da-tarefa>-lint-antes.txt` e `saidas/<id-da-tarefa>-lint-depois.txt` | A saída de lint e de tipos, antes e depois da mudança. Em bug e ajuste pequeno com uma tarefa só, `saidas/lint-antes.txt` e `saidas/lint-depois.txt` |
 | `saidas/<id-da-tarefa>-afetados-antes.txt` e `saidas/<id-da-tarefa>-afetados-depois.txt` | A saída dos testes afetados, antes e depois da mudança. Em bug e ajuste pequeno com uma tarefa só, `saidas/afetados-antes.txt` e `saidas/afetados-depois.txt` |
 | `saidas/adiados.txt` | A saída dos testes afetados que ficaram para depois |
+| `trocas.md` | Cada troca da última revisão completa: a tarefa, `arquivo:linha`, o trecho, de, para, a regra da spec que ela quebraria e o resultado. O autor de testes e o implementador não recebem |
+| `saidas/<id-da-tarefa>-troca-<n>.txt` | A saída dos testes com a troca aplicada. Em bug e ajuste pequeno com uma tarefa só, `saidas/troca-<n>.txt` |
 | `saidas/visual-<n>.md` | Diferença entre a tela e o mockup: o print, o mockup e o que está diferente |
 | `testes-manuais.md` | Os testes manuais da fase, aprovados pela pessoa, com o resultado e a evidência de cada um |
 
@@ -100,9 +102,9 @@ O mockup aprovado fica em `mockup/`, na pasta da tarefa, em qualquer roteiro. Qu
 
 Os prints ficam em `saidas/` e não entram no commit.
 
-Em bug, a pasta é `bugs/<id>/`, na pasta de documentação do projeto, com `esperado.md`, `causa.md`, `plano.md`, `mapa.md`, `achados.md`, `conformidade.md`, `saidas/` e, se a mudança tiver mockup, `mockup/`. O id do bug é o do chamado, ou um nome curto se não houver chamado.
+Em bug, a pasta é `bugs/<id>/`, na pasta de documentação do projeto, com `esperado.md`, `causa.md`, `plano.md`, `mapa.md`, `achados.md`, `conformidade.md`, `trocas.md`, `saidas/` e, se a mudança tiver mockup, `mockup/`. O id do bug é o do chamado, ou um nome curto se não houver chamado.
 
-Em ajuste pequeno, `pedido.md`, `mapa.md`, `achados.md`, `conformidade.md`, `saidas/` e, se a mudança tiver mockup, `mockup/` ficam numa pasta temporária fora do repositório.
+Em ajuste pequeno, `pedido.md`, `mapa.md`, `achados.md`, `conformidade.md`, `trocas.md`, `saidas/` e, se a mudança tiver mockup, `mockup/` ficam numa pasta temporária fora do repositório.
 
 ## Lint e tipos
 
@@ -132,9 +134,9 @@ São os testes que já existem e que a mudança pode quebrar. Valem nos três ro
 
 **Quando rodam os adiados.** Junte os de todas as tarefas, rode cada teste uma vez e guarde em `saidas/adiados.txt`:
 
-- em funcionalidade, no fim da fase: depois dos commits das tarefas e antes dos testes manuais e do auditor;
-- em bug, depois do commit e da reprodução repetida, e antes do pedido de push;
-- em ajuste pequeno, depois do commit e antes do pedido de push.
+- em funcionalidade, no fim da fase: depois dos commits das tarefas e antes das trocas, dos testes manuais e do auditor;
+- em bug, depois do commit e da reprodução repetida, e antes das trocas e do pedido de push;
+- em ajuste pequeno, depois do commit e antes das trocas e do pedido de push.
 
 Se uma regra do projeto só permite rodá-los mais tarde, o auditor ou o pedido de push espera.
 
@@ -143,7 +145,7 @@ Se uma regra do projeto só permite rodá-los mais tarde, o auditor ou o pedido 
 1. Rode só esse teste numa cópia separada do projeto, no commit de antes da fase; em bug e ajuste pequeno, no de antes da tarefa (da primeira, se houver mais de uma). Faça a cópia fora da pasta do projeto, por exemplo com `git worktree add --detach <pasta> <commit>`, e instale nela as dependências. Nunca volte o código da pasta de trabalho. No fim, apague a cópia, e só ela.
 2. **Falhou lá também:** já existia. Vai para o relatório e não bloqueia.
 3. **Passou lá:** a falha é nova. Um implementador novo corrige a tarefa que mexeu no arquivo que o teste usa. Se o teste cobra um comportamento que a spec mudou, quem corrige é um autor de testes novo, como no item 3 da lista acima.
-4. Rode de novo o teste que falhou, os da tarefa e o grupo 1 dela. Depois vêm a "Conferência da última correção", do `SKILL.md`, e um commit próprio. Só então chame o auditor ou, em bug e ajuste pequeno, peça o push.
+4. Rode de novo o teste que falhou, os da tarefa e o grupo 1 dela. Depois vêm a "Conferência da última correção", do `SKILL.md`, e um commit próprio. Só então siga para as trocas, porque a cópia delas nasce do último commit.
 
 ## Teste de acesso
 
@@ -170,6 +172,51 @@ Vale quando a tarefa mexe em rota (ou no código que atende a rota), permissão,
 Se corrigir a falha é o que a própria tarefa pede, ela não é um bug separado: é achado de comportamento.
 
 **A spec não diz quem pode acessar:** é dúvida para a pessoa, em qualquer momento, inclusive na revisão. Não suponha, nem pelo que o código já faz. A parte que depende da resposta espera, sem teste nem código novo e sem commit. A resposta entra na spec; em bug, no `esperado.md`; em ajuste pequeno, no `pedido.md`.
+
+## Trocas no código
+
+Troca é uma alteração de propósito no código, para ver se algum teste percebe o erro. Exemplo: `idade > 18` vira `idade >= 18`. Vale nos três roteiros, só para código que grava, apaga, envia mensagem ou mexe em permissão.
+
+**Quais valem.** Toda revisão completa propõe até três trocas por tarefa, ou responde "Trocas: não se aplica", com o motivo. Se houve segunda revisão, valem só as dela. Terminadas as revisões da tarefa, copie as que valem para o `trocas.md`, numeradas por tarefa.
+
+**Quando.** Uma vez, com tudo em commit:
+
+- em funcionalidade, no fim da fase: depois dos testes adiados e antes dos testes manuais e do auditor;
+- em bug, depois da reprodução repetida e dos testes adiados, e antes do pedido de push;
+- em ajuste pequeno, depois dos testes adiados e antes do pedido de push.
+
+**Como.** Quem aplica é você, e nunca na pasta de trabalho, nem para desfazer depois.
+
+1. Faça uma cópia só para a fase inteira (ou para o bug ou o ajuste), a partir do último commit e fora da pasta do projeto, por exemplo com `git worktree add --detach <pasta> <commit>`. Instale nela as dependências.
+2. Rode na cópia limpa os testes das tarefas que têm troca. Eles precisam passar. Se não passam, o problema é de ambiente: resolva antes da primeira troca.
+3. Aplique uma troca, rode os testes da tarefa dela e guarde a saída, com o nome que está em "Onde ficam os arquivos". Antes da próxima, devolva o arquivo ao conteúdo do commit; se um reforço levou a corrigir o código, ao conteúdo corrigido.
+4. Aplique todas, mesmo a que você acha que já sabe no que vai dar. Não mude uma troca nem ponha outra no lugar. Se uma correção mudou o trecho depois da revisão, faça a mesma alteração no trecho novo; se ele não existe mais, a troca é "descartada".
+5. Com todas as trocas resolvidas, inclusive os reforços, apague a cópia, e só ela.
+
+**Resultado.** Escreva um destes no `trocas.md`, em cada troca:
+
+| O que aconteceu | Resultado | O que fazer |
+|---|---|---|
+| Um teste falhou numa verificação de comportamento | "percebida" | Nada: o teste está provado |
+| Falhou por erro de sintaxe ou de ambiente | "descartada", com o motivo | Nada: não prova nem reprova o teste |
+| Os testes passaram, e a spec diz o que deveria acontecer | "teste fraco" | Reforce o teste, como abaixo |
+| Os testes passaram, e a troca não muda nada que a spec descreve | "sem efeito", com o motivo | Nada. Quem decide isso é você |
+| Os testes passaram, e a spec é ambígua sobre o que deveria acontecer | Nenhum ainda | Pergunte à pessoa. Nenhum teste nem código muda antes da resposta, que entra na spec (em bug, no `esperado.md`; em ajuste pequeno, no `pedido.md`) e define o resultado |
+
+**Teste fraco**, nesta ordem:
+
+1. Registre o caso no catálogo; em bug e ajuste pequeno, no `achados.md`. Vai só o comportamento, com o trecho da spec e um exemplo, sem citar a troca nem o código.
+2. Um autor de testes novo reforça o teste, na pasta de trabalho. O pedido dele não leva o `trocas.md`.
+3. Rode o teste reforçado na pasta de trabalho, com o código certo, sem troca. Falhou: a falha é real, e um implementador novo corrige o código. O teste não é afrouxado.
+4. Com o teste passando, leve-o para a cópia, junto com a correção do código, se houve. Aplique a mesma troca de novo: agora o teste precisa falhar numa verificação de comportamento. Acrescente a saída ao arquivo da troca e anote o reforço no `trocas.md`.
+5. A troca foi percebida: vêm a "Conferência da última correção", do `SKILL.md`, e um commit próprio, com o teste e a correção, se houve.
+6. Não foi percebida: um segundo reforço, com outro autor de testes novo, desde o item 2. Continuou sem perceber: não há terceiro, e o analista de premissa não entra. Devolva o teste ao conteúdo do commit, leve a falta ao relatório (o que nenhum teste percebe) e siga o roteiro. Se um reforço revelou uma falha real, o teste e a correção dela ficam, com a conferência e o commit próprio.
+
+O auditor ou o pedido de push só vem depois disso.
+
+**Relatório.** Todas as trocas do `trocas.md` aparecem, uma por linha, com o resultado e, em "descartada" e "sem efeito", o motivo. A falta que restou aparece como falta.
+
+**Depois das trocas**, correção nova, como a que nasce do teste manual ou da auditoria, não pede trocas novas nem repete as antigas: ela tem a conferência.
 
 ## Formato do teste manual
 
@@ -241,9 +288,9 @@ O mapa só tem fatos localizáveis: caminho, linha, assinatura, comando, regra d
 
 **Implementador.** Os arquivos alterados, a saída dos testes da tarefa e a dos testes afetados, e o que ele precisou procurar fora do mapa. Ou "teste contradiz a spec", com o teste e o trecho da spec.
 
-**Revisor.** Primeiro o veredito: aprovado ou não. Depois, uma linha para cada regra da seção "Regras do projeto" do mapa, pelo número: "cumpre" ou "viola", com `arquivo:linha`, ou "não se aplica", com o motivo. Em bug e ajuste pequeno, também uma linha para cada um dos quatro casos de "Teste de acesso": "recusa" ou "falha", com `arquivo:linha`, ou "não se aplica", com o motivo. Se a tarefa não mexe em nada da lista de lá, uma linha só: "Acesso: não se aplica", com o motivo. Regra ou caso sem resposta deixa a revisão incompleta: ela não conta, e um revisor novo a refaz inteira. Depois cada achado com classe (comportamento, regra escrita, visual ou opinião), `arquivo:linha` e a evidência. Separada dos achados, a falha de acesso que já existia, com `arquivo:linha` e o caminho que leva a ela. O revisor roda os testes da tarefa e cola a saída.
+**Revisor.** Primeiro o veredito: aprovado ou não. Depois, uma linha para cada regra da seção "Regras do projeto" do mapa, pelo número: "cumpre" ou "viola", com `arquivo:linha`, ou "não se aplica", com o motivo. Em bug e ajuste pequeno, também uma linha para cada um dos quatro casos de "Teste de acesso": "recusa" ou "falha", com `arquivo:linha`, ou "não se aplica", com o motivo. Se a tarefa não mexe em nada da lista de lá, uma linha só: "Acesso: não se aplica", com o motivo. Regra ou caso sem resposta, ou resposta sem as trocas, deixa a revisão incompleta: ela não conta, e um revisor novo a refaz inteira. Depois cada achado com classe (comportamento, regra escrita, visual ou opinião), `arquivo:linha` e a evidência. Em seguida, de uma a três trocas, cada uma com `arquivo:linha`, o trecho, de, para e a regra da spec que ela quebraria; se a tarefa não tem código que grava, apaga, envia mensagem ou mexe em permissão, "Trocas: não se aplica", com o motivo. Separada dos achados, a falha de acesso que já existia, com `arquivo:linha` e o caminho que leva a ela. O revisor roda os testes da tarefa e cola a saída.
 
-**Revisor, na conferência.** Para cada achado, as duas respostas, com `arquivo:linha` e a evidência: o achado foi resolvido, sim ou não; a correção estragou algo, sim ou não, e o quê. Depois, a saída dos testes da tarefa. Sem lista de regras e sem achado fora da correção.
+**Revisor, na conferência.** Para cada achado, as duas respostas, com `arquivo:linha` e a evidência: o achado foi resolvido, sim ou não; a correção estragou algo, sim ou não, e o quê. Depois, a saída dos testes da tarefa. Sem lista de regras, sem trocas e sem achado fora da correção.
 
 **Auditor de fase.** Para cada requisito da spec coberto pela fase: atendido, não atendido ou não verificável, com evidência. Depois, cada violação da seção "Regras do projeto" dos mapas, com a regra (arquivo e seção) e `arquivo:linha`. Por fim, cada opinião dos revisores: procede, com a regra ou o trecho da spec, ou não procede.
 

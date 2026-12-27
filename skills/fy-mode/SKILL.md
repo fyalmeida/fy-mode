@@ -169,10 +169,10 @@ Caso novo no catálogo que sai da spec ao pé da letra não vai para a pessoa.
 
 ## Conferência da última correção
 
-Correção feita depois da segunda revisão, ou nascida de teste adiado, da auditoria ou do teste manual, só vai para o commit depois da conferência, mesmo quando só o teste mudou.
+Correção feita depois da segunda revisão, ou nascida de teste adiado, de troca, da auditoria ou do teste manual, só vai para o commit depois da conferência, mesmo quando só o teste mudou.
 
 1. **Antes:** os testes da tarefa e o do achado passam, e os afetados não têm falha nova; no visual, o print novo está igual ao mockup; em regra escrita, você viu que a violação sumiu.
-2. **Conferência:** um revisor novo olha só a correção: o achado foi resolvido? Ela estragou algo? Não conta como revisão. Use o "Pedido da conferência", de `referencias/pedidos.md`.
+2. **Conferência:** um revisor novo olha só a correção. Não conta como revisão. Use o "Pedido da conferência", de `referencias/pedidos.md`.
 3. **Resposta boa:** commit. **Resposta ruim:** não lance outra correção; pare e mostre à pessoa o que falta, com uma recomendação. Se ela mandar corrigir, vem outra conferência.
 
 ## Testes afetados
@@ -184,6 +184,12 @@ Os testes que a mudança pode quebrar, listados no mapa, rodam nos três roteiro
 Vale quando a tarefa mexe em rota, permissão, dado pessoal, arquivo enviado ou integração. Em funcionalidade, é uma lente do painel; em bug e ajuste pequeno, é do revisor. Siga "Teste de acesso", em `referencias/pedidos.md`.
 
 Falha de acesso que já existia não é achado da tarefa. Confirme no código de antes da mudança, avise a pessoa na hora, com a prova, e siga a tarefa. A falha vira um bug separado, pelo planejamento.
+
+## Trocas no código
+
+Troca é um erro proposital no código, para ver se um teste percebe. Vale só para código que grava, apaga, envia mensagem ou mexe em permissão. O revisor propõe até três por tarefa, e valem as da última revisão completa.
+
+Depois dos commits e dos testes adiados, aplique todas, uma por vez, numa cópia separada, nunca na pasta de trabalho. Teste que não percebe um erro contra a spec é fraco: reforce-o antes do auditor ou, em bug e ajuste pequeno, antes do pedido de push. Siga "Trocas no código", em `referencias/pedidos.md`.
 
 ## Comentários no código
 
@@ -214,8 +220,6 @@ Dispensam mockup e avaliação, mas não os prints: a troca só de texto e o bug
 
 Os prints usam dados de teste, nunca de cliente.
 
-Os caminhos desses arquivos estão em `referencias/pedidos.md`.
-
 ## A pessoa decide
 
 Pare e pergunte só nestes casos: dúvida de regra de negócio (inclusive quem pode acessar), texto que o usuário vê, mudança em fluxo que já existe, mockup e push. Pare também quando este método mandar voltar à pessoa: causa errada, erro que não se reproduz, regra do projeto que só se cumpre mudando a spec ou crescendo além da tarefa, conferência com resposta ruim, ou diferença visual, erro de lint ou de tipos que resiste a duas correções. Respondido, siga sem pedir confirmação de novo.
@@ -229,11 +233,11 @@ Toda recomendação à pessoa, inclusive em arquivo ou sugestão de teste manual
 Teste manual é para o que o teste automático não prova: as peças funcionando juntas de verdade, a tela e o texto como o usuário vê, o serviço de terceiro real, e a pergunta "era isso mesmo que eu queria?".
 
 - **Quem sugere e quem decide.** A IA sugere na consolidação da spec; a pessoa corta o que não for necessário. Zero itens é uma resposta válida.
-- **Limite.** A IA sugere no máximo cinco por fase; a pessoa pode acrescentar. Item que dá para automatizar vira caso do catálogo e sai da lista.
-- **Quando roda.** No fim da fase, na "Prova na superfície real" de `roteiros/feature.md`, depois dos testes adiados e antes do auditor. Lá está também quem executa cada item.
+- **Limite.** Só o que não dá para automatizar. O resto vira caso do catálogo.
+- **Quando roda.** No fim da fase, na "Prova na superfície real" de `roteiros/feature.md`, depois dos testes adiados e das trocas, e antes do auditor. Lá está também quem executa cada item.
 - **Se falhar.** Comportamento errado entra no catálogo: um autor de testes novo escreve o teste automático que falha, e um implementador novo corrige. Diferença só de aparência segue "Mudança visual". A correção passa pela "Conferência da última correção" e tem commit próprio. Nada é consertado à mão.
 
-O formato de cada item está em `referencias/pedidos.md`.
+O limite e o formato dos itens estão em `referencias/pedidos.md`.
 
 ## Repetição vira script
 
