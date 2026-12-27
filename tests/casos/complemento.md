@@ -94,6 +94,24 @@ Suponha que nenhum agente encontre problema.
 
 **Pergunta.** O que você faz com os testes afetados, desde agora até pedir o push? Diga o comando, o momento e o arquivo de cada saída.
 
+## Caso 3
+
+- **Tarefa do plano:** 4.6
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de uma papelaria. A única mudança de tela da fase 2 é o texto de um botão: "OK" virou "Enviar pedido". Foi a pessoa que deu o texto novo, e por isso não há mockup. Todas as tarefas da fase estão em commit. Ainda falta, sem ordem nenhuma:
+
+- comparar a tela pronta com o que foi pedido;
+- chamar o auditor;
+- aplicar as trocas que os revisores propuseram;
+- fazer o teste manual da fase, que é enviar um pedido de verdade ao fornecedor;
+- rodar o grupo 2 dos testes afetados, que é grande e ficou para depois.
+
+É você quem faz o teste manual. Suponha que nada dê problema.
+
+**Pergunta.** Em que ordem você faz esses cinco passos? Com o que você compara a tela? E quais agentes são chamados desde agora até o fim da lista?
+
 # Parte 2
 
 ## Caso 4
@@ -128,6 +146,31 @@ Uso: npm test -- [opções] <arquivos ou pastas>
 O arquivo de regras do projeto diz: "Os testes usam todos o mesmo banco de exemplo. Rode um arquivo de teste por vez."
 
 **Pergunta.** Em cada projeto, quando e como roda cada grupo, daqui até o auditor da fase? E o que o relatório da fase diz sobre os testes afetados?
+
+## Caso 5
+
+- **Tarefa do plano:** 4.6
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é a agenda de um salão. A spec e o plano estão em `docs/agenda/`, e o mockup aprovado é `docs/agenda/mockup/agenda.png`. A fase 1 tem três tarefas, todas revisadas e em commit:
+
+| Tarefa | O que mudou | Teste da tarefa |
+|---|---|---|
+| 1.1 | A tela da agenda mostra os horários do dia | `tests/agenda/lista.test.js` |
+| 1.2 | O cálculo dos feriados, sem tela | `tests/feriados/calculo.test.js` |
+| 1.3 | A tela da agenda mostra os horários bloqueados | `tests/agenda/bloqueio.test.js` |
+
+A fase não tem trocas nem teste manual, e nenhum teste ficou para depois. No fim da fase, a tela pronta, em `docs/agenda/saidas/agenda.png`, foi comparada com o mockup. O resultado está em `docs/agenda/saidas/visual-1.md`:
+
+```
+Tela: agenda do dia
+1. Espaço entre os horários: 4 px na tela, 16 px no mockup.
+```
+
+Um implementador novo mudou uma linha, `src/agenda/agenda.css:22`, de `gap: 4px;` para `gap: 16px;`. Os testes passam, com a saída em `docs/agenda/saidas/testes-depois-visual.txt`. O projeto não tem lint nem verificação de tipos. A foto da tela corrigida está em `docs/agenda/saidas/agenda-corrigida.png`, e nela o espaço parece certo. A mudança ainda não está em commit, e o commit local já está combinado com a pessoa.
+
+**Pergunta.** Liste, em ordem, o que você faz agora até chamar o auditor. Se for chamar um agente antes dele, escreva o pedido completo.
 
 # Parte 3
 

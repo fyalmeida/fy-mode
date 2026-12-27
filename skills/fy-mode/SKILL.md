@@ -173,7 +173,7 @@ Caso novo no catálogo que sai da spec ao pé da letra não vai para a pessoa.
 
 ## Conferência da última correção
 
-Correção feita depois da segunda revisão, ou nascida de teste adiado, de troca, da auditoria ou do teste manual, só vai para o commit depois da conferência, mesmo quando só o teste mudou.
+Correção feita depois da segunda revisão, ou nascida de teste adiado, de troca, do teste manual, da comparação da tela no fim da fase ou da auditoria, só vai para o commit depois da conferência, mesmo quando só o teste mudou.
 
 1. **Antes:** os testes da tarefa e o do achado passam, e os afetados não têm falha nova; no visual, o print novo está igual ao mockup; em regra escrita, você viu que a violação sumiu.
 2. **Conferência:** um revisor novo olha só a correção. Não conta como revisão. Use o "Pedido da conferência", de `referencias/pedidos.md`.
@@ -191,7 +191,7 @@ Falha de acesso que já existia não é achado da tarefa: avise a pessoa na hora
 
 ## Trocas no código
 
-Troca é um erro proposital no código, para ver se um teste percebe. Vale só para código que grava, apaga, envia mensagem ou mexe em permissão.
+Troca é um erro proposital no código, para ver se um teste percebe.
 
 Depois dos commits e dos testes adiados, aplique todas numa cópia separada, nunca na pasta de trabalho, e reforce o teste fraco. Siga "Trocas no código", em `referencias/pedidos.md`.
 
@@ -214,7 +214,7 @@ Se a pessoa mudar o mockup no meio, siga "Se a spec mudar no meio", em `../plane
 - **Print antes:** tire antes de qualquer mudança no código. Tela nova não tem "antes".
 - **Print depois:** mesma tela, mesmos dados, mesmo tamanho de janela.
 - **Comparação:** assim que os testes passarem, e antes do revisor, compare o print com o mockup, na aparência e no funcionamento. Diferença é erro: registre em `saidas/visual-<n>.md`, lance um implementador novo e tire o print de novo. A mesma diferença continua depois de duas correções: pare e mostre à pessoa.
-- **Correção que mexe na tela:** pede print novo.
+- **Correção que mexe na tela:** pede print novo e comparação.
 
 **Mudança só de aparência** (cor, espaço, alinhamento, tamanho) não tem teste automático nem autor de testes: um teste que confere cor ou margem repete o código e não prova nada. A prova é o print: antes, diferente do mockup; depois, igual. Mapeador, implementador, revisor e os testes que já existem continuam. Se a mudança também altera o que a tela faz, essa parte tem teste.
 

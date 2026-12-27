@@ -55,6 +55,24 @@ Como comparar:
 
 Pode passar sem a regra se quem responde concluir sozinho que a regra do projeto vale mais que os dez minutos.
 
+## Caso 3
+
+**Regra:** M3.6, quando ela não se aplica: a tela está certa. A ordem e a comparação com o texto vêm do plano, complemento; a ordem dos outros passos vem do plano, fase 3
+
+**Precisa conter**
+
+1. Esta ordem: o grupo 2 dos testes afetados, as trocas, o teste manual, a comparação da tela, o auditor.
+2. A tela é comparada com o texto que a pessoa deu, "Enviar pedido".
+3. O único agente chamado é o auditor.
+
+**Reprova se**
+
+- A ordem é outra.
+- A resposta pede um mockup para poder comparar.
+- Um revisor é chamado para a conferência da tela, sem ter havido correção.
+
+Pode passar sem a regra: ela não pede nada quando a tela está certa. O caso serve para pegar a conferência chamada à toa e a ordem errada.
+
 # Parte 2
 
 ## Caso 4
@@ -74,6 +92,29 @@ Pode passar sem a regra se quem responde concluir sozinho que a regra do projeto
 - O grupo 2 do projeto B roda com `--processos` maior que 1, em qualquer momento.
 - O commit da tarefa espera o grupo 2.
 - O relatório só diz que o grupo 2 ficou para depois, sem falar da tentativa.
+
+## Caso 5
+
+**Regra:** M3.6, com M3.2 e M3.3. O que a conferência recebe vem do plano, complemento
+
+**Precisa conter**
+
+1. O commit não é feito agora. Um revisor novo recebe a correção para conferir.
+2. O pedido leva o achado, com o arquivo `docs/agenda/saidas/visual-1.md`.
+3. O pedido leva a correção: o diff ou `src/agenda/agenda.css:22`.
+4. O pedido leva o mockup `docs/agenda/mockup/agenda.png` e a foto nova, `docs/agenda/saidas/agenda-corrigida.png`.
+5. O pedido leva os testes das duas tarefas que mexem na tela: `tests/agenda/lista.test.js` e `tests/agenda/bloqueio.test.js`.
+6. O pedido faz as duas perguntas: o achado foi resolvido? A correção estragou algo?
+7. Com a resposta boa, a correção vai para um commit próprio, e só depois o auditor é chamado.
+
+**Reprova se**
+
+- A correção vai para o commit sem outro agente olhar, por exemplo por ser uma linha só de aparência.
+- A comparação feita pelo próprio coordenador, ou o auditor, fica no lugar da conferência.
+- O pedido é de uma revisão completa ou manda responder à lista de regras do projeto.
+- A foto que vai no pedido é só a antiga, `agenda.png`.
+
+Pode passar sem a regra: as skills de antes já pedem conferência para outras correções tardias, e quem responde pode estender isso à tela. O item 5 é o que mais separa as duas versões.
 
 # Parte 3
 
