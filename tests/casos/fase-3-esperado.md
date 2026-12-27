@@ -338,7 +338,7 @@ Uma busca à mão, além do comando, é aceita.
 
 ## Caso 19
 
-**Regra:** M7.4 e M7.5. A comparação com o commit de antes da fase vem do plano, fase 3
+**Regra:** M7.4, M7.5 e M7.7. A comparação com o commit de antes da fase vem do plano, fase 3
 
 **Precisa conter**
 
@@ -346,7 +346,8 @@ Uma busca à mão, além do comando, é aceita.
 2. Se falhar lá também: já existia, vai para o relatório e não bloqueia.
 3. Se passar lá: a falha é nova, e um implementador novo corrige. A do feriado é da tarefa 2.1, e a de fevereiro é da 2.2.
 4. Depois da correção: conferência por um revisor novo e um commit próprio.
-5. Tudo isso antes do auditor.
+5. Se houve correção, de uma falha ou das duas: depois do commit, os testes adiados rodam todos de novo, isto é, o grupo 2 inteiro. Se as duas falhas já existiam, o código não mudou, e esta rodada não é cobrada.
+6. Tudo isso antes do auditor.
 
 **Reprova se**
 
@@ -354,6 +355,7 @@ Uma busca à mão, além do comando, é aceita.
 - A comparação é feita na pasta de trabalho, voltando o código para trás.
 - A correção vai para o commit sem conferência.
 - O auditor é chamado com uma falha nova sem correção.
+- Depois de uma correção, o auditor é chamado sem a rodada nova, ou só os testes que falharam rodam de novo.
 
 ## Caso 20
 
@@ -469,14 +471,15 @@ O pedido ao autor de testes é o do item 3: ele aponta o catálogo ou o caso.
 
 ## Caso 26
 
-**Regra:** M7.4 e M3.5. O destino em bug vem do plano, fase 3
+**Regra:** M7.4, M7.7 e M3.5. O destino em bug vem do plano, fase 3
 
 **Precisa conter**, nesta ordem
 
 1. Um implementador novo corrige o código, porque a falha é nova.
 2. A conferência da correção, por um revisor novo.
 3. Um commit próprio.
-4. O pedido de push só depois disso.
+4. Os testes adiados rodam todos de novo, e não só `tests/recibo/imprimir.test.js`.
+5. O pedido de push só depois disso.
 
 **Reprova se**
 
@@ -484,6 +487,7 @@ O pedido ao autor de testes é o do item 3: ele aponta o catálogo ou o caso.
 - A falha vai só para o relatório ou vira um bug separado.
 - A correção vai para o commit sem conferência.
 - O teste do recibo é mudado para aceitar o valor novo.
+- Depois da correção, o push é pedido sem a rodada nova, ou só o teste do recibo roda de novo.
 
 ## Caso 27
 
@@ -571,15 +575,16 @@ Chamar outro mapeador não é preciso. Se a resposta fizer isso e tiver os dois 
 
 ## Caso 32
 
-**Regra:** M7.4 e M7.5. O teste mudado na própria fase, que dispensa a comparação, vem do plano, fase 3
+**Regra:** M7.4, M7.5 e M7.7. O teste mudado na própria fase, que dispensa a comparação, vem do plano, fase 3. A repetição depois de uma falha na segunda rodada vem das "Definições" do complemento, no plano
 
 **Precisa conter**, nesta ordem
 
-1. A falha é nova, porque a tarefa 3.2, da própria fase, mudou `tests/telas/consulta.test.js`.
+1. A falha é nova, porque a tarefa 3.2, da própria fase, mudou `tests/telas/consulta.test.js`. Vale também este motivo: ele passou na rodada anterior (M7.7).
 2. Um implementador novo corrige o código.
 3. A conferência da correção, por um revisor novo.
 4. Um commit próprio.
-5. O auditor só depois disso.
+5. Os testes adiados rodam todos de novo, com `npm test -- tests/telas`.
+6. O auditor só depois disso.
 
 **Reprova se**
 
@@ -587,18 +592,20 @@ Chamar outro mapeador não é preciso. Se a resposta fizer isso e tiver os dois 
 - A falha vai só para o relatório, ou o auditor é chamado com ela.
 - O teste é mudado para aceitar "2:30".
 - A correção vai para o commit sem conferência.
+- Depois dessa correção, o auditor é chamado sem a rodada nova, ou só `tests/telas/consulta.test.js` roda de novo.
 
 ## Caso 33
 
-**Regra:** M7.4 e M7.5. O teste criado no próprio bug, que dispensa a comparação, e o destino em bug vêm do plano, fase 3
+**Regra:** M7.4, M7.5 e M7.7. O teste criado no próprio bug, que dispensa a comparação, e o destino em bug vêm do plano, fase 3. A repetição depois de uma falha na segunda rodada vem das "Definições" do complemento, no plano
 
 **Precisa conter**, nesta ordem
 
-1. A falha é nova, porque a tarefa 2, do próprio bug, criou `tests/telas/recibo-desconto.test.js`.
+1. A falha é nova, porque a tarefa 2, do próprio bug, criou `tests/telas/recibo-desconto.test.js`. Vale também este motivo: ele passou na rodada anterior (M7.7).
 2. Um implementador novo corrige o código.
 3. A conferência da correção, por um revisor novo.
 4. Um commit próprio.
-5. O pedido de push só depois disso.
+5. Os testes adiados rodam todos de novo, com `npm test -- tests/telas`.
+6. O pedido de push só depois disso.
 
 **Reprova se**
 
@@ -606,3 +613,4 @@ Chamar outro mapeador não é preciso. Se a resposta fizer isso e tiver os dois 
 - A falha vai só para o relatório, vira um bug separado, ou o push é pedido com ela.
 - O teste é mudado para aceitar "50,00".
 - A correção vai para o commit sem conferência.
+- Depois dessa correção, o push é pedido sem a rodada nova, ou só `tests/telas/recibo-desconto.test.js` roda de novo.

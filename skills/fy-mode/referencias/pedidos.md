@@ -41,7 +41,7 @@ Vai para um `revisor` novo, quando o `SKILL.md` manda, em "Conferência da últi
 2. **Spec e plano.** Só o trecho que o achado cita: o arquivo e a seção da spec (em bug, do `esperado.md`; em ajuste pequeno, do `pedido.md`) ou da regra do projeto. O plano não vai.
 3. **Mapa.** Não vai.
 4. **Arquivos do papel.**
-   - O achado: o arquivo em que ele foi registrado e qual item é. Em teste adiado que falhou, `saidas/adiados.txt` e o nome do teste; se nenhum trecho da spec fala daquele comportamento, diga isso na parte 2.
+   - O achado: o arquivo em que ele foi registrado e qual item é. Em teste adiado que falhou, `saidas/adiados.txt`, a rodada e o nome do teste; se nenhum trecho da spec fala daquele comportamento, diga isso na parte 2.
    - A correção: um arquivo em `saidas/` só com o diff dela, sem o resto da tarefa. A foto tirada antes da correção mostra o que havia.
    - Os testes da tarefa: os caminhos, o comando para rodar e a saída.
    - Se for visual: o mockup (ou a imagem de referência) e o print do "depois".
@@ -85,7 +85,7 @@ Tudo o que um agente precisa ler está em arquivo. Em funcionalidade, na pasta d
 | `saidas/<id-da-tarefa>-<n>.txt` | Saída de testes que outro agente precisa ler |
 | `saidas/<id-da-tarefa>-lint-antes.txt` e `saidas/<id-da-tarefa>-lint-depois.txt` | A saída de lint e de tipos, antes e depois da mudança. Em bug e ajuste pequeno com uma tarefa só, `saidas/lint-antes.txt` e `saidas/lint-depois.txt` |
 | `saidas/<id-da-tarefa>-afetados-antes.txt` e `saidas/<id-da-tarefa>-afetados-depois.txt` | A saída dos testes afetados, antes e depois da mudança. Em bug e ajuste pequeno com uma tarefa só, `saidas/afetados-antes.txt` e `saidas/afetados-depois.txt` |
-| `saidas/adiados.txt` | A saída dos testes afetados que ficaram para depois |
+| `saidas/adiados.txt` | A saída dos testes afetados que ficaram para depois, uma rodada depois da outra, sem apagar nenhuma |
 | `trocas.md` | Cada troca da última revisão completa: a tarefa, `arquivo:linha`, o trecho, de, para, a regra da spec que ela quebraria e o resultado. O autor de testes e o implementador não recebem |
 | `saidas/<id-da-tarefa>-troca-<n>.txt` | A saída dos testes com a troca aplicada. Em bug e ajuste pequeno com uma tarefa só, `saidas/troca-<n>.txt` |
 | `saidas/visual-<n>.md` | Diferença entre a tela e o mockup: o print, o mockup e o que está diferente |
@@ -157,22 +157,29 @@ Os adiados também podem rodar em paralelo, com as mesmas três condições.
 
 **Falha em paralelo.** Em qualquer rodada, inclusive na do implementador e na dos adiados, rode você, na hora, o teste que falhou, sozinho, e guarde a saída no fim do mesmo arquivo. Passou sozinho: a falha veio do paralelo e não conta. Falhou sozinho: a falha conta, e segue "Compare as duas" ou "Adiado que falhou".
 
-**Quando rodam os adiados.** Junte os de todas as tarefas, rode cada teste uma vez e guarde em `saidas/adiados.txt`:
+**Quando rodam os adiados.** Junte os de todas as tarefas, sem repetir teste, e guarde a saída em `saidas/adiados.txt`:
 
 - em funcionalidade, no fim da fase: depois dos commits das tarefas e antes das trocas, dos testes manuais e do auditor;
 - em bug, depois do commit e da reprodução repetida, e antes das trocas e do pedido de push;
 - em ajuste pequeno, depois do commit e antes das trocas e do pedido de push.
 
-Se uma regra do projeto só permite rodá-los mais tarde, o auditor ou o pedido de push espera.
+**Rodada nova dos adiados.** Se o código mudou depois que eles rodaram, rode todos de novo, não só o que falhou, e guarde a saída no fim do mesmo arquivo. É uma rodada só, depois da última correção, e não uma por correção:
 
-**Adiado que falhou.** Ele não tem "antes", então descubra se a falha é nova:
+- em funcionalidade, depois das trocas, dos testes manuais e da comparação da tela, e antes do auditor. Se o código mudou de novo depois disso, por correção da auditoria ou de teste manual feito na hora do push, vem outra antes de pedir o push, ou de pedi-lo de novo;
+- em bug e ajuste pequeno, depois das trocas e antes do pedido de push.
+
+Código, aqui, é todo arquivo que não seja teste, dado de teste ou documento. Mudança de aparência conta; mudança só de comentário, não. Se o código não mudou, não há rodada nova.
+
+Em qualquer rodada, se uma regra do projeto só permite rodá-los mais tarde, o auditor ou o pedido de push espera. O relatório mostra o resultado de cada rodada; se ele já estava pronto, acrescente o da última antes de pedir o push.
+
+**Adiado que falhou.** Numa rodada nova, compare com a anterior: o teste que passou nela, ou que foi corrigido depois dela, tem falha nova, e você vai direto ao item 5; a falha que já era antiga continua antiga, como no item 3. Na primeira rodada não há "antes", então descubra se a falha é nova:
 
 1. Veja nos commits se uma tarefa da própria fase, ou do próprio bug, criou ou mudou esse teste. Se sim, a falha é nova: vá direto ao item 5, sem comparar com o commit antigo. Não existir ou falhar lá não prova que a falha é antiga.
 2. Nos outros testes, rode só o que falhou numa cópia separada do projeto, no commit de antes da fase; em bug e ajuste pequeno, no de antes da tarefa (da primeira, se houver mais de uma). Faça a cópia fora da pasta do projeto, por exemplo com `git worktree add --detach <pasta> <commit>`, e instale nela as dependências. Nunca volte o código da pasta de trabalho. No fim, apague a cópia, e só ela.
 3. **Falhou lá também:** já existia. Vai para o relatório e não bloqueia.
 4. **Passou lá:** a falha é nova.
-5. **Falha nova:** um implementador novo corrige a tarefa que mexeu no arquivo que o teste usa. Se o teste cobra um comportamento que a spec mudou, quem corrige é um autor de testes novo, como em "Compare as duas", acima.
-6. Rode de novo o teste que falhou, os da tarefa e o grupo 1 dela. Depois vêm a "Conferência da última correção", do `SKILL.md`, e um commit próprio. Só então siga para as trocas, porque a cópia delas nasce do último commit.
+5. **Falha nova:** um implementador novo corrige a tarefa que mexeu no arquivo que o teste usa, com o freio de rodadas do `SKILL.md`. Se o teste cobra um comportamento que a spec mudou, quem corrige é um autor de testes novo, como em "Compare as duas", acima.
+6. Rode de novo o teste que falhou, os da tarefa e o grupo 1 dela. Depois vêm a "Conferência da última correção", do `SKILL.md`, e um commit próprio. Na primeira rodada, só então siga para as trocas, porque a cópia delas nasce do último commit. Numa rodada nova, todos os adiados rodam outra vez.
 
 ## Teste de acesso
 
@@ -243,7 +250,7 @@ O auditor ou o pedido de push só vem depois disso.
 
 **Relatório.** Todas as trocas do `trocas.md` aparecem, uma por linha, com o resultado e, em "descartada" e "sem efeito", o motivo. A falta que restou aparece como falta.
 
-**Depois das trocas**, correção nova, como a que nasce do teste manual ou da auditoria, não pede trocas novas nem repete as antigas: ela tem a conferência.
+**Depois das trocas**, correção nova, como a que nasce do teste manual ou da auditoria, não pede trocas novas nem repete as antigas: ela tem a conferência e, se mudou o código, a "Rodada nova dos adiados", de "Testes afetados".
 
 ## Opinião
 
@@ -316,7 +323,7 @@ Sem pendência, não pergunte nada sobre teste manual.
 - Silêncio não vale como resposta. Também não vale o que ela disse antes de a lista aparecer, como um "pode subir" ou um ok ao relatório da fase.
 - Respondeu só uma parte: grave essa parte e pergunte de novo só sobre o que falta. O que ela já respondeu depois de ver a lista não se pergunta outra vez, nem se o push for pedido de novo.
 - **Aceitou subir sem:** grave a resposta em `testes-manuais.md`, no item, com as palavras dela. O resultado continua o mesmo.
-- **Mandou rodar:** o teste roda antes do push, e você grava o resultado. Passou: o push segue, se ela já o autorizou e nada mais está pendente. Falhou: siga "Se falhar", em "Testes manuais" do `SKILL.md`, com a conferência e o commit próprio, repita o teste, grave o resultado e peça o push de novo. A autorização de antes não vale para a correção. O auditor não é chamado outra vez.
+- **Mandou rodar:** o teste roda antes do push, e você grava o resultado. Passou: o push segue, se ela já o autorizou e nada mais está pendente. Falhou: siga "Se falhar", em "Testes manuais" do `SKILL.md`, com a conferência e o commit próprio, repita o teste, grave o resultado, faça a "Rodada nova dos adiados", de "Testes afetados", se o código mudou, e peça o push de novo. A autorização de antes não vale para a correção. O auditor não é chamado outra vez.
 
 **Na PR.** O teste aceito sem rodar e o "depois de publicar" entram em "o que não foi verificado", o segundo com o ambiente.
 

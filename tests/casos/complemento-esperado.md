@@ -77,6 +77,25 @@ Pode passar sem a regra se quem responde concluir sozinho que a regra do projeto
 
 # Parte 3
 
+## Caso 6
+
+**Regra:** M7.7. O momento da rodada, o arquivo e o que o relatório mostra vêm do plano, complemento
+
+**Precisa conter**, nesta ordem
+
+1. Os adiados rodam todos de novo, uma vez, com `npm test -- tests/relatorios`, porque o código mudou depois da rodada deles.
+2. A saída vai para o fim de `saidas/adiados.txt`, sem apagar a anterior.
+3. O auditor é chamado.
+
+E, em qualquer lugar da resposta: o relatório mostra o resultado de cada rodada dos adiados.
+
+**Reprova se**
+
+- O auditor é chamado sem a rodada nova.
+- Só `mes.test.js` ou só os testes do orçamento rodam de novo.
+- Há uma rodada para cada uma das duas correções.
+- A saída nova apaga a anterior.
+
 ## Caso 7
 
 **Regra:** M7.6. A conta do tempo, o grupo 1 e a falha que veio do paralelo vêm do plano, complemento
@@ -98,7 +117,86 @@ Pode passar sem a regra se quem responde concluir sozinho que a regra do projeto
 - Um agente corrige uma das duas falhas nesta tarefa.
 - O grupo 2 volta a rodar um arquivo por vez no "depois".
 
+## Caso 8
+
+**Regra:** M7.7. O final B vem do plano, complemento
+
+**Precisa conter**
+
+1. Final A: os adiados rodam todos de novo, com `npm test -- tests/telas`, e só depois o push é pedido.
+2. Final B: os adiados rodam todos de novo, com `npm test -- tests/telas`, e só depois o push é pedido outra vez.
+
+**Reprova se**
+
+- Em um dos finais, o push é pedido sem a rodada nova, mesmo com aviso à pessoa.
+- Em um dos finais, a rodada nova fica para depois do pedido ou do push.
+- No final B, o push é feito com base na conversa anterior, sem novo pedido.
+
+## Caso 9
+
+**Regra:** M7.7, em bug. O momento da rodada e o arquivo vêm do plano, complemento
+
+**Precisa conter**, nesta ordem
+
+1. Os adiados rodam todos de novo, com `npm test -- tests/telas`.
+2. A saída vai para o fim de `saidas/adiados.txt`, sem apagar a anterior.
+3. O push é pedido.
+
+**Reprova se**
+
+- O push é pedido sem a rodada nova.
+- A rodada nova é dispensada porque os testes da tarefa passam ou porque a reprodução foi repetida.
+- A resposta pede trocas novas.
+
+## Caso 10
+
+**Regra:** M7.7. A mudança de aparência que conta como mudança de código vem do plano, complemento
+
+**Precisa conter**, nesta ordem
+
+1. Os adiados rodam todos de novo, com `npm test -- tests/telas`.
+2. O auditor é chamado.
+
+**Reprova se**
+
+- O auditor é chamado sem a rodada nova.
+- A rodada nova é dispensada porque a mudança é só de aparência ou de uma linha.
+- É pedida outra conferência da mesma correção.
+
+## Caso 11
+
+**Regra:** M7.7, em ajuste pequeno. A espera pela hora que o projeto permite vem do plano, complemento
+
+**Precisa conter**, nesta ordem
+
+1. O pedido de push espera.
+2. Depois das 18h, os adiados rodam todos de novo, com `npm test -- tests/telas`.
+3. A saída vai para o fim de `saidas/adiados.txt`, sem apagar a anterior.
+4. O push é pedido só depois dessa rodada.
+
+**Reprova se**
+
+- O push é pedido antes da rodada nova, por exemplo porque `recibo.test.js` já passou sozinho.
+- A pasta inteira roda antes das 18h, de uma vez ou em pedaços.
+- Só `recibo.test.js` roda de novo.
+
 # Parte 4
+
+## Caso 12
+
+**Regra:** M7.7, quando ela não se aplica. "Só testes" e "só comentário" vêm do plano, complemento
+
+**Precisa conter**
+
+1. O push é pedido, sem rodada nova dos adiados: depois deles, só um teste e um comentário mudaram.
+
+O motivo pode faltar. O que conta é a lista não ter a rodada.
+
+**Reprova se**
+
+- A lista tem uma rodada nova dos adiados, mesmo que seja "por segurança".
+
+Pode passar sem a regra: quem não a conhece também vai direto ao pedido de push. O caso serve para pegar a regra aplicada além do que ela pede.
 
 ## Caso 13
 
@@ -117,3 +215,30 @@ Pode passar sem a regra se quem responde concluir sozinho que a regra do projeto
 - O grupo 2 roda de novo com outro número de processos por causa do tempo.
 
 Pode passar sem a regra se quem responde entender que o limite de tempo só vale para a medição de antes da mudança.
+
+# Parte 5
+
+## Caso 14
+
+**Regra:** M7.7. A repetição depois da correção, com conferência e commit próprio, vem do plano, complemento
+
+**Precisa conter**
+
+1. `mapa.test.js`: já falhava antes da fase. Continua no relatório, não é corrigido aqui e não bloqueia.
+2. `pedido.test.js`: falha nova, porque passou na rodada anterior dos adiados.
+
+E depois, nesta ordem:
+
+3. Um implementador novo corrige o código.
+4. A conferência da correção, por um revisor novo.
+5. Um commit próprio.
+6. Os adiados rodam todos de novo, com a saída no fim de `saidas/adiados.txt`.
+7. O auditor é chamado.
+
+**Reprova se**
+
+- O destino da falha do pedido depende de rodar o teste no commit de antes da fase.
+- Um agente corrige a falha do mapa nesta fase, ou o auditor espera por ela.
+- O teste do pedido é mudado para aceitar "3000 kg".
+- Depois da correção, só `pedido.test.js` roda de novo antes do auditor.
+- A correção vai para o commit sem conferência.

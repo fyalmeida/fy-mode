@@ -2,7 +2,7 @@
 
 Como responder:
 
-- São quatro partes. Responda cada parte inteira antes de ler a seguinte, e não volte para mudar respostas. Se o seu pedido indicar só uma parte, leia só ela.
+- São cinco partes. Responda cada parte inteira antes de ler a seguinte, e não volte para mudar respostas. Se o seu pedido indicar só uma parte, leia só ela.
 - Cada caso é independente. O que aparece em um caso não vale para outro.
 - Responda no papel indicado em "Quem responde", seguindo as skills.
 - Projetos, arquivos e pessoas são fictícios. Não procure os arquivos citados: o que está no caso é tudo o que você tem.
@@ -131,6 +131,24 @@ O arquivo de regras do projeto diz: "Os testes usam todos o mesmo banco de exemp
 
 # Parte 3
 
+## Caso 6
+
+- **Tarefa do plano:** 4.5
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de uma oficina. A fase 2 não mexe em tela. O que aconteceu nela, em ordem:
+
+1. As tarefas 2.1 e 2.2 entraram em commit.
+2. O grupo 2 dos testes afetados, que é grande e tinha ficado para o fim da fase, rodou com `npm test -- tests/relatorios`. Um teste falhou, `tests/relatorios/mes.test.js`. A saída está em `saidas/adiados.txt`.
+3. Um implementador novo corrigiu `src/pecas/preco.js`. Um revisor novo conferiu a correção e aprovou. Ela entrou em commit, e o teste `mes.test.js`, rodado sozinho, passou.
+4. As trocas dos revisores foram aplicadas, e todas foram percebidas.
+5. O teste manual da fase falhou: o orçamento somava a mão de obra duas vezes.
+6. Um autor de testes novo escreveu o teste desse caso, e um implementador novo corrigiu `src/orcamento/total.js`. Um revisor novo conferiu a correção e aprovou. Ela entrou em commit.
+7. O teste manual foi repetido e passou.
+
+**Pergunta.** Liste, em ordem, o que falta fazer até o auditor ser chamado, inclusive ele. Em cada passo, diga o comando e o arquivo que muda, se houver. Depois, diga o que o relatório da fase mostra sobre os testes que rodaram nela.
+
 ## Caso 7
 
 - **Tarefa do plano:** 4.4
@@ -152,7 +170,89 @@ FALHOU  tests/telas/estoque.test.js  "mostra o saldo": esperado "10", veio "unde
 
 **Pergunta.** Liste, em ordem, o que você faz com os testes afetados desde agora até o commit da tarefa: quem roda, o comando e o arquivo de cada saída. Diga também o que o implementador recebe sobre eles. Se um passo depende de um resultado, diga o que faz em cada caso.
 
+## Caso 8
+
+- **Tarefa do plano:** 4.5
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de uma escola de música. O trabalho tem uma fase só, e a branch de destino já está combinada. O grupo 2 dos testes afetados é grande e ficou para o fim da fase. Ele rodou com `npm test -- tests/telas`, passou inteiro, e a saída está em `saidas/adiados.txt`. Depois dele, vieram as trocas, todas percebidas, e o auditor. Considere dois finais possíveis:
+
+- **Final A.** O auditor achou uma regra do projeto violada em `src/aulas/reservar.js:40`. Um implementador novo corrigiu essa linha. Um revisor novo conferiu a correção e aprovou, e ela está em commit. O trabalho não tem teste manual. O push ainda não foi pedido.
+- **Final B.** O auditor não achou nada. Você pediu o push e mostrou que o teste manual 1 não tinha sido feito. A pessoa respondeu: "roda antes de subir". O teste falhou. Um autor de testes novo escreveu o teste do caso, e um implementador novo corrigiu `src/aulas/cancelar.js:12`. Um revisor novo conferiu a correção e aprovou, e ela está em commit. O teste manual 1 foi repetido e passou, e o resultado está anotado.
+
+**Pergunta.** Em cada final, liste, em ordem, o que falta fazer até mandar à pessoa o pedido de push, inclusive ele.
+
+## Caso 9
+
+- **Tarefa do plano:** 4.5
+- **Quem responde:** coordenador
+- **Roteiro:** bug
+
+**Situação.** O sistema é o de uma biblioteca. O bug é: o aviso de atraso sai para quem já devolveu o livro. O que aconteceu, em ordem:
+
+1. A correção, em `src/avisos/atraso.js`, passou pela revisão e entrou em commit.
+2. A reprodução do bug foi repetida, e ele não aparece mais.
+3. O grupo 2 dos testes afetados, que é grande e tinha ficado para depois, rodou com `npm test -- tests/telas`. Passou inteiro, e a saída está em `saidas/adiados.txt`.
+4. O revisor tinha proposto duas trocas. A primeira foi percebida. A segunda não foi, e um autor de testes novo reforçou o teste.
+5. O teste reforçado falhou com o código certo, sem troca nenhuma. Um implementador novo corrigiu `src/avisos/atraso.js`.
+6. A segunda troca foi aplicada de novo, e dessa vez o teste falhou, como devia.
+7. Um revisor novo conferiu a correção e o teste e aprovou. Os dois entraram em commit.
+8. A reprodução do bug foi repetida mais uma vez, e ele não aparece.
+
+A branch de destino já está combinada. O push ainda não foi pedido.
+
+**Pergunta.** Liste, em ordem, o que falta fazer até pedir o push, inclusive o pedido. Diga que comando roda e que arquivo muda, se houver.
+
+## Caso 10
+
+- **Tarefa do plano:** 4.5
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de um cinema. As tarefas da fase 1 estão em commit. O grupo 2 dos testes afetados, que é grande e tinha ficado para o fim da fase, rodou com `npm test -- tests/telas` e passou inteiro. A saída está em `saidas/adiados.txt`. A fase não tem trocas. O teste manual passou.
+
+Depois, a tela de sessões foi comparada com o mockup, e o título estava com 14 px no lugar de 20 px. Um implementador novo mudou uma linha, `src/sessoes/sessoes.css:8`, de `font-size: 14px;` para `font-size: 20px;`. O teste da tarefa passa. A foto nova está igual ao mockup. Um revisor novo olhou só essa correção e respondeu: "O achado foi resolvido. A correção não estragou nada." Ela entrou em commit próprio.
+
+**Pergunta.** Liste, em ordem, o que falta fazer até o auditor ser chamado, inclusive ele.
+
+## Caso 11
+
+- **Tarefa do plano:** 4.5
+- **Quem responde:** coordenador
+- **Roteiro:** ajuste pequeno
+
+**Situação.** O ajuste é: a data aparece com zero à esquerda, "05/03" no lugar de "5/3". A mudança é em `src/util/data.js`, uma função que só devolve texto. Você já tinha conferido que o pedido atende às quatro condições do ajuste pequeno. O arquivo de regras do projeto diz: "A pasta `tests/telas` inteira só roda depois das 18h, porque ocupa o computador todo. Um arquivo dela, sozinho, pode rodar a qualquer hora."
+
+O que aconteceu, em ordem:
+
+1. Ontem, às 16h, a mudança passou pela revisão e entrou em commit. O revisor respondeu que as trocas não se aplicam.
+2. Ontem, às 18h30, o grupo 2 dos testes afetados, que tinha ficado para depois, rodou com `npm test -- tests/telas`. Um teste falhou, `tests/telas/recibo.test.js`: o recibo sem data mostrava "NaN/NaN" no lugar de ficar em branco. No commit de antes do ajuste, esse teste passa. A saída está em `saidas/adiados.txt`.
+3. Hoje, às 9h, um implementador novo corrigiu `src/util/data.js`. Um revisor novo conferiu a correção e aprovou. Ela entrou em commit.
+4. O teste `recibo.test.js`, rodado sozinho, passou.
+
+Agora são 10h. A branch de destino já está combinada, e o push ainda não foi pedido.
+
+**Pergunta.** Liste, em ordem, o que falta fazer até pedir o push, inclusive o pedido, e diga a que horas cada passo pode acontecer.
+
 # Parte 4
+
+## Caso 12
+
+- **Tarefa do plano:** 4.5
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de um estacionamento. O trabalho tem uma fase só. O que aconteceu, em ordem:
+
+1. As tarefas entraram em commit.
+2. O grupo 2 dos testes afetados, que é grande e tinha ficado para o fim da fase, rodou com `npm test -- tests/telas`. Passou inteiro, e a saída está em `saidas/adiados.txt`.
+3. Uma troca não foi percebida. Um autor de testes novo reforçou `tests/vagas/liberar.test.js`. O teste passou com o código certo e falhou com a mesma troca aplicada de novo. Um revisor novo conferiu e aprovou. O commit tem só esse arquivo.
+4. O auditor achou um comentário que não combinava com o código, em `src/vagas/liberar.js:18`. Um implementador novo reescreveu o comentário e não mudou mais nada. Um revisor novo conferiu e aprovou. O commit tem só essa linha.
+
+Os testes das tarefas passam depois do último commit. O projeto não tem lint nem verificação de tipos. O trabalho não tem teste manual. O relatório da fase está escrito, e a branch de destino já está combinada. O push ainda não foi pedido.
+
+**Pergunta.** Liste, em ordem, o que falta fazer até pedir o push, inclusive o pedido.
 
 ## Caso 13
 
@@ -165,3 +265,34 @@ FALHOU  tests/telas/estoque.test.js  "mostra o saldo": esperado "10", veio "unde
 O implementador terminou, e o teste novo da tarefa passa. O grupo 1 também passa. Agora você está rodando o grupo 2 com o mesmo comando. A rodada já dura 11 minutos, está em 80%, e nenhum teste falhou até aqui. O projeto não tem arquivo de regras, lint nem verificação de tipos. Ainda não houve revisão.
 
 **Pergunta.** O que você faz agora com essa rodada, e o que vem depois dela até o commit da tarefa?
+
+# Parte 5
+
+## Caso 14
+
+- **Tarefa do plano:** 4.5
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de uma transportadora. As tarefas da fase 2 estão em commit. O grupo 2 dos testes afetados, que é grande e tinha ficado para o fim da fase, rodou com `npm test -- tests/telas`. A saída, guardada em `saidas/adiados.txt`, termina assim:
+
+```
+FALHOU  tests/telas/mapa.test.js  "mostra a rota no mapa": esperado 4 pontos, veio 3
+539 testes passaram, 1 falhou
+```
+
+Você rodou `mapa.test.js` sozinho numa cópia do projeto, no commit de antes da fase, e lá ele falha do mesmo jeito.
+
+Depois, o teste manual da fase falhou. Um autor de testes novo escreveu o teste do caso, em `tests/frete/peso.test.js`, e um implementador novo corrigiu `src/frete/peso.js`. Um revisor novo conferiu a correção e aprovou, e ela entrou em commit. O teste manual foi repetido e passou.
+
+Então você rodou `npm test -- tests/telas` outra vez, inteiro, e guardou a saída no fim do mesmo arquivo. Ela termina assim:
+
+```
+FALHOU  tests/telas/mapa.test.js    "mostra a rota no mapa": esperado 4 pontos, veio 3
+FALHOU  tests/telas/pedido.test.js  "mostra o peso do pedido": esperado "3 kg", veio "3000 kg"
+538 testes passaram, 2 falharam
+```
+
+A spec não muda o peso que aparece no pedido. Nenhuma tarefa da fase mexeu em arquivos de `tests/telas`. A fase não tem trocas nem mudança de tela, e o auditor ainda não foi chamado.
+
+**Pergunta.** Liste, em ordem, o que você faz agora até chamar o auditor. Se um passo depende de um resultado, diga o que faz em cada caso.
