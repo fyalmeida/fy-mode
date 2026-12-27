@@ -24,12 +24,12 @@ Diga o tipo em uma linha. Na dúvida, use o maior. Se a tarefa crescer, avise e 
 
 Se forem vários projetos num pedido só, mostre as partes, combine a ordem e planeje um por vez.
 
-**2. Investigar.** Busque sozinho o que pode mudar a decisão, na medida da tarefa: memória, conversas, código, banco, gerenciador de tarefas, arquivos e web. No banco, só leitura e só onde você já tem permissão. Na web, vá à fonte original. Agente que pesquisa recebe perguntas, não a solução preferida.
+**2. Investigar.** Busque sozinho o que pode mudar a decisão, na medida da tarefa: memória, conversas, código, banco, gerenciador de tarefas, arquivos e web. No banco, só leitura e só onde você já tem permissão. Na web, vá à fonte original; quando ela é obrigatória está em "De onde vem a recomendação". Agente que pesquisa recebe perguntas, não a solução preferida.
 
-- *Funcionalidade:* veja como é hoje, o que será afetado e como o mercado resolve.
+- *Funcionalidade:* veja como é hoje, o que será afetado e, se a web for obrigatória, como o mercado resolve.
 - *Bug:* reproduza em ambiente isolado o erro que a pessoa relatou e guarde a saída. Se o erro aparece na tela, guarde também o print e, se der para obter, a imagem da tela como era antes do erro (`saidas/referencia.png`). Compare com algo parecido que funciona e teste uma causa por vez, até provar onde o erro nasce. Não reproduziu: diga o que tentou e o que falta. Três hipóteses derrubadas: questione o que elas tinham em comum.
 
-**3. Discutir os caminhos.** Dê um passo atrás. Levante vários caminhos, incluindo o mais simples e o de não fazer, e critique todos. Mostre os que sobreviverem, com o que cada um ganha e perde. Recomende um e diga por quê, mesmo que não seja o da pessoa. **Pare até ela escolher.** No bug, mostre junto a spec curta: a escolha aprova os dois.
+**3. Discutir os caminhos.** Dê um passo atrás. Levante vários caminhos, incluindo o mais simples e o de não fazer, e critique todos. Mostre os que sobreviverem, com o que cada um ganha e perde. Recomende um, com o selo de origem, e diga por quê, mesmo que não seja o da pessoa. **Pare até ela escolher.** No bug, mostre junto a spec curta: a escolha aprova os dois.
 
 **4. Aprofundar.** Pense no que um especialista experiente nesse assunto verificaria e no que costuma ser esquecido. Pergunte o que muda o resultado, começando pelo que tem mais impacto, em quantas rodadas forem necessárias. Quando um teste rápido e descartável responder melhor que uma pergunta, faça o teste em ambiente isolado e guarde só a resposta. Se surgir algo que mude o entendimento, volte ao passo 3. No bug, pergunte só o que muda a correção.
 
@@ -39,9 +39,28 @@ Se forem vários projetos num pedido só, mostre as partes, combine a ordem e pl
 
 - Fato é com você; decisão é com a pessoa: regra de negócio, preferência e prioridade.
 - Junte as perguntas independentes numa rodada numerada. A que depende de outra fica para a próxima.
-- Cada pergunta se entende sozinha, com um exemplo e a sua recomendação.
+- Cada pergunta se entende sozinha, com um exemplo e a sua recomendação, com o selo de origem.
 - Separe o que confirmou do que está supondo.
 - "Monta o plano" encerra as perguntas. O que faltou vira suposição marcada.
+
+## De onde vem a recomendação
+
+Toda recomendação à pessoa leva um selo, com o símbolo, em qualquer tipo de tarefa, aqui e no fy mode. Vale na conversa, em arquivo, como a spec e o plano, e em sugestão de teste manual.
+
+| Selo | Quando | O que acompanha |
+|---|---|---|
+| 📚 Pesquisa | A fonte foi aberta e sustenta a frase | O link, o que a fonte diz e o limite dela |
+| 🔎 No projeto | Foi visto no código, nos registros ou numa medição | O arquivo ou o número |
+| 💭 Opinião | Não há fonte | A palavra "opinião" e o motivo |
+
+- **Problema e solução têm selos separados.** Fonte que prova o problema não prova a solução.
+- **Diga junto da fonte** se você só leu o resumo ou um resultado de busca, e se ela é de quem vende o produto.
+- **Pesquisa contrária à recomendação aparece junto.**
+- **Poucas fontes abertas e lidas valem mais que muitos links.**
+
+**Quando pesquisar na web.** É obrigatório, antes de recomendar, quando você compara caminhos que mudam o que o usuário vê, os dados gravados ou uma parte difícil de desfazer. O que você já sabe não substitui a pesquisa. Nos outros casos, bastam 🔎 ou 💭. Dúvida de regra de negócio no meio do desenvolvimento também dispensa a web: quem sabe a resposta é a pessoa.
+
+Antes: "Recomendo carregar a lista por partes, de 50 em 50." Depois: "🔎 A lista carrega 4.000 linhas de uma vez (`<arquivo:linha>`). 📚 Carregar por partes reduz a espera: <o que a fonte diz> (<link>). Limite: <o que ela não cobre>. 💭 O número 50 é opinião minha, porque <motivo>."
 
 ## Mudança visual
 

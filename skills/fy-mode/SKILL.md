@@ -211,13 +211,15 @@ Os caminhos desses arquivos estão em `referencias/pedidos.md`.
 
 Pare e pergunte só nestes casos: dúvida de regra de negócio, texto que o usuário vê, mudança em fluxo que já existe, mockup e push. Pare também quando este método mandar voltar à pessoa: causa errada, erro que não se reproduz, regra do projeto que só se cumpre mudando a spec ou crescendo além da tarefa, conferência com resposta ruim, ou diferença visual, erro de lint ou de tipos que resiste a duas correções. Respondido, siga sem pedir confirmação de novo.
 
+Toda recomendação à pessoa, inclusive em arquivo ou sugestão de teste manual, leva selo de origem (📚, 🔎 ou 💭). Antes de recomendar, leia "De onde vem a recomendação", em `../planejamento/SKILL.md`.
+
 **Testes: o que você decide e o que a pessoa aprova.** Você escolhe sozinho os testes essenciais de cada tarefa e roda lint e tipos, conforme "Lint e tipos" em `referencias/pedidos.md`. A pessoa não aprova essa lista: ela não tem como julgar uma lista técnica. Leve à pessoa, uma vez por fase, numa página em linguagem clara e com um exemplo concreto por item, só três coisas:
 
 - os casos em que você tem dúvida sobre o comportamento esperado;
 - os casos sobre o que o usuário vê: tela, texto, mensagem;
 - os testes manuais da fase.
 
-A pessoa responde quais acha bons e pode sugerir outros. Avalie cada sugestão dela: inclua a que faz sentido e, se alguma não fizer, diga por quê. Não inclua calado nem descarte calado.
+A pessoa responde quais acha bons e pode sugerir outros. Avalie cada sugestão dela: inclua as que fazem sentido e diga quais incluiu e por que recusou as outras.
 
 ## Testes manuais
 
