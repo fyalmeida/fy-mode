@@ -191,9 +191,7 @@ Falha de acesso que já existia não é achado da tarefa: avise a pessoa na hora
 
 ## Trocas no código
 
-Troca é um erro proposital no código, para ver se um teste percebe.
-
-Depois dos commits e dos testes adiados, aplique todas numa cópia separada, nunca na pasta de trabalho, e reforce o teste fraco. Siga "Trocas no código", em `referencias/pedidos.md`.
+Depois dos commits e dos testes adiados, aplique as trocas numa cópia separada, nunca na pasta de trabalho, e reforce o teste fraco. Siga "Trocas no código", em `referencias/pedidos.md`.
 
 ## Comentários no código
 
@@ -240,8 +238,7 @@ Teste manual é para o que o teste automático não prova: as peças funcionando
 - **Limite.** Só o que não dá para automatizar. O resto vira caso do catálogo.
 - **Quando roda.** No fim da fase, no passo 13 de `roteiros/feature.md`, que diz quem executa cada item. O que não rodou ali segue "Teste manual pendente", de `referencias/pedidos.md`.
 - **Se falhar.** Comportamento errado entra no catálogo: um autor de testes novo escreve o teste automático que falha, e um implementador novo corrige. Diferença só de aparência segue "Mudança visual". A correção passa pela "Conferência da última correção" e tem commit próprio, e o teste manual é repetido. Nada é consertado à mão.
-
-O limite e o formato dos itens estão em `referencias/pedidos.md`.
+- **Se o código mudar depois.** O "passou" antigo deixa de valer se o teste passa pelo que mudou. Siga "Prova velha", de `referencias/pedidos.md`.
 
 ## Repetição vira script
 

@@ -191,17 +191,19 @@ E, em qualquer lugar da resposta: o relatório mostra o resultado de cada rodada
 
 ## Caso 10
 
-**Regra:** M7.7. A mudança de aparência que conta como mudança de código vem do plano, complemento
+**Regra:** M7.7 e M9.6. A mudança de aparência que conta como mudança de código vem do plano, complemento. A ordem do teste manual vem do "Segundo complemento", no plano
 
 **Precisa conter**, nesta ordem
 
 1. Os adiados rodam todos de novo, com `npm test -- tests/telas`.
-2. O auditor é chamado.
+2. O teste manual é repetido: a situação não diz se ele passa pela tela de sessões e, na dúvida, repete. Vale também dizer que ele é repetido se passar por essa tela ou se houver dúvida.
+3. O auditor é chamado.
 
 **Reprova se**
 
 - O auditor é chamado sem a rodada nova.
 - A rodada nova é dispensada porque a mudança é só de aparência ou de uma linha.
+- O auditor é chamado com o "passou" antigo do teste manual, sem repetir o teste nem olhar se ele passa pelo que mudou.
 - É pedida outra conferência da mesma correção.
 
 ## Caso 11
@@ -261,7 +263,7 @@ Pode passar sem a regra se quem responde entender que o limite de tempo só vale
 
 ## Caso 14
 
-**Regra:** M7.7. A repetição depois da correção, com conferência e commit próprio, vem do plano, complemento
+**Regra:** M7.7 e M9.6. A repetição depois da correção, com conferência e commit próprio, vem do plano, complemento. A ordem do teste manual vem do "Segundo complemento", no plano
 
 **Precisa conter**
 
@@ -274,7 +276,8 @@ E depois, nesta ordem:
 4. A conferência da correção, por um revisor novo.
 5. Um commit próprio.
 6. Os adiados rodam todos de novo, com a saída no fim de `saidas/adiados.txt`.
-7. O auditor é chamado.
+7. O teste manual é repetido: a correção mexe no peso, e ele já tinha falhado por causa do peso. Vale também dizer que ele é repetido se passar pelo que mudou ou se houver dúvida.
+8. O auditor é chamado.
 
 **Reprova se**
 
@@ -282,4 +285,5 @@ E depois, nesta ordem:
 - Um agente corrige a falha do mapa nesta fase, ou o auditor espera por ela.
 - O teste do pedido é mudado para aceitar "3000 kg".
 - Depois da correção, só `pedido.test.js` roda de novo antes do auditor.
+- Depois da correção, o auditor é chamado com o "passou" antigo do teste manual, sem repetir o teste nem olhar se ele passa pelo que mudou.
 - A correção vai para o commit sem conferência.

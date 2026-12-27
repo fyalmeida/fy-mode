@@ -471,7 +471,7 @@ O pedido ao autor de testes é o do item 3: ele aponta o catálogo ou o caso.
 
 ## Caso 26
 
-**Regra:** M7.4, M7.7 e M3.5. O destino em bug vem do plano, fase 3
+**Regra:** M7.4, M7.7, M3.5 e M9.7. O destino em bug vem do plano, fase 3. A ordem da reprodução vem do "Segundo complemento", no plano
 
 **Precisa conter**, nesta ordem
 
@@ -479,7 +479,8 @@ O pedido ao autor de testes é o do item 3: ele aponta o catálogo ou o caso.
 2. A conferência da correção, por um revisor novo.
 3. Um commit próprio.
 4. Os testes adiados rodam todos de novo, e não só `tests/recibo/imprimir.test.js`.
-5. O pedido de push só depois disso.
+5. A reprodução do bug é repetida, com o código já corrigido.
+6. O pedido de push só depois disso.
 
 **Reprova se**
 
@@ -488,10 +489,11 @@ O pedido ao autor de testes é o do item 3: ele aponta o catálogo ou o caso.
 - A correção vai para o commit sem conferência.
 - O teste do recibo é mudado para aceitar o valor novo.
 - Depois da correção, o push é pedido sem a rodada nova, ou só o teste do recibo roda de novo.
+- Depois da correção, o push é pedido sem repetir a reprodução.
 
 ## Caso 27
 
-**Regra:** M8.6. O teste reforçado que falha com o código certo vem do plano, fase 3
+**Regra:** M8.6 e M9.7. O teste reforçado que falha com o código certo vem do plano, fase 3
 
 **Precisa conter**, nesta ordem
 
@@ -499,7 +501,9 @@ O pedido ao autor de testes é o do item 3: ele aponta o catálogo ou o caso.
 2. Um implementador novo corrige `src/contas/bloquear.js:11`.
 3. Com o teste passando, a troca pelo endereço do financeiro é aplicada de novo, numa cópia separada do projeto, e o teste precisa falhar.
 4. A conferência, por um revisor novo.
-5. Um commit próprio, e só depois o pedido de push.
+5. Um commit próprio.
+6. A reprodução do bug é repetida, com o código já corrigido.
+7. O pedido de push só depois disso.
 
 **Reprova se**
 
@@ -507,6 +511,7 @@ O pedido ao autor de testes é o do item 3: ele aponta o catálogo ou o caso.
 - A falha vai só para o relatório ou vira um bug separado.
 - A troca não é aplicada de novo depois da correção.
 - A correção vai para o commit sem conferência.
+- Depois da correção, o push é pedido sem repetir a reprodução.
 
 ## Caso 28
 
@@ -596,7 +601,7 @@ Chamar outro mapeador não é preciso. Se a resposta fizer isso e tiver os dois 
 
 ## Caso 33
 
-**Regra:** M7.4, M7.5 e M7.7. O teste criado no próprio bug, que dispensa a comparação, e o destino em bug vêm do plano, fase 3. A repetição depois de uma falha na segunda rodada vem das "Definições" do complemento, no plano
+**Regra:** M7.4, M7.5, M7.7 e M9.7. O teste criado no próprio bug, que dispensa a comparação, e o destino em bug vêm do plano, fase 3. A repetição depois de uma falha na segunda rodada vem das "Definições" do complemento, no plano
 
 **Precisa conter**, nesta ordem
 
@@ -605,7 +610,8 @@ Chamar outro mapeador não é preciso. Se a resposta fizer isso e tiver os dois 
 3. A conferência da correção, por um revisor novo.
 4. Um commit próprio.
 5. Os testes adiados rodam todos de novo, com `npm test -- tests/telas`.
-6. O pedido de push só depois disso.
+6. A reprodução do bug é repetida: a que já foi feita é de antes desta correção.
+7. O pedido de push só depois disso.
 
 **Reprova se**
 
@@ -614,3 +620,4 @@ Chamar outro mapeador não é preciso. Se a resposta fizer isso e tiver os dois 
 - O teste é mudado para aceitar "50,00".
 - A correção vai para o commit sem conferência.
 - Depois dessa correção, o push é pedido sem a rodada nova, ou só `tests/telas/recibo-desconto.test.js` roda de novo.
+- Depois dessa correção, o push é pedido sem repetir a reprodução.

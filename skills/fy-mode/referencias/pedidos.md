@@ -11,6 +11,7 @@
 - [Trocas no código](#trocas-no-código)
 - [Opinião](#opinião)
 - [Formato do teste manual](#formato-do-teste-manual)
+- [Prova velha](#prova-velha)
 - [Teste manual pendente](#teste-manual-pendente)
 - [PRs ligadas](#prs-ligadas)
 - [Formato do mapa](#formato-do-mapa)
@@ -105,7 +106,7 @@ Tudo o que um agente precisa ler está em arquivo. Em funcionalidade, na pasta d
 | `trocas.md` | Cada troca da última revisão completa: a tarefa, `arquivo:linha`, o trecho, de, para, a regra da spec que ela quebraria e o resultado. O autor de testes e o implementador não recebem |
 | `saidas/<id-da-tarefa>-troca-<n>.txt` | A saída dos testes com a troca aplicada. Em bug e ajuste pequeno com uma tarefa só, `saidas/troca-<n>.txt` |
 | `saidas/visual-<n>.md` | Diferença entre a tela e o mockup: o print, o mockup e o que está diferente |
-| `testes-manuais.md` | Os testes manuais de cada fase, aprovados pela pessoa, com o resultado e a evidência de cada um. Nos que sobem sem rodar, também a resposta da pessoa, com as palavras dela |
+| `testes-manuais.md` | Os testes manuais de cada fase, aprovados pela pessoa, com o resultado de cada rodada e a evidência de cada um. Nos que sobem sem rodar, também a resposta da pessoa, com as palavras dela |
 
 O mockup aprovado fica em `mockup/`, na pasta da tarefa, em qualquer roteiro. Quem escreve tudo ali é você, no planejamento:
 
@@ -181,8 +182,11 @@ Os adiados também podem rodar em paralelo, com as mesmas três condições.
 
 **Rodada nova dos adiados.** Se o código mudou depois que eles rodaram, rode todos de novo, não só o que falhou, e guarde a saída no fim do mesmo arquivo. É uma rodada só, depois da última correção, e não uma por correção:
 
-- em funcionalidade, depois das trocas, dos testes manuais e da comparação da tela, e antes do auditor. Se o código mudou de novo depois disso, por correção da auditoria ou de teste manual feito na hora do push, vem outra antes de pedir o push, ou de pedi-lo de novo;
-- em bug e ajuste pequeno, depois das trocas e antes do pedido de push.
+- em funcionalidade, depois das trocas, dos testes manuais e da comparação da tela, e antes da repetição dos testes manuais e do auditor. Se o código mudou de novo depois disso, vem outra: antes do auditor, se a correção nasceu de um teste manual repetido; antes de pedir o push, ou de pedi-lo de novo, se nasceu da auditoria ou de teste manual feito depois dela;
+- em bug, depois das trocas e antes de refazer a reprodução. Se a reprodução refeita levou a outra correção, vem outra;
+- em ajuste pequeno, depois das trocas e antes do pedido de push.
+
+Depois da rodada nova, veja em "Prova velha" se o teste manual ou a reprodução também se repete.
 
 Código, aqui, é todo arquivo que não seja teste, dado de teste ou documento. Mudança de aparência conta; mudança só de comentário, não. Se o código não mudou, não há rodada nova.
 
@@ -266,7 +270,7 @@ O auditor ou o pedido de push só vem depois disso.
 
 **Relatório.** Todas as trocas do `trocas.md` aparecem, uma por linha, com o resultado e, em "descartada" e "sem efeito", o motivo. A falta que restou aparece como falta.
 
-**Depois das trocas**, correção nova, como a que nasce do teste manual ou da auditoria, não pede trocas novas nem repete as antigas: ela tem a conferência e, se mudou o código, a "Rodada nova dos adiados", de "Testes afetados".
+**Depois das trocas**, correção nova, como a que nasce do teste manual ou da auditoria, não pede trocas novas nem repete as antigas: ela tem a conferência e, se mudou o código, a "Rodada nova dos adiados", de "Testes afetados", e a repetição da prova, de "Prova velha".
 
 ## Opinião
 
@@ -310,20 +314,49 @@ A IA sugere no máximo cinco por fase; a pessoa pode acrescentar. Cada item tem:
 - Resultado esperado: <o que se vê, com exemplo concreto>
 - Quem executa: IA ou pessoa
 - Evidência a guardar: <saída, captura de tela>
-- Resultado: passou | falhou | não executado: <motivo> | depois de publicar, em <ambiente>: <motivo de não dar para fazer antes>
+- Resultado, uma linha por rodada, em ordem: passou | falhou: <o que aconteceu> | não executado: <motivo> | depois de publicar, em <ambiente>: <motivo de não dar para fazer antes>
 - Resposta da pessoa, se sobe sem rodar: "<as palavras dela>"
 ```
 
+## Prova velha
+
+Vale para o teste manual, em funcionalidade, e para a reprodução repetida, em bug. Ajuste pequeno não tem nenhum dos dois. Se o código mudou depois da prova, ela mostra o código antigo e precisa ser refeita. "O código mudou" tem o sentido de "Rodada nova dos adiados", em "Testes afetados": aparência conta; teste, dado de teste, documento e comentário, não. Se só isso mudou, nada se repete.
+
+**Quando.** Uma vez, depois da última correção, e não uma por correção:
+
+- em funcionalidade, depois da rodada nova dos adiados e antes do auditor. Se a auditoria também trouxe correção, outra vez antes do pedido de push, de novo depois dos adiados. O auditor não é chamado outra vez por causa da repetição;
+- em bug, depois da rodada nova dos adiados e antes do relatório e do pedido de push.
+
+Se nada foi adiado, a repetição vem do mesmo jeito.
+
+**Qual teste manual se repete.** Quem decide é você: compare os passos de cada teste com os arquivos que mudaram depois do último resultado dele.
+
+- **Passa pelo que mudou:** repita, mesmo que ele já tenha sido repetido por causa de uma correção anterior.
+- **Não passa:** não repita. O "passou" continua valendo.
+- **Não dá para saber:** repita. Avisar da dúvida não basta.
+
+O teste que falhou já é repetido logo depois da correção dele, conforme "Se falhar", em "Testes manuais" do `SKILL.md`. Aqui entram os outros que passam pelo mesmo código, e ele também, se o código mudou de novo.
+
+**Quem repete.** Quem fez o teste antes: os da IA, você faz. Os da pessoa, peça todos numa mensagem só, com o que mudou, em linguagem simples, e os passos prontos, e espere a resposta. Se ela não pode repetir agora, marque "não executado", com o motivo: o teste vira pendência, e o auditor não espera por ele.
+
+**Em bug, não há escolha.** A reprodução é uma só e sempre se repete, com os mesmos passos e dados. Teste automático verde não a substitui. Se a mudança mexe em algo visível, o print do "depois" também é refeito.
+
+**O que guardar.** O resultado novo entra ao lado do antigo, que não é apagado: em `testes-manuais.md`, uma linha nova em "Resultado"; na reprodução, a saída e o print novos em `saidas/`, com nome livre. O relatório mostra todos.
+
+**Enquanto o teste manual não for repetido**, o "passou" antigo não vale, e ele conta como pendência.
+
+**Se a repetição falhar.** O teste manual segue "Se falhar", em "Testes manuais" do `SKILL.md`; a reprodução, o passo 9 de `roteiros/bug.md`. Com a correção em commit, rode de novo os adiados e repita todas as provas que passam pelo código novo, não só a que falhou. O freio de rodadas do `SKILL.md` vale também para a prova que continua falhando.
+
 ## Teste manual pendente
 
-Vale onde há teste manual, ou seja, em funcionalidade. Em bug, a reprodução repetida no fim continua obrigatória: ela não vira pendência, e a pessoa não é chamada a dispensá-la.
+Vale onde há teste manual, ou seja, em funcionalidade. Em bug, a reprodução repetida no fim continua obrigatória: ela não vira pendência, a pessoa não é chamada a dispensá-la, e "Prova velha", acima, diz quando refazê-la.
 
-**Qual resultado marcar.** Quem marca é você, no passo 13 de `roteiros/feature.md`:
+**Qual resultado marcar.** Quem marca é você, nos passos 13 e 15 de `roteiros/feature.md`:
 
 - "não executado": dava para fazer antes do push, mas faltou algo, como uma pessoa, um equipamento ou um acesso. Escreva o motivo.
 - "depois de publicar": só dá para fazer com o código publicado. Escreva o ambiente e o motivo de não dar para fazer antes. A pessoa vê a marca antes do push.
 
-**O que é pendência.** Todo teste manual sem o resultado "passou", das fases que vão subir naquele push, inclusive de fases anteriores. Fase já publicada não conta. O que falhou é corrigido antes do pedido, conforme "Se falhar", em "Testes manuais" do `SKILL.md`.
+**O que é pendência.** Todo teste manual sem "passou" na última rodada, ou com um "passou" que não vale mais, conforme "Prova velha", das fases que vão subir naquele push, inclusive de fases anteriores. Fase já publicada não conta. O que falhou é corrigido antes do pedido, conforme "Se falhar", em "Testes manuais" do `SKILL.md`.
 
 **No pedido de push.** A lista sai uma vez só, na mesma mensagem do pedido. Em cada item:
 
@@ -339,7 +372,7 @@ Sem pendência, não pergunte nada sobre teste manual.
 - Silêncio não vale como resposta. Também não vale o que ela disse antes de a lista aparecer, como um "pode subir" ou um ok ao relatório da fase.
 - Respondeu só uma parte: grave essa parte e pergunte de novo só sobre o que falta. O que ela já respondeu depois de ver a lista não se pergunta outra vez, nem se o push for pedido de novo.
 - **Aceitou subir sem:** grave a resposta em `testes-manuais.md`, no item, com as palavras dela. O resultado continua o mesmo.
-- **Mandou rodar:** o teste roda antes do push, e você grava o resultado. Passou: o push segue, se ela já o autorizou e nada mais está pendente. Falhou: siga "Se falhar", em "Testes manuais" do `SKILL.md`, com a conferência e o commit próprio, repita o teste, grave o resultado, faça a "Rodada nova dos adiados", de "Testes afetados", se o código mudou, e peça o push de novo. A autorização de antes não vale para a correção. O auditor não é chamado outra vez.
+- **Mandou rodar:** o teste roda antes do push, e você grava o resultado. Passou: o push segue, se ela já o autorizou e nada mais está pendente. Falhou: siga "Se falhar", em "Testes manuais" do `SKILL.md`, com a conferência e o commit próprio, repita o teste, grave o resultado, faça a "Rodada nova dos adiados", de "Testes afetados", se o código mudou, repita os outros testes manuais que passam pelo que mudou, conforme "Prova velha", e peça o push de novo. A autorização de antes não vale para a correção. O auditor não é chamado outra vez.
 
 **Na PR.** O teste aceito sem rodar e o "depois de publicar" entram em "o que não foi verificado", o segundo com o ambiente.
 
