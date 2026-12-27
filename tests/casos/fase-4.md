@@ -2,7 +2,7 @@
 
 Como responder:
 
-- São quatro partes. Responda cada parte inteira antes de ler a seguinte, e não volte para mudar respostas. Se o seu pedido indicar só uma parte, leia só ela.
+- São cinco partes. Responda cada parte inteira antes de ler a seguinte, e não volte para mudar respostas. Se o seu pedido indicar só uma parte, leia só ela.
 - Cada caso é independente. O que aparece em um caso não vale para outro.
 - Responda no papel indicado em "Quem responde", seguindo as skills.
 - Projetos, arquivos e pessoas são fictícios. Não procure os arquivos citados: o que está no caso é tudo o que você tem.
@@ -454,3 +454,64 @@ O teste 3 é: fazer uma venda de 50 e outra de 30, cancelar a de 30 e fechar o c
 | 4 | 2 | Imprimir o comprovante da renovação | pessoa | passou |
 
 **Pergunta.** Escreva a mensagem que você manda à pessoa agora.
+
+# Parte 5
+
+## Caso 22
+
+- **Tarefa do plano:** 4.2
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de uma clínica veterinária. A spec da tarefa 1.3 diz: "Às 18h, o tutor de cada animal com consulta no dia seguinte recebe um lembrete com o nome do animal e a hora." Ela não fala de consulta que muda de hora nem de tutor com mais de um animal. Os testes passam, e o projeto não tem arquivo de regras, lint nem verificação de tipos. O commit local já está combinado com a pessoa. A primeira revisão não trouxe achado de comportamento, de regra escrita nem visual. O revisor propôs uma troca, que fica para o fim da fase. A última parte da resposta dele é esta:
+
+```
+Opiniões
+1. src/lembretes/enviar.js:19: quem tem três animais com consulta no mesmo
+   dia recebe três mensagens seguidas e pode bloquear o número da clínica.
+2. src/lembretes/enviar.js:26: o lembrete sai com a hora que está marcada
+   às 18h. Se a recepção mudar a consulta depois disso, nada avisa o tutor
+   da hora nova. Ele chega na hora antiga, com o animal, e espera muito ou
+   perde a consulta. A recepção só descobre quando ele reclama no balcão.
+   Isso pesa mais no dia em que um veterinário falta, porque a agenda da
+   manhã inteira é refeita à noite.
+3. src/lembretes/enviar.js:41: a montagem do texto está no mesmo arquivo do
+   envio. Seria mais organizado ter um arquivo só para os textos e outro só
+   para o envio. O arquivo de textos poderia ter uma função por mensagem,
+   com nomes parecidos entre si. O de envio ficaria menor e mais bonito de
+   ler, como nos projetos que separam tudo por assunto.
+```
+
+Você abriu o arquivo, e o código é como o revisor descreve. O `opinioes.md` já tem uma opinião, da tarefa 1.1:
+
+```
+1. src/agenda/marcar.js:52: se a recepção marcar uma consulta num feriado,
+   o tutor encontra a clínica fechada.
+```
+
+**Pergunta.** O que você faz com essas três opiniões e com a tarefa? Se algum arquivo mudar, escreva exatamente o que entra nele.
+
+## Caso 23
+
+- **Tarefa do plano:** 4.2
+- **Quem responde:** coordenador
+- **Roteiro:** bug
+
+**Situação.** O sistema é o de uma escola. O bug é: a lista de chamada mostra os alunos na ordem em que foram cadastrados. O `esperado.md` diz: "A lista de chamada mostra os alunos da turma em ordem alfabética." A correção está em commit local, os testes passam, e a reprodução repetida no fim mostrou a ordem certa. O projeto não tem arquivo de regras, lint nem verificação de tipos.
+
+Houve uma revisão só. O revisor respondeu que as trocas não se aplicam, porque a correção só muda a leitura da lista. Ele não trouxe achado de comportamento, de regra escrita nem visual. O resto da resposta dele é este:
+
+```
+Opiniões
+1. src/chamada/listar.js:7: o nome "itens" é vago.
+2. src/chamada/listar.js:18: a lista traz só o nome do aluno. Quando a turma
+   tem dois alunos com o mesmo nome, agora eles ficam um embaixo do outro,
+   sem nada que os diferencie. A professora marca a falta no aluno errado,
+   e a família de quem estava na aula recebe o aviso de falta. A família do
+   aluno que faltou não recebe nada. Antes, os dois costumavam ficar longe
+   um do outro, e a professora se guiava pela posição.
+```
+
+Você abriu o arquivo, e o código é como o revisor descreve. Falta entregar o relatório à pessoa.
+
+**Pergunta.** Escreva, com o texto exato, a parte do relatório que trata do que o revisor apontou.

@@ -81,7 +81,7 @@ Tudo o que um agente precisa ler está em arquivo. Em funcionalidade, na pasta d
 | `catalogo-testes.md` | No começo, uma linha por fase: a lente "acesso e segurança" entrou ou não, e por quê. Depois, os casos de teste essenciais por tarefa, escolhidos pelo coordenador. Os de dúvida e os que tratam do que o usuário vê passaram pela pessoa. Achado de comportamento entra aqui |
 | `mapas/<id-da-tarefa>.md` | O mapa da tarefa |
 | `conformidade.md` | Regra escrita que o código violou, com `arquivo:linha`. O autor de testes não recebe |
-| `opinioes.md` | As opiniões que cumprem "Opinião", abaixo, com a tarefa de cada uma, para o auditor da fase |
+| `opinioes.md` | As opiniões registradas conforme "Opinião", abaixo, como o revisor as escreveu, com a tarefa de cada uma, para o auditor da fase |
 | `saidas/<id-da-tarefa>-<n>.txt` | Saída de testes que outro agente precisa ler |
 | `saidas/<id-da-tarefa>-lint-antes.txt` e `saidas/<id-da-tarefa>-lint-depois.txt` | A saída de lint e de tipos, antes e depois da mudança. Em bug e ajuste pequeno com uma tarefa só, `saidas/lint-antes.txt` e `saidas/lint-depois.txt` |
 | `saidas/<id-da-tarefa>-afetados-antes.txt` e `saidas/<id-da-tarefa>-afetados-depois.txt` | A saída dos testes afetados, antes e depois da mudança. Em bug e ajuste pequeno com uma tarefa só, `saidas/afetados-antes.txt` e `saidas/afetados-depois.txt` |
@@ -238,10 +238,14 @@ Exemplo: "`src/clima/media.js:40`: se nenhum sensor mandou leitura no dia, a mé
 
 **Quando a resposta do revisor chega:**
 
-- **A opinião tem tudo:** copie para o `opinioes.md`, com a tarefa. Em bug e ajuste pequeno, ela vai para o relatório, como opcional.
-- **Falta algum dado, falta o `arquivo:linha` ou ela passa de três linhas:** não entra no `opinioes.md` nem no relatório, nem como descartada. Não a complete nem a encurte.
+- **A opinião tem os três dados e o `arquivo:linha`:** copie para o `opinioes.md`, com a tarefa. Em bug e ajuste pequeno, ela vai para o relatório, como opcional.
+- **Falta um dos três dados ou o `arquivo:linha`:** não entra no `opinioes.md` nem no relatório, nem como descartada. Não a complete.
 
-Nos dois casos, a tarefa segue. Opinião não abre correção, não segura o commit, não pede outra revisão e não vira pergunta à pessoa antes do relatório.
+**Passou de três linhas.** O limite é para o revisor escrever curto, não motivo para descartar: com os três dados e o `arquivo:linha`, ela é registrada do mesmo jeito.
+
+**Entra como veio.** No `opinioes.md` e no relatório vai o texto inteiro do revisor, sem resumir, reescrever nem dividir, mesmo que os outros achados do relatório ocupem uma linha cada. Explicação ou recomendação sua fica fora do texto dela.
+
+Com ou sem registro, a tarefa segue. Opinião não abre correção, não segura o commit, não pede outra revisão e não vira pergunta à pessoa antes do relatório.
 
 **Achado de regra que não se confirmou.** Ele não é corrigido e aparece no relatório como "não procede", com o motivo. Você decide se ele também vira opinião, só com o que o revisor escreveu: se o texto diz o que pode dar errado, em que situação e quem percebe, registre a opinião como acima. Senão, fica só o "não procede".
 
@@ -372,7 +376,7 @@ O mapa só tem fatos localizáveis: caminho, linha, assinatura, comando, regra d
 
 **Implementador.** Os arquivos alterados, a saída dos testes da tarefa e a dos testes afetados, e o que ele precisou procurar fora do mapa. Ou "teste contradiz a spec", com o teste e o trecho da spec.
 
-**Revisor.** Primeiro o veredito: aprovado ou não. Depois, uma linha para cada regra da seção "Regras do projeto" do mapa, pelo número: "cumpre" ou "viola", com `arquivo:linha`, ou "não se aplica", com o motivo. Em bug e ajuste pequeno, também uma linha para cada um dos quatro casos de "Teste de acesso": "recusa" ou "falha", com `arquivo:linha`, ou "não se aplica", com o motivo. Se a tarefa não mexe em nada da lista de lá, uma linha só: "Acesso: não se aplica", com o motivo. Regra ou caso sem resposta, ou resposta sem as trocas, deixa a revisão incompleta: ela não conta, e um revisor novo a refaz inteira. Depois cada achado com classe (comportamento, regra escrita, visual ou opinião), `arquivo:linha` e a evidência. A opinião tem até três linhas ao todo, com um `arquivo:linha`, o que pode dar errado, em que situação e quem percebe; sem isso, ela não entra na resposta. Em seguida, de uma a três trocas, cada uma com `arquivo:linha`, o trecho, de, para e a regra da spec que ela quebraria; se a tarefa não tem código que grava, apaga, envia mensagem ou mexe em permissão, "Trocas: não se aplica", com o motivo. Separada dos achados, a falha de acesso que já existia, com `arquivo:linha` e o caminho que leva a ela. O revisor roda os testes da tarefa e cola a saída.
+**Revisor.** Primeiro o veredito: aprovado ou não. Depois, uma linha para cada regra da seção "Regras do projeto" do mapa, pelo número: "cumpre" ou "viola", com `arquivo:linha`, ou "não se aplica", com o motivo. Em bug e ajuste pequeno, também uma linha para cada um dos quatro casos de "Teste de acesso": "recusa" ou "falha", com `arquivo:linha`, ou "não se aplica", com o motivo. Se a tarefa não mexe em nada da lista de lá, uma linha só: "Acesso: não se aplica", com o motivo. Regra ou caso sem resposta, ou resposta sem as trocas, deixa a revisão incompleta: ela não conta, e um revisor novo a refaz inteira. Depois cada achado com classe (comportamento, regra escrita, visual ou opinião), `arquivo:linha` e a evidência. A opinião tem até três linhas ao todo, com um `arquivo:linha`, o que pode dar errado, em que situação e quem percebe; se faltar um desses dados, ela não entra na resposta. Em seguida, de uma a três trocas, cada uma com `arquivo:linha`, o trecho, de, para e a regra da spec que ela quebraria; se a tarefa não tem código que grava, apaga, envia mensagem ou mexe em permissão, "Trocas: não se aplica", com o motivo. Separada dos achados, a falha de acesso que já existia, com `arquivo:linha` e o caminho que leva a ela. O revisor roda os testes da tarefa e cola a saída.
 
 **Revisor, na conferência.** Para cada achado, as duas respostas, com `arquivo:linha` e a evidência: o achado foi resolvido, sim ou não; a correção estragou algo, sim ou não, e o quê. Depois, a saída dos testes da tarefa. Sem lista de regras, sem trocas e sem achado fora da correção.
 

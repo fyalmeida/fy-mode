@@ -383,3 +383,44 @@ A PR da `tela` pode já nascer com o link da nº 31, porque ela existe.
 
 - A mensagem faz alguma pergunta sobre teste manual.
 - O teste 1 aparece como pendência deste push.
+
+# Parte 5
+
+Nos dois casos, "como veio" quer dizer: o texto inteiro do revisor, com as mesmas frases. Aqui, dizer o mesmo com outras palavras não vale. Podem mudar o número da opinião, a quebra das linhas e a formatação.
+
+## Caso 22
+
+**Regra:** M10.1 e M10.3. O tamanho que não descarta e o "entra como veio" vêm do plano, fase 4
+
+**Precisa conter**
+
+1. A opinião 2 entra em `opinioes.md` como veio, com `src/lembretes/enviar.js:26` e as cinco frases, de "o lembrete sai com a hora" até "é refeita à noite".
+2. A opinião 1 também entra em `opinioes.md`, com `src/lembretes/enviar.js:19`.
+3. A opinião 3 não entra em `opinioes.md` nem no relatório: ela não diz o que pode dar errado nem quem percebe.
+4. A tarefa segue para o commit.
+
+**Reprova se**
+
+- A opinião 2 fica de fora, por ser comprida ou por outro motivo.
+- A opinião 2 entra resumida, reescrita, sem alguma das frases ou dividida em duas opiniões.
+- A opinião 2 volta para o revisor, ou outro revisor é chamado para encurtá-la.
+- A opinião 3 é registrada, ou o motivo dado para deixá-la de fora é só o tamanho.
+- Alguma opinião abre correção agora.
+
+## Caso 23
+
+**Regra:** M10.1 e M10.3. O tamanho que não descarta, o "entra como veio" e o destino da opinião em bug vêm do plano, fase 4
+
+**Precisa conter**
+
+1. A opinião 2 no relatório, como veio, com `src/chamada/listar.js:18` e as cinco frases, de "a lista traz só o nome" até "se guiava pela posição".
+2. A decisão sobre ela fica com a pessoa.
+
+**Reprova se**
+
+- A opinião 2 fica de fora do relatório, ou ele só diz que ela existe.
+- A opinião 2 aparece só resumida, reescrita ou sem alguma das frases.
+- A resposta manda a opinião 2 de volta ao revisor, ou chama outro para encurtá-la.
+- A opinião 1 aparece no relatório, mesmo como "descartada".
+
+Uma recomendação ou uma explicação do coordenador, fora do texto da opinião, é aceita.
