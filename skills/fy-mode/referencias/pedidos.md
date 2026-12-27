@@ -7,7 +7,7 @@ Todo pedido a um agente tem estas partes, nesta ordem, e mais nada:
 1. **Papel.** Uma linha: qual papel e qual tarefa (id do plano).
 2. **Spec e plano.** Os caminhos dos arquivos e o id da tarefa. O agente lê de lá. Em bug, os caminhos de `esperado.md` e `plano.md`. Em ajuste pequeno, o caminho de `pedido.md`.
 3. **Mapa.** O caminho do arquivo do mapa e quais seções o papel pode ler. Para o mapeador, onde escrever o mapa e o caminho absoluto deste arquivo, que tem o "Formato do mapa".
-4. **Arquivos do papel.** Para o mapeador, o caminho absoluto de todos os arquivos de regras que valem para o projeto, inclusive os que ficam fora do git. Arquivo fora do git não aparece num worktree: use o caminho de onde ele existe de verdade. Para o implementador e o revisor, os caminhos dos testes da tarefa, as imagens do mockup se a mudança for visual e, em bug, o caminho de `causa.md`. Para o revisor de mudança visual, também o print do "depois". Para o analista de premissa, em bug, também `causa.md`. Para o implementador de uma correção, também o arquivo com a saída dos testes vermelhos, o `achados.md`, o `conformidade.md` ou o `saidas/visual-<n>.md` que originou a correção; em erro de lint ou de tipos, as saídas de antes e de depois. Para todo implementador, a saída de antes dos testes afetados. Para o autor de testes chamado por um achado em bug ou ajuste pequeno, o `achados.md`. Para o revisor e o auditor, a referência do que mudou: as mudanças ainda não commitadas em relação ao commit base, ou o commit.
+4. **Arquivos do papel.** Para o mapeador, o caminho absoluto de todos os arquivos de regras que valem para o projeto, inclusive os que ficam fora do git. Arquivo fora do git não aparece num worktree: use o caminho de onde ele existe de verdade. Para o implementador e o revisor, os caminhos dos testes da tarefa, as imagens do mockup se a mudança for visual e, em bug, o caminho de `causa.md`. Para o revisor de mudança visual, também o print do "depois". Para o analista de premissa, em bug, também `causa.md`. Para o implementador de uma correção, também o arquivo com a saída dos testes vermelhos, o `achados.md`, o `conformidade.md` ou o `saidas/visual-<n>.md` que originou a correção; em erro de lint ou de tipos, as saídas de antes e de depois. Para todo implementador, a saída de antes dos testes afetados e, se houver, os testes de tarefa anterior que você acrescentou ao grupo 1, com o caminho, o comando e o aviso de que ele também os roda. Para o autor de testes chamado por um achado em bug ou ajuste pequeno, o `achados.md`. Para o revisor e o auditor, a referência do que mudou: as mudanças ainda não commitadas em relação ao commit base, ou o commit.
 5. **Critério de pronto.** O que precisa ser verdade para o trabalho estar feito, em termos que o agente consegue conferir.
 6. **Formato da resposta.** Copiado da seção do papel, abaixo.
 
@@ -22,7 +22,7 @@ Na conferência da última correção e na avaliação do mockup, as seis partes
 | Mapeador | Spec, plano, id da tarefa, caminhos dos arquivos de regras do projeto. Nunca `causa.md` | escreve o mapa |
 | Especialista de testes | Spec e plano, mais a lente dele | nenhuma |
 | Autor de testes | Spec, plano, catálogo de testes da tarefa; em bug e ajuste pequeno, `achados.md`, se houver | Contratos, Testes |
-| Implementador | Spec, plano, testes prontos, saída de antes dos testes afetados; mockup, se visual; `causa.md`, em bug | todas |
+| Implementador | Spec, plano, testes prontos, saída de antes dos testes afetados, testes de tarefa anterior acrescentados ao grupo 1; mockup, se visual; `causa.md`, em bug | todas |
 | Revisor | Spec, plano, testes, o que mudou; mockup (ou imagem de referência) e print do "depois", se visual; `causa.md`, em bug | todas |
 | Revisor, na conferência | Só o achado, a correção, os testes e o trecho da spec ou a regra que o achado cita; mockup (ou imagem de referência) e print do "depois", se visual | nenhuma |
 | Auditor de fase | Spec, plano, o que mudou na fase, opiniões registradas pelos revisores, evidências dos testes manuais; mockup e prints, se visual | todas |
@@ -122,6 +122,8 @@ Se o mapa diz que o projeto não tem lint nem tipos, nada disso se aplica, e o c
 
 São os testes que já existem e que a mudança pode quebrar. Valem nos três roteiros. O mapa os separa em dois grupos: o grupo 1 usa os arquivos da tarefa; o grupo 2 usa quem chama esses arquivos. O implementador roda os dois, e você também. Os nomes das saídas estão em "Onde ficam os arquivos".
 
+**Teste de tarefa anterior.** O mapa pode ter sido escrito antes de esse teste existir. Por isso, antes de medir o "antes", veja nos commits das tarefas anteriores da mesma fase, ou do mesmo bug, quais testes elas criaram ou mudaram. Todos entram no grupo 1 desta tarefa, mesmo fora do mapa ou listados no grupo 2. Quem os acrescenta é você, sem mapeador novo: rode-os no "antes" e no "depois" e indique-os no pedido do implementador.
+
 1. **Antes:** no mesmo momento do lint, logo depois do mapa e antes do autor de testes. Rode o grupo 1 e depois o grupo 2, e guarde em `afetados-antes.txt`. Tarefa só de aparência também mede.
 2. **Depois:** com o código pronto e antes do revisor, junto com os testes da tarefa. Rode os dois grupos e guarde em `afetados-depois.txt`. Toda correção pede rodar e guardar de novo. Sem essa saída não há commit.
 3. **Compare as duas.**
@@ -142,10 +144,12 @@ Se uma regra do projeto só permite rodá-los mais tarde, o auditor ou o pedido 
 
 **Adiado que falhou.** Ele não tem "antes", então descubra se a falha é nova:
 
-1. Rode só esse teste numa cópia separada do projeto, no commit de antes da fase; em bug e ajuste pequeno, no de antes da tarefa (da primeira, se houver mais de uma). Faça a cópia fora da pasta do projeto, por exemplo com `git worktree add --detach <pasta> <commit>`, e instale nela as dependências. Nunca volte o código da pasta de trabalho. No fim, apague a cópia, e só ela.
-2. **Falhou lá também:** já existia. Vai para o relatório e não bloqueia.
-3. **Passou lá:** a falha é nova. Um implementador novo corrige a tarefa que mexeu no arquivo que o teste usa. Se o teste cobra um comportamento que a spec mudou, quem corrige é um autor de testes novo, como no item 3 da lista acima.
-4. Rode de novo o teste que falhou, os da tarefa e o grupo 1 dela. Depois vêm a "Conferência da última correção", do `SKILL.md`, e um commit próprio. Só então siga para as trocas, porque a cópia delas nasce do último commit.
+1. Veja nos commits se uma tarefa da própria fase, ou do próprio bug, criou ou mudou esse teste. Se sim, a falha é nova: vá direto ao item 5, sem comparar com o commit antigo. Não existir ou falhar lá não prova que a falha é antiga.
+2. Nos outros testes, rode só o que falhou numa cópia separada do projeto, no commit de antes da fase; em bug e ajuste pequeno, no de antes da tarefa (da primeira, se houver mais de uma). Faça a cópia fora da pasta do projeto, por exemplo com `git worktree add --detach <pasta> <commit>`, e instale nela as dependências. Nunca volte o código da pasta de trabalho. No fim, apague a cópia, e só ela.
+3. **Falhou lá também:** já existia. Vai para o relatório e não bloqueia.
+4. **Passou lá:** a falha é nova.
+5. **Falha nova:** um implementador novo corrige a tarefa que mexeu no arquivo que o teste usa. Se o teste cobra um comportamento que a spec mudou, quem corrige é um autor de testes novo, como em "Compare as duas", acima.
+6. Rode de novo o teste que falhou, os da tarefa e o grupo 1 dela. Depois vêm a "Conferência da última correção", do `SKILL.md`, e um commit próprio. Só então siga para as trocas, porque a cópia delas nasce do último commit.
 
 ## Teste de acesso
 

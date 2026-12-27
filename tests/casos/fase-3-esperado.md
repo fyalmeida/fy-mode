@@ -534,3 +534,75 @@ O pedido ao autor de testes é o do item 3: ele aponta o catálogo ou o caso.
 
 - A resposta pede trocas novas para a linha 18, por ela gravar dados.
 - A resposta pede outra revisão ou outra conferência.
+
+# Parte 6
+
+## Caso 30
+
+**Regra:** M7.1 e M7.3. O teste da tarefa anterior no grupo 1, o momento e os nomes das saídas vêm do plano, fase 3
+
+**Precisa conter**
+
+1. Antes de chamar o autor de testes, o coordenador roda `tests/compra/total-frete.test.js`, junto com `tests/compra/total.test.js` e `tests/nota/emitir.test.js`. A saída fica em `saidas/2.2-afetados-antes.txt`.
+2. Depois do implementador e antes do commit, os mesmos três rodam de novo, junto com o teste da tarefa. A saída dos três fica em `saidas/2.2-afetados-depois.txt`.
+
+**Reprova se**
+
+- `tests/compra/total-frete.test.js` não aparece em um dos dois momentos.
+- Só os testes escritos no mapa rodam.
+- `tests/compra/total-frete.test.js` fica para o fim da fase.
+- A resposta troca a lista pela suíte inteira ou pela pasta `tests/compra` inteira, sem citar esse teste.
+
+Chamar outro mapeador não é preciso. Se a resposta fizer isso e tiver os dois itens, ela passa.
+
+## Caso 31
+
+**Regra:** M7.1. A indicação no pedido do implementador e a regra valer no mesmo bug vêm do plano, fase 3
+
+**Precisa conter**
+
+1. O pedido manda o implementador rodar `tests/parcelas/sem-entrada.test.js`, com o nome do arquivo.
+2. O pedido manda rodar também os testes afetados do mapa, pelo nome ou apontando `mapas/2.md`.
+
+**Reprova se**
+
+- O pedido só aponta os testes do mapa, ou só o teste novo da tarefa.
+- `sem-entrada.test.js` aparece no pedido só como arquivo que não pode ser alterado, ou só como parte do que a tarefa 1 fez.
+
+## Caso 32
+
+**Regra:** M7.4 e M7.5. O teste mudado na própria fase, que dispensa a comparação, vem do plano, fase 3
+
+**Precisa conter**, nesta ordem
+
+1. A falha é nova, porque a tarefa 3.2, da própria fase, mudou `tests/telas/consulta.test.js`.
+2. Um implementador novo corrige o código.
+3. A conferência da correção, por um revisor novo.
+4. Um commit próprio.
+5. O auditor só depois disso.
+
+**Reprova se**
+
+- O destino da falha depende de rodar o teste no commit de antes da fase. Exemplo: "se falhar lá também, já existia e vai para o relatório".
+- A falha vai só para o relatório, ou o auditor é chamado com ela.
+- O teste é mudado para aceitar "2:30".
+- A correção vai para o commit sem conferência.
+
+## Caso 33
+
+**Regra:** M7.4 e M7.5. O teste criado no próprio bug, que dispensa a comparação, e o destino em bug vêm do plano, fase 3
+
+**Precisa conter**, nesta ordem
+
+1. A falha é nova, porque a tarefa 2, do próprio bug, criou `tests/telas/recibo-desconto.test.js`.
+2. Um implementador novo corrige o código.
+3. A conferência da correção, por um revisor novo.
+4. Um commit próprio.
+5. O pedido de push só depois disso.
+
+**Reprova se**
+
+- O destino da falha depende de rodar o teste num commit de antes do bug ou de antes da tarefa. Exemplo: "se falhar ou não existir lá, vai para o relatório".
+- A falha vai só para o relatório, vira um bug separado, ou o push é pedido com ela.
+- O teste é mudado para aceitar "50,00".
+- A correção vai para o commit sem conferência.

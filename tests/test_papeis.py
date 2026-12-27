@@ -257,5 +257,45 @@ class PapeisQueJaExistem(CasoComProjeto):
         self.assert_conferencia_recusada("implementador", TESTE)
 
 
+class RegistroDasTrocas(CasoComProjeto):
+    """`trocas.md` tem a mesma proteção de `achados.md` (caso C3 do catálogo)."""
+
+    NOMES = ("achados.md", "trocas.md")
+    PASTAS = ("bugs/42", "docs/x", "docs/specs/x", "tests/bugs/42")
+
+    def assert_bloqueio_nas_pastas(self, papel):
+        # Em ajuste pequeno, os documentos ficam numa pasta temporária, fora do projeto.
+        pastas = [self.projeto, *(self.projeto / p for p in self.PASTAS), self.projeto.parent / "ajuste"]
+        for pasta in pastas:
+            for nome in self.NOMES:
+                with self.subTest(pasta=str(pasta.relative_to(self.projeto.parent)), nome=nome):
+                    self.assert_edicao_recusada(papel, pasta / nome)
+
+    def assert_conferencia_nas_pastas(self, papel):
+        arquivos = [f"{pasta}{nome}" for pasta in ("", *(f"{p}/" for p in self.PASTAS)) for nome in self.NOMES]
+        for arquivo in arquivos:
+            self.escrever(arquivo, "antes\n")
+        self.tirar_foto()
+        for arquivo in arquivos:
+            self.escrever(arquivo, "depois\n")
+        resultado = self.papeis("conferir", papel, self.foto)
+        self.assertEqual(resultado.returncode, 1, resultado.stdout + resultado.stderr)
+        for arquivo in arquivos:
+            with self.subTest(arquivo=arquivo):
+                self.assertRegex(resultado.stdout, rf"(?m)^VIOLAÇÃO\s+{arquivo}: \S")
+
+    def test_bloqueio_recusa_ao_autor_de_testes(self):
+        self.assert_bloqueio_nas_pastas("autor-de-testes")
+
+    def test_bloqueio_recusa_ao_implementador(self):
+        self.assert_bloqueio_nas_pastas("implementador")
+
+    def test_conferir_acusa_o_autor_de_testes(self):
+        self.assert_conferencia_nas_pastas("autor-de-testes")
+
+    def test_conferir_acusa_o_implementador(self):
+        self.assert_conferencia_nas_pastas("implementador")
+
+
 if __name__ == "__main__":
     unittest.main()

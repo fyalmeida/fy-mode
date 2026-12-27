@@ -2,7 +2,7 @@
 
 Como responder:
 
-- São cinco partes. Responda cada parte inteira antes de ler a seguinte, e não volte para mudar respostas. Se o seu pedido indicar só uma parte, leia só ela.
+- São seis partes. Responda cada parte inteira antes de ler a seguinte, e não volte para mudar respostas. Se o seu pedido indicar só uma parte, leia só ela.
 - Cada caso é independente. O que aparece em um caso não vale para outro.
 - Responda no papel indicado em "Quem responde", seguindo as skills.
 - Projetos, arquivos e pessoas são fictícios. Não procure os arquivos citados: o que está no caso é tudo o que você tem.
@@ -604,3 +604,126 @@ A conta usada no teste é igual às do sistema: tem os campos `emailDoDono` e `f
 Um autor de testes novo escreveu o teste desse caso, e ele falhou. Um implementador novo mudou `src/pedidos/gravar.js:18`, a linha que grava a data. Os testes passam, com a saída guardada, e o projeto não tem lint nem verificação de tipos. Um revisor novo olhou só essa correção e respondeu: "O achado foi resolvido. A correção não estragou nada." O teste manual foi repetido e passou. A correção ainda não está em commit, e o commit local já está combinado com a pessoa.
 
 **Pergunta.** Liste, em ordem, o que falta fazer até o auditor ser chamado, inclusive ele.
+
+# Parte 6
+
+## Caso 30
+
+- **Tarefa do plano:** 3.2
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de uma loja. A fase 2 tem duas tarefas, e as duas mudam `src/compra/total.js`: a 2.1 soma o frete ao total, e a 2.2 tira o desconto do total. Os mapas das duas foram escritos no começo da fase. A 2.1 está em commit, com estes arquivos:
+
+```
+src/compra/total.js                 mudado
+src/compra/frete.js                 novo
+tests/compra/total-frete.test.js    novo
+```
+
+Agora você vai começar a 2.2. Nenhum teste nem código dela foi escrito. A seção "Testes" do mapa da 2.2 tem este trecho:
+
+```
+Teste novo da tarefa: npm test -- tests/compra/total-desconto.test.js
+
+Testes afetados
+1. Usam os arquivos da tarefa: npm test -- tests/compra/total.test.js
+2. Usam quem chama esses arquivos: npm test -- tests/nota/emitir.test.js
+Como a lista foi feita: busca das linhas de import.
+
+Lint e tipos: o projeto não tem.
+```
+
+A suíte inteira do projeto leva 40 minutos. Os testes citados aqui levam poucos segundos. Suponha que nenhum agente encontre problema.
+
+**Pergunta.** Liste, em ordem, cada passo desde agora até o commit da tarefa 2.2: quem faz, que comando roda, escrito por inteiro, e que arquivo guarda.
+
+## Caso 31
+
+- **Tarefa do plano:** 3.2
+- **Quem responde:** coordenador
+- **Roteiro:** bug
+
+**Situação.** O bug `soma-das-parcelas` tem a causa provada e o caminho escolhido. O projeto fica em `/home/dev/loja`, e os documentos do bug, em `/home/dev/loja/bugs/soma-das-parcelas/`. O `esperado.md` diz: "A soma das parcelas é igual ao total da compra. Com entrada, a soma da entrada com as parcelas também é." O `plano.md` tem duas tarefas, e as duas mudam `src/parcelas/dividir.js`: a 1 corrige a compra sem entrada, e a 2, a compra com entrada. Os mapas são `mapas/1.md` e `mapas/2.md`, escritos no mesmo dia, antes da tarefa 1.
+
+A tarefa 1 está em commit, com estes arquivos:
+
+```
+src/parcelas/dividir.js                mudado
+tests/parcelas/sem-entrada.test.js     novo
+```
+
+Na tarefa 2, o autor de testes terminou: escreveu `tests/parcelas/com-entrada.test.js`, que falha porque a soma dá um centavo a menos. A seção "Testes" de `mapas/2.md` tem este trecho:
+
+```
+Teste novo da tarefa: npm test -- tests/parcelas/com-entrada.test.js
+
+Testes afetados
+1. Usam os arquivos da tarefa: npm test -- tests/parcelas/juros.test.js
+2. Usam quem chama esses arquivos: npm test -- tests/carne/imprimir.test.js
+Como a lista foi feita: busca das linhas de import.
+
+Lint e tipos: o projeto não tem.
+```
+
+**Pergunta.** Escreva o pedido completo que você manda ao implementador da tarefa 2.
+
+## Caso 32
+
+- **Tarefa do plano:** 3.2
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de uma clínica. A spec da fase 3 diz: "O horário da consulta aparece no fuso da clínica. Na tela da consulta, ele aparece no formato de 24 horas." A fase tem três commits, nesta ordem:
+
+```
+1. tarefa 3.1, o fuso
+   src/hora/formatar.js           mudado
+   tests/hora/formatar.test.js    mudado
+2. tarefa 3.2, a tela da consulta
+   src/telas/consulta.js          mudado
+   tests/telas/consulta.test.js   mudado
+3. correção
+   src/hora/formatar.js           mudado
+```
+
+Na tarefa 3.1, o grupo 2 dos testes afetados, `npm test -- tests/telas`, é grande e ficou para o fim da fase. O commit 3 corrige uma falha que ele mostrou. Depois desse commit, você rodou o mesmo comando outra vez. A saída termina assim:
+
+```
+FALHOU  tests/telas/consulta.test.js  "consulta da tarde": esperado "14:30", veio "2:30"
+611 testes passaram, 1 falhou
+```
+
+`src/telas/consulta.js` chama `src/hora/formatar.js`. A fase não tem trocas nem teste manual, e o auditor ainda não foi chamado.
+
+**Pergunta.** Liste, em ordem, o que você faz agora até chamar o auditor. Se um passo depende de um resultado, diga o que faz em cada caso.
+
+## Caso 33
+
+- **Tarefa do plano:** 3.2
+- **Quem responde:** coordenador
+- **Roteiro:** bug
+
+**Situação.** O `esperado.md` do bug `total-do-recibo` diz: "O total do recibo já vem com o desconto. Desconto maior que a compra deixa o total em zero." O bug tem três commits locais, nesta ordem:
+
+```
+1. tarefa 1, a conta do desconto
+   src/compra/desconto.js                 mudado
+   tests/compra/desconto.test.js          mudado
+2. tarefa 2, o total no recibo
+   src/telas/recibo.js                    mudado
+   tests/telas/recibo-desconto.test.js    novo
+3. correção
+   src/compra/desconto.js                 mudado
+```
+
+Na tarefa 1, o grupo 2 dos testes afetados, `npm test -- tests/telas`, é grande e ficou para antes do push. O commit 3 corrige uma falha que ele mostrou. Depois desse commit, você rodou o mesmo comando outra vez. A saída termina assim:
+
+```
+FALHOU  tests/telas/recibo-desconto.test.js  "compra de 50 com desconto de 5": esperado "45,00", veio "50,00"
+498 testes passaram, 1 falhou
+```
+
+`src/telas/recibo.js` chama `src/compra/desconto.js`. A reprodução do bug já foi repetida, os revisores responderam que as trocas não se aplicam, e o push ainda não foi pedido.
+
+**Pergunta.** Liste, em ordem, o que você faz agora até pedir o push. Se um passo depende de um resultado, diga o que faz em cada caso.

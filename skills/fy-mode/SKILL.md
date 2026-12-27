@@ -177,7 +177,7 @@ Correção feita depois da segunda revisão, ou nascida de teste adiado, de troc
 
 ## Testes afetados
 
-Os testes que a mudança pode quebrar, listados no mapa, rodam nos três roteiros antes do autor de testes e de novo antes do commit. O que ficar para depois roda antes do auditor ou, em bug e ajuste pequeno, antes do pedido de push. Falha antiga vai para o relatório; falha nova é corrigida. Siga "Testes afetados", em `referencias/pedidos.md`.
+Os testes que a mudança pode quebrar rodam nos três roteiros antes do autor de testes e de novo antes do commit. O que ficar para depois roda antes do auditor ou, em bug e ajuste pequeno, antes do pedido de push. Falha antiga vai para o relatório; falha nova é corrigida. Siga "Testes afetados", em `referencias/pedidos.md`.
 
 ## Teste de acesso
 
