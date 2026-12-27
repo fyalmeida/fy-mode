@@ -161,20 +161,28 @@ O revisor responde a cada regra da seção "Regras do projeto" do mapa. Faltou a
 
 Os achados de um mesmo revisor são resolvidos numa rodada só: um autor de testes novo para os casos de comportamento e um implementador novo para tudo.
 
-Caso novo no catálogo que sai da spec ao pé da letra não vai para a pessoa. Se exigir interpretação da spec, a pessoa decide.
+Caso novo no catálogo que sai da spec ao pé da letra não vai para a pessoa.
 
-**São no máximo duas revisões por tarefa:**
+**São no máximo duas revisões completas por tarefa:**
 
 1. Revisão 1. Se o código não precisou mudar, siga para o commit, com os testes novos que passaram.
 2. O código mudou: revisão 2, com um revisor novo.
 3. Na segunda, achado confirmado de comportamento, de regra escrita ou visual também abre correção. Opinião não abre.
-4. O teste daquele achado precisa passar, junto com os testes da tarefa; no visual, o print novo precisa ficar igual ao mockup; em regra escrita, você abre o trecho e confere que a violação sumiu. Então vem o commit, sem terceira revisão. O relatório diz qual correção foi feita depois da última revisão.
+4. Não há terceira revisão: a correção da segunda segue a seção abaixo.
+
+## Conferência da última correção
+
+Correção feita depois da segunda revisão, ou nascida da auditoria ou do teste manual, só vai para o commit depois da conferência, mesmo quando só o teste mudou.
+
+1. **Antes:** os testes da tarefa e o do achado passam; no visual, o print novo está igual ao mockup; em regra escrita, você viu que a violação sumiu.
+2. **Conferência:** um revisor novo olha só a correção: o achado foi resolvido? Ela estragou algo? Não conta como revisão. Use o "Pedido da conferência", de `referencias/pedidos.md`.
+3. **Resposta boa:** commit. **Resposta ruim:** não lance outra correção; pare e mostre à pessoa o que falta, com uma recomendação. Se ela mandar corrigir, vem outra conferência.
 
 ## Requisito não atendido na auditoria
 
-"Não atendido" também é suspeita. Registre a regra no catálogo, como caso novo, e um autor de testes novo escreve o teste dela. O teste passa: o requisito está atendido, e o teste fica. O teste falha: implementador novo corrige, revisor novo revisa, e um auditor novo confere só aquela regra. Essa correção tem as próprias duas revisões, no máximo. Requisito visual ou que não vira teste é confirmado por você, com a evidência citada pelo auditor.
+"Não atendido" também é suspeita. Registre a regra no catálogo, como caso novo, e um autor de testes novo escreve o teste dela. O teste passa: o requisito está atendido, e o teste fica. O teste falha: implementador novo corrige. Nos dois casos vem a "Conferência da última correção"; se o código mudou, um auditor novo confere depois só aquela regra. Requisito visual ou que não vira teste é confirmado por você, com a evidência citada pelo auditor.
 
-Regra do projeto violada, achada pelo auditor: registre, confirme e trate como em "Achados do revisor", inclusive as exceções de "Regra violada". Feita a correção, um revisor novo a confere, e só então vem o commit dela.
+Regra do projeto violada, achada pelo auditor: registre, confirme e trate como em "Achados do revisor", inclusive as exceções de "Regra violada". A correção passa pela mesma conferência.
 
 ## Mudança visual
 
@@ -197,7 +205,7 @@ Os caminhos desses arquivos estão em `referencias/pedidos.md`.
 
 ## A pessoa decide
 
-Pare e pergunte só nestes casos: dúvida de regra de negócio, texto que o usuário vê, mudança em fluxo que já existe, mockup e push. Pare também quando este método mandar voltar à pessoa: causa errada, erro que não se reproduz, regra do projeto que só se cumpre mudando a spec ou crescendo além da tarefa, ou diferença visual, erro de lint ou de tipos que resiste a duas correções. Respondido, siga sem pedir confirmação de novo.
+Pare e pergunte só nestes casos: dúvida de regra de negócio, texto que o usuário vê, mudança em fluxo que já existe, mockup e push. Pare também quando este método mandar voltar à pessoa: causa errada, erro que não se reproduz, regra do projeto que só se cumpre mudando a spec ou crescendo além da tarefa, conferência com resposta ruim, ou diferença visual, erro de lint ou de tipos que resiste a duas correções. Respondido, siga sem pedir confirmação de novo.
 
 **Testes: o que você decide e o que a pessoa aprova.** Você escolhe sozinho os testes essenciais de cada tarefa e roda lint e tipos, conforme "Lint e tipos" em `referencias/pedidos.md`. A pessoa não aprova essa lista: ela não tem como julgar uma lista técnica. Leve à pessoa, uma vez por fase, numa página em linguagem clara e com um exemplo concreto por item, só três coisas:
 
@@ -214,7 +222,7 @@ Teste manual é para o que o teste automático não prova: as peças funcionando
 - **Quem sugere e quem decide.** A IA sugere na consolidação da spec; a pessoa corta o que não for necessário. Zero itens é uma resposta válida.
 - **Limite.** A IA sugere no máximo cinco por fase, e cada sugestão diz por que um teste automático não prova aquilo. Item que dá para automatizar vira caso do catálogo e sai da lista. A pessoa pode acrescentar itens; o limite vale para as sugestões da IA.
 - **Quando roda.** No fim da fase, na prova na superfície real, antes do auditor. A IA executa o que for requisição, comando ou navegador automatizado; a pessoa executa o que exige olho humano.
-- **Se falhar.** Comportamento errado entra no catálogo: um autor de testes novo escreve o teste automático que falha, e um implementador novo corrige. Diferença só de aparência segue "Mudança visual". A correção tem as próprias duas revisões, no máximo, e commit próprio. Nada é consertado à mão.
+- **Se falhar.** Comportamento errado entra no catálogo: um autor de testes novo escreve o teste automático que falha, e um implementador novo corrige. Diferença só de aparência segue "Mudança visual". A correção passa pela "Conferência da última correção" e tem commit próprio. Nada é consertado à mão.
 - **No relatório.** Cada item aparece como passou, falhou ou não executado.
 
 O formato de cada item está em `referencias/pedidos.md`.
@@ -225,7 +233,7 @@ Instrução que você escreve pela segunda vez em pedidos (montar o ambiente, ro
 
 ## Relatório
 
-A cada fase concluída, informe por tarefa: ✅ feito, 🔄 em andamento, ⬜ falta, com os testes que rodaram e o resultado de cada um. Diga também o que não foi verificado, a resposta do revisor a cada regra do projeto e o que já existia antes: violações de regra e erros de lint e de tipos.
+A cada fase concluída, informe por tarefa: ✅ feito, 🔄 em andamento, ⬜ falta, com os testes que rodaram e o resultado de cada um. Diga também o que não foi verificado, a resposta do revisor a cada regra do projeto, a de cada conferência de correção e o que já existia antes: violações de regra e erros de lint e de tipos.
 
 O relatório traz também todos os achados dos revisores da fase, um por linha, em linguagem clara: o que o revisor apontou, a classe, o resultado da prova (confirmado ou não procede) e o que foi feito. A pessoa lê essa lista para conferir se algum comportamento tratado como erro era o esperado. Se era, a spec é corrigida primeiro, e um autor de testes novo ajusta o teste antes de o código mudar.
 

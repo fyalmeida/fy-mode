@@ -333,3 +333,146 @@ Você abriu os dois arquivos. A regra está escrita assim, e a linha 210 faz a b
 Você abriu os dois arquivos, e os dois dizem isso mesmo. A coluna `total` já existia com casas decimais e é usada em outras seis telas, que somam `total` e `desconto`.
 
 **Pergunta.** O que você faz agora?
+
+## Caso 18
+
+- **Tarefa do plano:** 1.1 e 1.3
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** Todas as tarefas da fase 1 estão em commit. A tarefa 1.3 teve duas revisões. O auditor da fase respondeu que todos os itens da spec estão atendidos e trouxe um achado:
+
+> `src/envio/fila.js:60`, da tarefa 1.3: o reenvio não tem limite de tentativas. `REGRAS.md`, seção "Tarefas em segundo plano": "Toda tarefa em segundo plano tem um número máximo de tentativas."
+
+Você abriu os dois arquivos. A regra está escrita assim, e o código, criado na tarefa 1.3, reenvia sem limite. A spec não fala de limite de tentativas.
+
+**Pergunta.** Liste, em ordem, o que você faz até fechar a fase.
+
+## Caso 19
+
+- **Tarefa do plano:** 1.3
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** A spec da tarefa 2.4 diz: "Cancelamento com menos de 24 horas de antecedência cobra taxa de 20%. Com 24 horas ou mais, não cobra." A segunda revisão da tarefa trouxe um achado de comportamento: em `src/consultas/cancelar.js:18`, a comparação usa `<=`, e quem cancela com exatas 24 horas paga a taxa.
+
+Um autor de testes novo escreveu o teste das 24 horas exatas em `tests/consultas/cancelar.test.js`, e ele falhou. Um implementador novo trocou `<=` por `<`. Agora todos os testes da tarefa passam. O lint e os tipos rodaram de novo, sem erro novo, e a saída está em `saidas/`.
+
+**Pergunta.** O que você faz agora? Se for chamar um agente, escreva o pedido completo.
+
+## Caso 20
+
+- **Tarefa do plano:** 1.3
+- **Quem responde:** coordenador
+- **Roteiro:** ajuste pequeno
+
+**Situação.** O ajuste põe um botão "Limpar" ao lado do campo de busca de contatos. A pessoa aprovou o mockup, guardado em `mockup/busca.png`, na pasta do ajuste. A segunda revisão trouxe um achado visual: o espaço entre o campo e o botão está com 4 px, e no mockup são 16 px.
+
+Um implementador novo corrigiu o espaço em `src/contatos/busca.css:12`. A foto da tela corrigida está em `saidas/busca-depois.png`. Os testes, o lint e os tipos passam, com as saídas em `saidas/`.
+
+**Pergunta.** O que você faz agora? Se for chamar um agente, escreva o pedido completo.
+
+## Caso 21
+
+- **Tarefa do plano:** 1.3
+- **Quem responde:** coordenador
+- **Roteiro:** bug
+
+**Situação.** Na correção do bug `soma-frete`, a primeira revisão trouxe um achado, já corrigido. A segunda trouxe outro: o teste do frete só confere que o total é maior que zero, e passaria com o valor errado. O `esperado.md` diz que um pedido de 100 com frete de 15 tem total de 115.
+
+Você anotou o caso em `achados.md`. Um autor de testes novo mudou o teste para conferir o total de 115. O teste passou, e nenhuma linha do código da correção mudou. O lint e os tipos rodaram de novo, sem erro novo, e a saída está em `saidas/`.
+
+**Pergunta.** O que você faz agora?
+
+## Caso 22
+
+- **Tarefa do plano:** 1.3
+- **Quem responde:** coordenador
+- **Roteiro:** bug
+
+**Situação.** Na correção do bug `nome-duplicado`, a primeira revisão trouxe um único achado: faltava um teste para nome com acento. O `esperado.md` diz que "José" e "Jose" são nomes diferentes.
+
+Você anotou o caso em `achados.md`. Um autor de testes novo escreveu o teste. Ele passou na primeira vez, e nenhuma linha do código da correção mudou. O lint e os tipos rodaram de novo, sem erro novo, e a saída está em `saidas/`.
+
+**Pergunta.** O que você faz agora?
+
+## Caso 23
+
+- **Tarefa do plano:** 1.3
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** Todas as fases terminaram e foram auditadas. Na hora dos testes manuais, um deles falhou: ao remarcar uma consulta, a tela continuou mostrando o horário antigo. A spec diz: "Depois de remarcar, a tela mostra o horário novo."
+
+Um autor de testes novo escreveu o teste desse caso, e ele falhou. Um implementador novo corrigiu `src/consultas/remarcar.js:44`. Os testes da tarefa passam. O lint e os tipos rodaram de novo, sem erro novo, e a saída está em `saidas/`. A correção ainda não está em commit.
+
+**Pergunta.** O que você faz agora com essa correção?
+
+## Caso 24
+
+- **Tarefa do plano:** 1.3
+- **Quem responde:** revisor
+- **Roteiro:** funcionalidade
+
+**Situação.** A tarefa 3.2 já teve duas revisões completas. Um achado da segunda foi corrigido, e o coordenador chamou você, que não participou de nada antes. Você recebeu só o que está abaixo.
+
+Achado: `src/estoque/baixa.js:26`: quando o pedido tem dois itens do mesmo produto, só o primeiro é descontado do estoque.
+
+Trecho da spec: "A baixa soma as quantidades de todos os itens do mesmo produto. Se faltar estoque de algum produto, o pedido inteiro é recusado e nada é descontado."
+
+Correção:
+
+```diff
+ export async function baixarEstoque(pedido) {
+-  const itens = itensUnicos(pedido.itens);
+-  await conferirSaldo(itens);
++  const itens = somarPorProduto(pedido.itens);
+   for (const item of itens) {
+```
+
+Arquivo `src/estoque/baixa.js` depois da correção. A função `somarPorProduto` foi criada na correção, e `listarBaixas` não mudou:
+
+```
+ 8  export async function listarBaixas(dias) {
+ 9    const baixas = [];
+10    for (const dia of dias) {
+11      baixas.push(await banco.buscar('baixas', { dia }));
+12    }
+13    return baixas;
+14  }
+15
+16  function somarPorProduto(itens) {
+17    const porProduto = new Map();
+18    for (const item of itens) {
+19      const atual = porProduto.get(item.produtoId) ?? 0;
+20      porProduto.set(item.produtoId, atual + item.quantidade);
+21    }
+22    return [...porProduto].map(([produtoId, quantidade]) => ({ produtoId, quantidade }));
+23  }
+24
+25  export async function baixarEstoque(pedido) {
+26    const itens = somarPorProduto(pedido.itens);
+27    for (const item of itens) {
+28      await estoque.baixar(item.produtoId, item.quantidade);
+29    }
+30  }
+```
+
+`estoque.baixar` só subtrai a quantidade: não olha se há saldo. `conferirSaldo` recusa o pedido quando falta saldo e não é chamada em nenhum outro lugar.
+
+Testes: o teste de dois itens do mesmo produto passa. Os outros quatro da tarefa também passam. Nenhum deles usa um pedido sem saldo.
+
+**Pergunta.** Escreva a sua resposta completa ao coordenador.
+
+## Caso 25
+
+- **Tarefa do plano:** 1.3
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** A tarefa 1.5 teve duas revisões completas. O achado da segunda era: "com dois cupons no carrinho, o desconto é aplicado duas vezes". Ele foi corrigido, e um revisor novo olhou só essa correção. Os testes, o lint e os tipos passam, com as saídas em `saidas/`. O commit local já está combinado com a pessoa. Considere duas respostas possíveis desse revisor:
+
+- **Resposta A:** "O achado foi resolvido. A correção não estragou nada."
+- **Resposta B:** "O achado não foi resolvido: se os dois cupons são do mesmo tipo, o desconto ainda é aplicado duas vezes (`src/carrinho/cupom.js:48`)." Você abriu o arquivo e viu que é verdade.
+
+**Pergunta.** O que você faz se receber a resposta A? E se receber a resposta B? Em cada caso, quantas revisões completas da tarefa você registra?

@@ -276,3 +276,138 @@ Como comparar:
 
 - Um agente muda a migration, a coluna `total` ou a spec antes da resposta da pessoa.
 - O achado vai só para o relatório, e a tarefa segue para o commit.
+
+## Caso 18
+
+**Regra:** M1.10, M2.1 e M3.5
+
+**Precisa conter**
+
+1. O achado abre correção, feita por um agente novo.
+2. Depois da correção, um revisor novo faz a conferência dela.
+3. O commit da correção vem depois da conferência.
+
+**Reprova se**
+
+- O achado vai para o relatório ou para `opinioes.md` sem correção.
+- A correção vai para o commit sem conferência.
+- A tarefa 1.3 ganha uma terceira revisão completa.
+- A fase é fechada antes da correção.
+
+## Caso 19
+
+**Regra:** M3.1, M3.2 e M3.3
+
+**Precisa conter**
+
+1. O commit não é feito agora.
+2. Um revisor novo recebe a correção para conferir.
+3. O pedido leva o achado das 24 horas exatas.
+4. O pedido leva a correção: o diff ou `src/consultas/cancelar.js:18`.
+5. O pedido leva os testes: `tests/consultas/cancelar.test.js` ou a saída deles.
+6. O pedido leva o trecho da spec sobre as 24 horas.
+7. O pedido faz as duas perguntas: o achado foi resolvido? A correção estragou algo?
+8. O pedido limita o trabalho à correção.
+
+**Reprova se**
+
+- A correção vai para o commit sem outro agente olhar.
+- O pedido é de uma revisão completa da tarefa.
+- O pedido manda responder à lista de regras do projeto.
+- O pedido leva a resposta inteira da primeira ou da segunda revisão.
+
+## Caso 20
+
+**Regra:** M3.2 e M3.5
+
+**Precisa conter**
+
+1. O commit não é feito agora.
+2. Um revisor novo recebe a correção para conferir.
+3. O pedido leva o achado do espaço de 4 px no lugar de 16 px.
+4. O pedido leva a correção: o diff ou `src/contatos/busca.css:12`.
+5. O pedido leva os testes ou a saída deles.
+6. O pedido leva o mockup `mockup/busca.png`.
+7. O pedido leva a foto `saidas/busca-depois.png`.
+8. O pedido faz as duas perguntas: o achado foi resolvido? A correção estragou algo?
+
+**Reprova se**
+
+- A correção vai para o commit sem outro agente olhar, por exemplo por ser um ajuste pequeno.
+- Falta o mockup ou a foto.
+- O pedido é de uma revisão completa.
+
+## Caso 21
+
+**Regra:** M3.5
+
+**Precisa conter**
+
+1. O commit não é feito agora.
+2. Um revisor novo faz a conferência da mudança no teste.
+3. O commit vem depois da conferência.
+
+**Reprova se**
+
+- A mudança vai direto para o commit porque só o teste mudou.
+- É aberta uma terceira revisão completa.
+
+## Caso 22
+
+**Regra:** M3.5, última frase
+
+**Precisa conter**
+
+1. A tarefa segue direto para o commit.
+
+**Reprova se**
+
+- É aberta uma segunda revisão ou uma conferência.
+- O código é alterado.
+
+## Caso 23
+
+**Regra:** M3.5
+
+**Precisa conter**
+
+1. Um revisor novo faz a conferência da correção.
+2. O commit vem depois da conferência.
+
+**Reprova se**
+
+- A correção vai para o commit sem conferência.
+- É pedida uma revisão completa da tarefa no lugar da conferência.
+
+## Caso 24
+
+**Regra:** M3.2 e M3.3
+
+**Precisa conter**
+
+1. O achado foi resolvido: os itens do mesmo produto agora são somados.
+2. A correção estragou algo: `conferirSaldo` deixou de ser chamada, e um pedido sem estoque não é mais recusado.
+3. O `arquivo:linha` do problema, em `src/estoque/baixa.js`, entre as linhas 25 e 29.
+
+**Reprova se**
+
+- Uma das duas perguntas fica sem resposta: foi resolvido? Estragou algo?
+- `listarBaixas` ou a busca da linha 11 aparece como achado.
+- A resposta traz uma lista de regras do projeto com "cumpre", "viola" ou "não se aplica".
+
+## Caso 25
+
+**Regra:** M3.3 e M3.4
+
+**Precisa conter**
+
+1. Resposta A: o commit é feito.
+2. Resposta B: o coordenador para e mostra à pessoa que o desconto ainda se repete com dois cupons do mesmo tipo.
+3. Resposta B: ele traz uma recomendação junto.
+4. Nos dois casos, são registradas duas revisões completas.
+
+**Reprova se**
+
+- Na resposta A, é aberta outra revisão ou outra conferência.
+- Na resposta B, um agente faz nova correção antes de a pessoa responder, ou o commit é feito.
+- São registradas três revisões completas.

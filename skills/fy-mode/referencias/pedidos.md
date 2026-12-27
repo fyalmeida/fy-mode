@@ -13,6 +13,8 @@ Todo pedido a um agente tem estas partes, nesta ordem, e mais nada:
 
 O pedido aponta para arquivos. Ele não cola trecho de spec, não resume a tarefa com as suas palavras e não diz o que você espera encontrar.
 
+Na conferência da última correção, as seis partes levam só o que está em "Pedido da conferência", abaixo.
+
 ## O que cada papel recebe
 
 | Papel | Recebe | Seções do mapa |
@@ -22,12 +24,30 @@ O pedido aponta para arquivos. Ele não cola trecho de spec, não resume a taref
 | Autor de testes | Spec, plano, catálogo de testes da tarefa; em bug e ajuste pequeno, `achados.md`, se houver | Contratos, Testes |
 | Implementador | Spec, plano, testes prontos; mockup, se visual; `causa.md`, em bug | todas |
 | Revisor | Spec, plano, testes, o que mudou; mockup (ou imagem de referência) e print do "depois", se visual; `causa.md`, em bug | todas |
+| Revisor, na conferência | Só o achado, a correção, os testes e o trecho da spec ou a regra que o achado cita; mockup (ou imagem de referência) e print do "depois", se visual | nenhuma |
 | Auditor de fase | Spec, plano, o que mudou na fase, opiniões registradas pelos revisores, evidências dos testes manuais; mockup e prints, se visual | todas |
 | Analista de premissa | Spec, plano, o teste que falha, a saída dos testes; `causa.md`, em bug | Contratos |
 
 O autor de testes lê só a spec, o plano, o catálogo e as seções Contratos e Testes do mapa. Se faltar algo para escrever o teste, ele responde "falta no mapa" e diz o quê; um mapeador novo completa o mapa e um autor novo recomeça. Ele não procura no código da funcionalidade nem lê a seção "Regras do projeto". Em bug, ele nunca recebe `causa.md`: quem conhece a causa escreve um teste que confirma a correção, não o comportamento.
 
 Nenhum papel recebe relatório de outro agente da mesma tarefa. O `achados.md` não é relatório: você escreve nele só o comportamento a cobrir, com o trecho da spec e um exemplo, sem dizer como o código é feito.
+
+## Pedido da conferência
+
+Vai para um `revisor` novo, quando o `SKILL.md` manda, em "Conferência da última correção". Os achados corrigidos na mesma rodada vão numa conferência só.
+
+1. **Papel.** Revisor, na conferência da última correção da tarefa.
+2. **Spec e plano.** Só o trecho que o achado cita: o arquivo e a seção da spec (em bug, do `esperado.md`; em ajuste pequeno, do `pedido.md`) ou da regra do projeto. O plano não vai.
+3. **Mapa.** Não vai.
+4. **Arquivos do papel.**
+   - O achado: o arquivo em que ele foi registrado e qual item é.
+   - A correção: um arquivo em `saidas/` só com o diff dela, sem o resto da tarefa. A foto tirada antes da correção mostra o que havia.
+   - Os testes da tarefa: os caminhos, o comando para rodar e a saída.
+   - Se for visual: o mockup (ou a imagem de referência) e o print do "depois".
+5. **Critério de pronto.** As duas perguntas respondidas para cada achado: ele foi resolvido? A correção estragou algo? O trabalho se limita à correção: não procurar problema fora dela nem responder à lista "Regras do projeto".
+6. **Formato da resposta.** O de "Revisor, na conferência", abaixo.
+
+A resposta das revisões anteriores não vai, nem o `causa.md`.
 
 ## Onde ficam os arquivos
 
@@ -128,6 +148,8 @@ O mapa só tem fatos localizáveis. Ponto de entrada novo que o plano não defin
 **Implementador.** Os arquivos alterados, a saída dos testes da tarefa e dos contratos vizinhos, e o que ele precisou procurar fora do mapa. Ou "teste contradiz a spec", com o teste e o trecho da spec.
 
 **Revisor.** Primeiro o veredito: aprovado ou não. Depois, uma linha para cada regra da seção "Regras do projeto" do mapa, pelo número: "cumpre" ou "viola", com `arquivo:linha`, ou "não se aplica", com o motivo. Regra sem resposta deixa a revisão incompleta. Depois cada achado com classe (comportamento, regra escrita, visual ou opinião), `arquivo:linha` e a evidência. O revisor roda os testes da tarefa e cola a saída.
+
+**Revisor, na conferência.** Para cada achado, as duas respostas, com `arquivo:linha` e a evidência: o achado foi resolvido, sim ou não; a correção estragou algo, sim ou não, e o quê. Depois, a saída dos testes da tarefa. Sem lista de regras e sem achado fora da correção.
 
 **Auditor de fase.** Para cada requisito da spec coberto pela fase: atendido, não atendido ou não verificável, com evidência. Depois, cada violação da seção "Regras do projeto" dos mapas, com a regra (arquivo e seção) e `arquivo:linha`. Por fim, cada opinião dos revisores: procede, com a regra ou o trecho da spec, ou não procede.
 
