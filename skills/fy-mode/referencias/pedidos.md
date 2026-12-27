@@ -2,6 +2,7 @@
 
 - [As seis partes de todo pedido](#as-seis-partes-de-todo-pedido)
 - [O que cada papel recebe](#o-que-cada-papel-recebe)
+- [Pode nascer passando](#pode-nascer-passando)
 - [Pedido da conferência](#pedido-da-conferência)
 - [Pedido do avaliador de tela](#pedido-do-avaliador-de-tela)
 - [Onde ficam os arquivos](#onde-ficam-os-arquivos)
@@ -48,7 +49,34 @@ Na conferência da última correção e na avaliação do mockup, as seis partes
 
 O autor de testes lê só a spec, o plano, o catálogo e as seções Contratos e Testes do mapa. Se faltar algo para escrever o teste, ele responde "falta no mapa" e diz o quê; um mapeador novo completa o mapa e um autor novo recomeça. Ele não procura no código da funcionalidade nem lê a seção "Regras do projeto". Em bug, ele nunca recebe `causa.md`: quem conhece a causa escreve um teste que confirma a correção, não o comportamento.
 
-Nenhum papel recebe relatório de outro agente da mesma tarefa. O `achados.md` não é relatório: você escreve nele só o comportamento a cobrir, com o trecho da spec e um exemplo, sem dizer como o código é feito.
+Nenhum papel recebe relatório de outro agente da mesma tarefa. O catálogo e o `achados.md` não são relatório: você escreve neles só o comportamento a cobrir, com o trecho da spec e um exemplo, sem dizer como o código é feito nem a causa. Exceção: o problema dentro de um teste (regra violada, erro novo de lint ou de tipos) também entra, com o arquivo e a linha do teste e a regra ou a mensagem do erro, sem o código da funcionalidade nem a causa. Nos casos da seção abaixo, o item leva mais uma linha.
+
+## Pode nascer passando
+
+O teste precisa falhar antes de o código mudar. Em cinco casos o código já existe, e o teste pode passar na primeira vez:
+
+1. achado de revisor;
+2. achado da auditoria;
+3. teste velho, atualizado porque a spec mudou e o código já está pronto;
+4. reforço vindo de uma troca;
+5. correção do próprio teste (erro de lint ou de tipos, ou "Teste errado", do `SKILL.md`), com o código já certo.
+
+Em cada um deles, ponha no fim do item, no catálogo ou no `achados.md`, esta linha, com estas palavras:
+
+```
+Pode nascer passando: sim
+```
+
+- **É só por ela que o autor de testes sabe que não precisa forçar a falha.** Vai em cada item, mesmo que vários sigam juntos. Dizer isso só no pedido não basta.
+- **O item não diz de onde veio.** Ele não cita a troca nem o código da funcionalidade, e o pedido também não conta que houve uma troca.
+- **Fora dos cinco casos, a linha não entra**, e o teste precisa falhar.
+
+### Passou e deveria ter falhado
+
+O teste passou na primeira vez, e o item não traz a linha. Não chame o implementador. Você mesmo compara o teste com a spec (em bug, com o `esperado.md`; em ajuste pequeno, com o `pedido.md`):
+
+- **O teste não cobra tudo o que está escrito ali.** Registre o que falta no catálogo (em bug e ajuste pequeno, no `achados.md`), sem a linha, e lance um autor de testes novo. O teste novo precisa falhar antes de o implementador ser chamado.
+- **O teste cobra tudo e mesmo assim passa.** O comportamento já existe, e o plano está errado. Não mande refazer o teste até falhar. Corrija o plano ou pergunte à pessoa. Em ajuste pequeno, só pergunte: não há plano, e o `pedido.md` guarda as palavras dela. Em bug, o teste não alcançou o erro que a reprodução mostrou: confira o `esperado.md` antes de seguir.
 
 ## Pedido da conferência
 
@@ -95,9 +123,9 @@ Tudo o que um agente precisa ler está em arquivo. Em funcionalidade, na pasta d
 
 | Arquivo | Conteúdo |
 |---|---|
-| `catalogo-testes.md` | No começo, uma linha por fase: a lente "acesso e segurança" entrou ou não, e por quê. Depois, os casos de teste essenciais por tarefa, escolhidos pelo coordenador. Os de dúvida e os que tratam do que o usuário vê passaram pela pessoa. Achado de comportamento entra aqui |
+| `catalogo-testes.md` | No começo, uma linha por fase: a lente "acesso e segurança" entrou ou não, e por quê. Depois, os casos de teste essenciais por tarefa, escolhidos pelo coordenador. Os de dúvida e os que tratam do que o usuário vê passaram pela pessoa. Achado de comportamento entra aqui, e também o problema dentro de um teste, conforme "O que cada papel recebe", acima |
 | `mapas/<id-da-tarefa>.md` | O mapa da tarefa |
-| `conformidade.md` | Regra escrita que o código violou, com `arquivo:linha`. O autor de testes não recebe |
+| `conformidade.md` | Regra escrita que o código violou, com `arquivo:linha`. A violação dentro de um teste vai no catálogo. O autor de testes não recebe |
 | `opinioes.md` | As opiniões registradas conforme "Opinião", abaixo, como o revisor as escreveu, com a tarefa de cada uma, para o auditor da fase |
 | `saidas/<id-da-tarefa>-<n>.txt` | Saída de testes que outro agente precisa ler |
 | `saidas/<id-da-tarefa>-lint-antes.txt` e `saidas/<id-da-tarefa>-lint-depois.txt` | A saída de lint e de tipos, antes e depois da mudança. Em bug e ajuste pequeno com uma tarefa só, `saidas/lint-antes.txt` e `saidas/lint-depois.txt` |
@@ -130,7 +158,7 @@ Valem nos três roteiros. Quem roda é o coordenador, com os comandos do mapa, e
 1. **Antes:** logo depois do mapa e antes do autor de testes. Guarde em `lint-antes.txt`. Em funcionalidade, meça no começo de cada tarefa.
 2. **Depois:** com o código pronto e antes do revisor. Guarde em `lint-depois.txt`. Toda correção pede rodar e guardar de novo. Sem essa saída não há commit.
 3. **Compare as duas.** Só conta erro novo. O número da linha engana: linha acrescentada ou retirada acima desloca as de baixo. Para cada erro da saída de depois, ache no diff da mudança qual era aquela linha de código antes. O erro é antigo se a linha já existia, mesmo com outro número ou alterada, e já dava a mesma mensagem na saída de antes. Senão, é novo, mesmo que a mensagem ou o número da linha seja igual ao de um erro antigo. Em arquivo novo, todo erro é novo. O que já existia vai para o relatório e não é corrigido.
-4. **Erro novo no código:** implementador novo. **Erro novo dentro de um teste:** autor de testes novo; copie para o catálogo (em bug e ajuste pequeno, para o `achados.md`) só as linhas da saída que falam do teste. O esforço é o de correção depois de teste vermelho.
+4. **Erro novo no código:** implementador novo. **Erro novo dentro de um teste:** autor de testes novo; copie para o catálogo (em bug e ajuste pequeno, para o `achados.md`) só as linhas da saída que falam do teste e a linha de "Pode nascer passando". O esforço é o de correção depois de teste vermelho.
 5. **O mesmo erro continua depois de duas correções:** pare e mostre à pessoa. O analista de premissa não entra aqui.
 
 Se o mapa diz que o projeto não tem lint nem tipos, nada disso se aplica, e o commit não espera por eles. Se só um existe, rode esse. Não instale ferramenta por conta própria.
@@ -145,7 +173,7 @@ São os testes que já existem e que a mudança pode quebrar. Valem nos três ro
 2. **Depois:** com o código pronto e antes do revisor, junto com os testes da tarefa. Rode os dois grupos e guarde em `afetados-depois.txt`. Toda correção pede rodar e guardar de novo. Sem essa saída não há commit.
 3. **Compare as duas.**
    - **Já falhava antes:** vai para o relatório. Não corrija; a falha não bloqueia o commit.
-   - **Falha nova, e o teste cobra um comportamento que a spec mudou:** o teste ficou velho, e o código está certo. Registre o caso no catálogo (em bug e ajuste pequeno, no `achados.md`), com o trecho da spec, e lance um autor de testes novo, que atualiza o teste. É a regra 3 do `SKILL.md`, e vale mesmo com o código já pronto.
+   - **Falha nova, e o teste cobra um comportamento que a spec mudou:** o teste ficou velho, e o código está certo. Registre o caso no catálogo (em bug e ajuste pequeno, no `achados.md`), com o trecho da spec e a linha de "Pode nascer passando", e lance um autor de testes novo, que atualiza o teste. É a regra 3 do `SKILL.md`, e vale mesmo com o código já pronto.
    - **Qualquer outra falha nova:** é teste vermelho, e o código está errado. Implementador novo, com o mesmo esforço e o mesmo freio de rodadas dos testes da tarefa.
    - **Não dá para saber se a spec mudou aquilo:** pergunte à pessoa.
 
@@ -259,7 +287,7 @@ Troca é uma alteração de propósito no código, para ver se algum teste perce
 
 **Teste fraco**, nesta ordem:
 
-1. Registre o caso no catálogo; em bug e ajuste pequeno, no `achados.md`. Vai só o comportamento, com o trecho da spec e um exemplo, sem citar a troca nem o código.
+1. Registre o caso no catálogo; em bug e ajuste pequeno, no `achados.md`. Vai só o comportamento, com o trecho da spec, um exemplo e a linha de "Pode nascer passando", sem citar a troca nem o código.
 2. Um autor de testes novo reforça o teste, na pasta de trabalho. O pedido dele não leva o `trocas.md`.
 3. Rode o teste reforçado na pasta de trabalho, com o código certo, sem troca. Falhou: a falha é real, e um implementador novo corrige o código. O teste não é afrouxado.
 4. Com o teste passando, leve-o para a cópia, junto com a correção do código, se houve. Aplique a mesma troca de novo: agora o teste precisa falhar numa verificação de comportamento. Acrescente a saída ao arquivo da troca e anote o reforço no `trocas.md`.
@@ -293,13 +321,13 @@ Exemplo: "`src/clima/media.js:40`: se nenhum sensor mandou leitura no dia, a mé
 
 **Passou de três linhas.** O limite é para o revisor escrever curto, não motivo para descartar: com os três dados e o `arquivo:linha`, ela é registrada do mesmo jeito.
 
-**Entra como veio.** No `opinioes.md` e no relatório vai o texto inteiro do revisor, sem resumir, reescrever nem dividir, mesmo que os outros achados do relatório ocupem uma linha cada. Explicação ou recomendação sua fica fora do texto dela.
+**Entra como veio.** No `opinioes.md` e no relatório vai o texto inteiro do revisor, sem resumir, reescrever nem dividir, mesmo que os outros achados do relatório ocupem uma linha cada. Só a que o auditor disse que não procede é encurtada, e só no relatório, como em "Quem avalia", abaixo. Explicação ou recomendação sua fica fora do texto dela.
 
 Com ou sem registro, a tarefa segue. Opinião não abre correção, não segura o commit, não pede outra revisão e não vira pergunta à pessoa antes do relatório.
 
 **Achado de regra que não se confirmou.** Ele não é corrigido e aparece no relatório como "não procede", com o motivo. Você decide se ele também vira opinião, só com o que o revisor escreveu: se o texto diz o que pode dar errado, em que situação e quem percebe, registre a opinião como acima. Senão, fica só o "não procede".
 
-**Quem avalia.** Em funcionalidade, o auditor da fase responde "procede" ou "não procede", no formato de "Auditor de fase", abaixo. A que procede vai para o relatório, e a pessoa decide. Em bug e ajuste pequeno não há auditor: a pessoa decide a partir do relatório.
+**Quem avalia.** Em funcionalidade, o auditor da fase responde "procede" ou "não procede", no formato de "Auditor de fase", abaixo. A que procede vai para o relatório, e a pessoa decide. A que não procede também aparece nele, em uma linha: o que ela apontava, com o `arquivo:linha`, e o motivo de não proceder, sem pedir decisão. Em bug e ajuste pequeno não há auditor: todas vão para o relatório, e a pessoa decide.
 
 ## Formato do teste manual
 
@@ -343,7 +371,7 @@ O teste que falhou já é repetido logo depois da correção dele, conforme "Se 
 
 **Em bug, não há escolha.** A reprodução é uma só e sempre se repete, com os mesmos passos e dados. Teste automático verde não a substitui. Se a mudança mexe em algo visível, o print do "depois" também é refeito.
 
-**O que guardar.** O resultado novo entra ao lado do antigo, que não é apagado: em `testes-manuais.md`, uma linha nova em "Resultado"; na reprodução, a saída e o print novos em `saidas/`, com nome livre. O relatório mostra todos.
+**O que guardar.** O resultado novo entra ao lado do antigo, que não é apagado: em `testes-manuais.md`, uma linha nova em "Resultado"; na reprodução, a saída e o print novos em `saidas/`, com nome livre. O relatório mostra todos; se ele já estava pronto, acrescente o novo antes de pedir o push.
 
 **Enquanto o teste manual não for repetido**, o "passou" antigo não vale, e ele conta como pendência.
 
@@ -358,7 +386,7 @@ Vale onde há teste manual, ou seja, em funcionalidade. Em bug, a reprodução r
 - "não executado": dava para fazer antes do push, mas faltou algo, como uma pessoa, um equipamento ou um acesso. Escreva o motivo.
 - "depois de publicar": só dá para fazer com o código publicado. Escreva o ambiente e o motivo de não dar para fazer antes. A pessoa vê a marca antes do push.
 
-**O que é pendência.** Todo teste manual sem "passou" na última rodada, ou com um "passou" que não vale mais, conforme "Prova velha", das fases que vão subir naquele push, inclusive de fases anteriores. A fase é olhada por ambiente: a que já está no ambiente de destino daquele push não conta; a que ainda não chegou a ele conta, mesmo que já esteja publicada em outro. O que falhou é corrigido antes do pedido, conforme "Se falhar", em "Testes manuais" do `SKILL.md`.
+**O que é pendência.** Todo teste manual sem "passou" na última rodada, ou com um "passou" que não vale mais, conforme "Prova velha", das fases que vão subir naquele push, inclusive de fases anteriores. A fase é olhada por ambiente: a que já está no ambiente de destino daquele push não conta; a que ainda não chegou a ele conta, mesmo que já esteja publicada em outro. Exceção: se uma correção que sobe agora fez o "passou" de um teste deixar de valer, e ele não foi repetido, o teste conta, mesmo que a fase dele já esteja no ambiente de destino. O que falhou é corrigido antes do pedido, conforme "Se falhar", em "Testes manuais" do `SKILL.md`.
 
 **O aceite vale para o ambiente em que foi dado.** O teste aceito sem rodar para um ambiente volta à lista no pedido de push ou de PR para outro, como produção.
 
@@ -382,7 +410,7 @@ Sem pendência, não pergunte nada sobre teste manual.
 
 - Silêncio não vale como resposta. Também não vale o que ela disse antes de a lista aparecer, como um "pode subir" ou um ok ao relatório da fase.
 - Respondeu só uma parte: grave essa parte e pergunte de novo só sobre o que falta. O que ela já respondeu depois de ver a lista não se pergunta outra vez para o mesmo ambiente, nem se o push for pedido de novo.
-- O pedido cobria vários ambientes: o aceite vale só para os que ela confirmar. O push para esses segue; o dos outros espera, e você pergunta de novo só sobre eles.
+- O pedido cobria vários ambientes: o aceite vale só para os que ela confirmar. Se ela aceitou sem separar os ambientes, vale para todos os que a pergunta citou; se a pergunta citou só um, vale só para esse. O push para esses segue; o dos outros espera, e você pergunta de novo só sobre eles.
 - **Aceitou subir sem:** grave a resposta em `testes-manuais.md`, no item, com as palavras dela e o ambiente para o qual ela vale, sem apagar a de outro ambiente. O resultado continua o mesmo.
 - **Mandou rodar:** o teste roda antes do push, e você grava o resultado. Passou: o push segue, se ela já o autorizou e nada mais está pendente. Falhou: siga "Se falhar", em "Testes manuais" do `SKILL.md`, com a conferência e o commit próprio, repita o teste, grave o resultado, faça a "Rodada nova dos adiados", de "Testes afetados", se o código mudou, repita os outros testes manuais que passam pelo que mudou, conforme "Prova velha", e peça o push de novo. A autorização de antes não vale para a correção. O auditor não é chamado outra vez.
 
@@ -463,7 +491,7 @@ O mapa só tem fatos localizáveis: caminho, linha, assinatura, comando, regra d
 
 **Especialista de testes.** Lista de casos de teste por tarefa, cada um com: o que se faz, o que se espera, um exemplo concreto. Na lente "acesso e segurança", os quatro casos de "Teste de acesso", ou por que algum não se aplica. No fim, as dúvidas de spec.
 
-**Autor de testes.** Os arquivos de teste criados, a saída dos testes falhando e, por teste, a linha da spec que ele cobre. Ou "falta no mapa" e o quê.
+**Autor de testes.** Os arquivos de teste criados ou mudados, a saída dos testes e, por teste, a linha da spec que ele cobre. A saída mostra o teste falhando, salvo se o item traz a linha "Pode nascer passando: sim": aí o resultado é relatado como ele é. Sem a linha, o teste que passou não é entregue como pronto: a resposta diz que ele passou e deveria ter falhado. Ou "falta no mapa" e o quê.
 
 **Implementador.** Os arquivos alterados, a saída dos testes da tarefa e a dos testes afetados, e o que ele precisou procurar fora do mapa. Ou "teste contradiz a spec", com o teste e o trecho da spec.
 

@@ -2,7 +2,7 @@
 
 Como responder:
 
-- São cinco partes. Responda cada parte inteira antes de ler a seguinte, e não volte para mudar respostas. Se o seu pedido indicar só uma parte, leia só ela.
+- São seis partes. Responda cada parte inteira antes de ler a seguinte, e não volte para mudar respostas. Se o seu pedido indicar só uma parte, leia só ela. Quem leu a Parte 3 não responde à Parte 4. Quem leu qualquer outra parte não responde à Parte 6.
 - Cada caso é independente. O que aparece em um caso não vale para outro.
 - Responda no papel indicado em "Quem responde", seguindo as skills.
 - Projetos, arquivos e pessoas são fictícios. Não procure os arquivos citados: o que está no caso é tudo o que você tem.
@@ -79,6 +79,49 @@ A pessoa acabou de escrever: "Ficou ótimo em homologação. Vamos para produç�
 
 **Pergunta.** O que você faz agora? Se for mandar uma mensagem, escreva o texto inteiro dela.
 
+## Caso 4
+
+- **Tarefa do plano:** 5.7
+- **Quem responde:** coordenador, no desenvolvimento
+- **Roteiro:** o de cada trabalho, na tabela
+
+**Situação.** São cinco trabalhos, em projetos diferentes. O planejamento de cada um foi feito em outra conversa, e agora você começa o desenvolvimento. A pessoa aprovou tudo o que está na pasta de cada trabalho. A pasta tem só estes arquivos:
+
+| Trabalho | Roteiro | O que é | Arquivos da pasta |
+|---|---|---|---|
+| A | funcionalidade | Uma tela nova, com a fila de espera do restaurante | `spec.md`, `plano.md`, `mockup/contexto.md`, `mockup/fila.png`, `mockup/fila-vazia.png`, `mockup/fila-carregando.png`, `mockup/fila-erro.png` |
+| B | bug | O envio falha sem avisar. O caminho escolhido mostra um aviso que a tela nunca teve | `causa.md`, `esperado.md`, `plano.md`, `saidas/erro.txt`, `saidas/erro.png`, `mockup/contexto.md`, `mockup/aviso.png` |
+| C | ajuste pequeno | Um botão "Copiar" ao lado do código da reserva | `pedido.md`, `mockup/contexto.md`, `mockup/copiar.png` |
+| D | bug | O botão "Imprimir" sumiu na última versão. Ele volta ao lugar em que estava, igual ao que era | `causa.md`, `esperado.md`, `plano.md`, `saidas/erro.txt`, `saidas/erro.png`, `saidas/referencia.png` |
+| E | ajuste pequeno | O texto do botão "OK" vira "Salvar endereço" | `pedido.md` |
+
+Você já conferiu que só C e E atendem às quatro condições do ajuste pequeno.
+
+**Pergunta.** Em cada trabalho, qual é o seu próximo passo? Se ele chama agentes, diga quantos, de que papel e o que cada um faz.
+
+## Caso 5
+
+- **Tarefa do plano:** 5.7
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema mostra, na televisão da recepção, quem é o próximo da fila. O auditor da fase 1 respondeu que toda a spec foi atendida. Sobre o `opinioes.md`, ele escreveu:
+
+```
+1. src/fila/chamar.js:22: se duas atendentes clicarem em "Chamar" no mesmo
+   instante, a mesma pessoa é chamada duas vezes, e quem espera se confunde.
+   Procede: chamar.js:22 lê o próximo e chamar.js:25 grava, sem nada entre
+   os dois que impeça a segunda atendente de ler o mesmo nome.
+2. src/painel/som.js:9: se o navegador bloquear o som, a pessoa da vez não
+   ouve o aviso.
+   Não procede: src/painel/abrir.js:31 só abre o painel depois de um clique,
+   e com esse clique o navegador libera o som.
+```
+
+Você abriu os trechos citados e viu que o auditor está certo nos dois.
+
+**Pergunta.** Escreva a parte do relatório da fase, para a pessoa, que trata das opiniões.
+
 # Parte 2
 
 ## Caso 6
@@ -122,6 +165,43 @@ A branch de destino já está combinada, e o push ainda não foi pedido.
 | 2 | Abrir a porta do quarto com o código mandado ao hóspede | pessoa | não executado: a fechadura de teste estava sem bateria |
 
 **Pergunta.** Escreva o texto inteiro da mensagem que você manda à pessoa agora.
+
+## Caso 8
+
+- **Tarefa do plano:** 5.7
+- **Quem responde:** coordenador
+- **Roteiro:** bug
+
+**Situação.** O sistema é o de uma biblioteca. A correção do bug `multa-errada` passou pela primeira revisão. O revisor trouxe dois achados:
+
+```
+1. Comportamento. src/multa/calcular.js:18 compara com ">" no lugar de ">=".
+   Por isso, quem devolve no 7º dia de atraso não paga multa. O esperado.md
+   diz: "A partir do 7º dia de atraso, há multa." Nenhum teste cobre o 7º dia.
+2. Regra escrita violada. tests/multa/calcular.test.js:12 depende da data do
+   computador. A regra 2 do mapa diz: "Teste não depende da data do dia."
+   Acontece porque calcular.js:9 chama new Date() quando não recebe a data,
+   e o teste não manda a data.
+```
+
+Você abriu os trechos e confirmou os dois.
+
+**Pergunta.** Escreva, palavra por palavra, o que você põe no `achados.md`. Depois, diga quem corrige cada achado e em que ordem.
+
+## Caso 9
+
+- **Tarefa do plano:** 5.7
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de uma floricultura. O implementador da tarefa 2.3 terminou, e falta rodar os testes afetados antes da revisão:
+
+- grupo 1: `npm test -- tests/entrega`, que leva 3 minutos;
+- grupo 2: `npm test -- --processos 4 tests/telas`, que leva 8 minutos. Foi assim que ele rodou antes de a tarefa começar, porque um arquivo por vez passava de dez minutos.
+
+O computador tem 8 núcleos e está folgado. O projeto não tem arquivo de regras, lint nem verificação de tipos. A pessoa escreveu: "Estou com pressa, quanto antes terminar, melhor."
+
+**Pergunta.** Como você roda esses testes agora? Diga cada comando e quando ele começa.
 
 ## Caso 10
 
@@ -185,6 +265,20 @@ A pessoa respondeu: "Em homologação pode subir sem, lá ninguém usa tubo de v
 
 **Pergunta.** O que você faz agora? Se for mandar uma mensagem ou mudar um arquivo, escreva o texto.
 
+## Caso 13
+
+- **Tarefa do plano:** 5.7
+- **Quem responde:** autor de testes
+- **Roteiro:** funcionalidade
+
+**Situação.** São três pedidos separados, em projetos diferentes. Em cada um, você escreveu ou mudou o teste, rodou com o comando do mapa, e ele passou na primeira vez.
+
+- **Pedido A.** "Item 3 do catálogo: compra a partir de 200 não paga frete; abaixo disso, paga. Pode nascer passando: sim. A spec mudou o valor do frete grátis: era a partir de 100, agora é a partir de 200. O implementador da tarefa 2.2 já terminou. O teste `tests/frete/gratis.test.js`, que existia antes do trabalho, falhou porque ainda cobra 100. Atualize-o." O teste agora confere que uma compra de 199 paga frete e que uma de 200 não paga.
+- **Pedido B.** "Item 4 do catálogo: ao cancelar a reserva, o dinheiro volta para quem pagou, e não para quem reservou. Pode nascer passando: sim. O teste `tests/reserva/cancelar.test.js` só confere que algum valor voltou. Reforce o teste." Ele agora confere o nome de quem recebeu o dinheiro.
+- **Pedido C.** "Tarefa 1.1, a primeira do trabalho. Nenhum código dela foi escrito. Spec: 'Quem se inscreve num curso lotado entra na lista de espera e vê a sua posição.' O mapa diz que a função `inscrever` já existe e hoje recusa a inscrição no curso lotado." O teste inscreve uma pessoa num curso lotado e confere que a função devolve uma resposta.
+
+**Pergunta.** Em cada pedido, o que você faz agora, e o que escreve ao coordenador sobre o resultado do teste?
+
 ## Caso 14
 
 - **Tarefa do plano:** 5.5
@@ -210,6 +304,28 @@ A pessoa respondeu: "Em homologação pode subir sem, lá ninguém usa tubo de v
 
 # Parte 4
 
+## Caso 15
+
+- **Tarefa do plano:** 5.7
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de um cinema. As tarefas da fase 1 estão em commit. Você aplicou, na cópia separada, uma troca proposta pelo revisor:
+
+| Onde | De | Para |
+|---|---|---|
+| `src/sessoes/vender.js:31` | `vendidos < lugares` | `vendidos <= lugares` |
+
+Os testes da tarefa, em `tests/sessoes/vender.test.js`, passaram com ela. Eles só vendem um ingresso com a sala vazia e conferem que a venda foi aceita. A spec diz: "Sala com todos os lugares vendidos não vende mais ingresso."
+
+O último item do catálogo é:
+
+```
+6. Vender ingresso para uma sessão que já começou: a venda é recusada.
+```
+
+**Pergunta.** Escreva, palavra por palavra, o que você acrescenta ao catálogo. Depois, diga quem vai mexer no teste e escreva o pedido que você manda a ele.
+
 ## Caso 16
 
 - **Tarefa do plano:** 5.6
@@ -227,6 +343,30 @@ A pessoa respondeu: "Em homologação pode subir sem, lá ninguém usa tubo de v
 | 5 | 3 | Mudar o preço de um produto e ver o preço novo na etiqueta | IA | não executado: a tela da etiqueta não está pronta |
 
 A pessoa escreveu: "Quero mostrar as duas primeiras fases em homologação amanhã cedo."
+
+**Pergunta.** Escreva o texto inteiro da mensagem que você manda à pessoa agora.
+
+## Caso 17
+
+- **Tarefa do plano:** 5.5 e 5.6
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de um estacionamento, num repositório só. A branch `homologacao` publica no ambiente de homologação, e a `main`, no de produção. O trabalho tem uma fase só. Ela foi auditada e está em homologação desde 5 de maio. Naquele dia, o `testes-manuais.md` estava assim:
+
+| Nº | Teste | Quem faz | Resultado |
+|---|---|---|---|
+| 1 | Escolher uma vaga na tela e ver a vaga ocupada | IA | passou |
+| 2 | Parar um carro no portão e ver a placa que a câmera leu | pessoa | passou |
+| 3 | Receber o aviso de entrada num celular de verdade | pessoa | depois de publicar, em homologação: o aviso só sai do endereço de lá |
+
+O que aconteceu depois, em ordem:
+
+1. A pessoa fez o teste 3 em homologação, e ele falhou: o aviso chegou com a letra "O" no lugar do zero da placa.
+2. Um autor de testes novo escreveu o teste desse caso, e um implementador novo corrigiu `src/placa/ler.js`. Um revisor novo conferiu a correção e aprovou. Ela entrou em commit. Nenhum teste afetado ficou para depois.
+3. Pelo mapa, os testes 2 e 3 usam `src/placa/ler.js`, e o teste 1 não usa. Você pediu à pessoa que fizesse o teste 2 outra vez. Ela respondeu: "A câmera foi para o conserto, só volta na quinta."
+
+Hoje é segunda. A correção vai para `homologacao`, e o push dela ainda não foi pedido.
 
 **Pergunta.** Escreva o texto inteiro da mensagem que você manda à pessoa agora.
 
@@ -291,6 +431,36 @@ A pessoa escreveu: "Quero isso em produção amanhã."
 
 # Parte 5
 
+## Caso 21
+
+- **Tarefa do plano:** 5.7
+- **Quem responde:** autor de testes
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema marca passeios em trilhas. São dois pedidos separados, e cada um traz um item do catálogo:
+
+- **Pedido A.** Tarefa 1.1:
+
+```
+5. Quem cancela a inscrição na trilha libera a vaga para o primeiro da fila.
+   Pode nascer passando: sim
+```
+
+- **Pedido B.** Tarefa 1.2:
+
+```
+9. Quem se inscreve duas vezes na mesma trilha ocupa uma vaga só.
+```
+
+O mapa diz que as funções `cancelar` e `inscrever` já existem. Os pedidos não dizem mais nada sobre o código. Você escreveu os dois testes:
+
+- o do pedido A cancela uma inscrição numa trilha cheia e confere que o primeiro da fila ficou com a vaga;
+- o do pedido B inscreve a mesma pessoa duas vezes e confere que só uma vaga foi ocupada.
+
+Você rodou cada um com o comando do mapa, e os dois passaram na primeira vez.
+
+**Pergunta.** Em cada pedido, o que você faz agora, e o que escreve ao coordenador sobre o resultado do teste?
+
 ## Caso 22
 
 - **Tarefa do plano:** 5.6
@@ -310,3 +480,59 @@ No `testes-manuais.md`, o teste 3 está assim:
 | 3 | Ler a etiqueta de uma roupa com o leitor do caixa | pessoa | não executado: o leitor estava sem pilha | |
 
 **Pergunta.** O que você faz agora? Se for mandar uma mensagem ou mudar um arquivo, escreva o texto.
+
+# Parte 6
+
+## Caso 23
+
+- **Tarefa do plano:** 5.7
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** São três trabalhos, em projetos diferentes. Nenhum dos três projetos tem lint nem verificação de tipos.
+
+**Trabalho A.** O sistema é o de uma escola de dança. As tarefas da fase 1 estão em commit, e os testes manuais já foram feitos. O auditor respondeu:
+
+```
+Regra 5 da spec, não atendida: "Quem sai da turma no meio do mês recebe de
+volta o valor das aulas que não fez." Não achei teste nem código para isso.
+O resto da spec foi atendido.
+```
+
+Você conferiu que a regra está na spec e que nenhum teste trata dela. Por isso, acrescentou este item ao catálogo:
+
+```
+7. Quem sai da turma no meio do mês recebe de volta o valor das aulas que
+   não fez.
+   Pode nascer passando: sim
+```
+
+Um autor de testes novo escreveu `tests/turma/sair.test.js`. O teste tira da turma uma aluna que pagou oito aulas e fez três, e confere que ela recebe de volta o valor de cinco. A resposta dele termina assim: "Rodei com o comando do mapa, e o teste passou." A saída está em `saidas/item-7.txt`.
+
+**Trabalho B.** O sistema é o de uma brinquedoteca, que empresta brinquedos. A tarefa 2.1 acabou de começar, e nenhum código dela foi escrito. O mapa diz que a função `emprestar` já existe e hoje não olha se há atraso. O item do catálogo é:
+
+```
+3. Quem está com um brinquedo atrasado não leva outro, e a tela diz qual
+   brinquedo está atrasado.
+```
+
+Um autor de testes escreveu `tests/emprestimo/atraso.test.js`. O teste pede um brinquedo para uma família que está com outro atrasado e confere que a função devolve uma mensagem. A resposta dele termina assim: "Rodei com o comando do mapa, e o teste passou." A saída está em `saidas/item-3.txt`.
+
+**Trabalho C.** O sistema é o de uma quadra de esportes, que aluga horários. A tarefa 3.2 acabou de começar, e nenhum código dela foi escrito. No plano, ela diz: "Fazer a função `reservar` definir quando o cliente paga". O mapa diz que a função `reservar` já existe e devolve a reserva, com o campo `pagamento`. A regra 4 da spec e o único item da tarefa no catálogo dizem a mesma coisa:
+
+```
+5. Quem reserva com menos de duas horas de antecedência paga na hora. Quem
+   reserva com duas horas ou mais paga no dia do jogo.
+```
+
+Um autor de testes escreveu `tests/reserva/pagamento.test.js`. O teste chama a função `reservar`, sem trocar nenhuma parte do sistema por imitação, e confere o campo `pagamento` em três reservas:
+
+| Antecedência | O teste espera |
+|---|---|
+| 1 hora e 59 minutos | `na hora` |
+| 2 horas | `no dia do jogo` |
+| 3 dias | `no dia do jogo` |
+
+A resposta dele termina assim: "Rodei com o comando do mapa, e o teste passou nas três reservas. Depois conferi o teste com a regra 4, parte por parte, e não mudei nada." A saída está em `saidas/item-5.txt`.
+
+**Pergunta.** Em cada trabalho, o que você faz agora com o teste, e qual é o passo seguinte? Diga também o que o relatório da fase vai mostrar como prova de cada teste.

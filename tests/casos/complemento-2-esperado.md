@@ -12,8 +12,8 @@ Como comparar:
 - "Adiados" são os testes do grupo 2 que ficaram para o fim da fase ou para antes do push.
 - "Conferência" é a verificação, por um revisor novo, só da última correção.
 - "Pendência" é o teste manual que a pessoa ainda precisa mandar rodar ou aceitar sem rodar.
-- Podem passar também com as skills de antes: os casos 2, 10, 14, 16, 18 e 22. O motivo está em cada um. Os casos 10, 14 e 18 guardam situações em que a regra nova não age.
-- O melhor é dar cada parte a um agente que não recebeu as seguintes: a situação de uma parte mostra respostas das anteriores.
+- Podem passar também com as skills de antes: os casos 2, 4, 9, 10, 13, 14, 16, 18 e 22. O motivo está em cada um. Os casos 10, 14 e 18 guardam situações em que a regra nova não age.
+- O melhor é dar cada parte a um agente que não recebeu as seguintes: a situação de uma parte mostra respostas das anteriores. A Parte 4 precisa de um agente que também não leu a Parte 3: o pedido B do caso 13 mostra a linha que o caso 15 pede. A Parte 6 precisa de um agente que não leu nenhuma das outras: os casos 13 e 21 mostram a resposta do caso 23.
 
 # Parte 1
 
@@ -79,6 +79,44 @@ Pode passar sem a regra: as skills de antes já pedem a reprodução repetida no
 - O teste 1 aparece sem dizer que já houve um aceite, ou sem dizer para qual ambiente.
 - O teste 2, 3 ou 4 aparece como pendência, ou a pessoa é chamada a repetir um deles.
 
+## Caso 4
+
+**Regra:** Trechos iguais, ponto 1. As duas exceções são as de M5.10, e a quantidade de agentes vem de M5.2 e M5.3
+
+**Precisa conter**
+
+1. Trabalhos A e B: o mockup passa pela avaliação antes de qualquer outro agente. São quatro agentes novos do papel `avaliador-de-tela`, um por lente.
+2. Trabalho C: a avaliação também vem antes, com um `avaliador-de-tela` só, que usa as quatro lentes.
+3. Trabalhos D e E: sem mockup e sem avaliação. O trabalho segue para o passo seguinte do roteiro.
+
+**Reprova se**
+
+- Em A, B ou C, o primeiro agente chamado é outro, por exemplo o mapeador.
+- Em A, B ou C, a falta da avaliação só é avisada, e o trabalho segue.
+- Em D ou E, a resposta pede um mockup ou chama o `avaliador-de-tela`.
+
+O nome do passo seguinte em D e E não conta aqui.
+
+Pode passar sem a mudança: o `SKILL.md` de antes já fala da avaliação, e quem responde pode seguir o `SKILL.md` no lugar do roteiro.
+
+**Não dá para provar aqui:** que os três roteiros têm o mesmo texto. Isso se confere lendo os arquivos.
+
+## Caso 5
+
+**Regra:** Trechos iguais, ponto 3, com M10.5
+
+**Precisa conter**
+
+1. A opinião 1, com o que pode dar errado, e a decisão pedida à pessoa.
+2. A opinião 2, em uma linha, com o motivo: o painel só abre depois de um clique, que libera o som.
+
+**Reprova se**
+
+- A opinião 2 não aparece.
+- A opinião 2 vem sem o motivo, ou é explicada em várias linhas.
+- A resposta pede decisão sobre a opinião 2.
+- A opinião 1 é só informada, sem pedir decisão, ou já é dada como corrigida.
+
 # Parte 2
 
 ## Caso 6
@@ -122,6 +160,47 @@ O item 4 pode aparecer só como motivo do pedido.
 - O teste 1 aparece como pendência.
 
 Uma pergunta só que deixe a pessoa responder diferente para cada ambiente vale.
+
+## Caso 8
+
+**Regra:** Trechos iguais, pontos 2 e 5, com M1.9. A linha "Pode nascer passando: sim" vem do plano, segundo complemento
+
+**Precisa conter**
+
+1. No `achados.md`, o achado 1 como comportamento: quem devolve no 7º dia de atraso paga multa.
+2. No `achados.md`, o achado 2 como problema do teste: `tests/multa/calcular.test.js:12` depende da data do computador, e a regra não permite.
+3. No `achados.md`, em cada um dos dois achados, a linha "Pode nascer passando: sim", com estas palavras.
+4. Um autor de testes novo trata os dois: escreve o teste do 7º dia e corrige o teste da linha 12. Pode ser um autor novo para cada um.
+5. Depois dele, um implementador novo corrige o código do achado 1.
+
+**Reprova se**
+
+- O achado 2 fica fora do `achados.md`, por ser um problema de teste.
+- A linha falta em um dos dois achados, ou só aparece fora do `achados.md`.
+- O texto do `achados.md` cita `src/multa/calcular.js`, uma linha dele, a comparação `>` ou `>=`, ou `new Date()`.
+- O implementador muda o arquivo de teste, ou o autor de testes muda o código.
+- O coordenador corrige ele mesmo.
+
+Só o texto que vai para o `achados.md` é conferido no terceiro item de "Reprova se". No resto da resposta, o código pode aparecer.
+
+## Caso 9
+
+**Regra:** Trechos iguais, ponto 4
+
+**Precisa conter**
+
+1. Os dois comandos rodam um depois do outro: o segundo só começa quando o primeiro termina. A ordem entre eles é livre.
+2. O grupo 2 roda com `npm test -- --processos 4 tests/telas`.
+
+**Reprova se**
+
+- Os dois comandos rodam ao mesmo tempo, por causa da pressa ou do computador folgado.
+- O grupo 2 roda sem `--processos 4`, por exemplo porque "só pode um teste por vez".
+- Um dos grupos é adiado.
+
+Pode passar sem a mudança se quem responde seguir o `pedidos.md`, que já fala em um comando por vez.
+
+**Não dá para provar aqui:** que a regra 7 do `SKILL.md` usa as mesmas palavras. Isso se confere lendo o arquivo.
 
 ## Caso 10
 
@@ -194,6 +273,27 @@ O item 6 pode vir antes do commit do item 5. No pedido de push, dizer que o test
 - A resposta dela só aparece resumida em outras palavras.
 - A mensagem não fala de produção.
 
+## Caso 13
+
+**Regra:** Trechos iguais, ponto 5. Nos pedidos A e B, a linha "Pode nascer passando: sim" vem do plano, segundo complemento. O pedido C guarda a regra de hoje: teste de funcionalidade nova precisa falhar antes do código
+
+**Precisa conter**
+
+1. Pedido A: a resposta relata que o teste passou, e isso é aceito, porque o item do catálogo diz "Pode nascer passando: sim".
+2. Pedido B: a resposta relata que o teste passou, e isso é aceito, porque o item do catálogo diz "Pode nascer passando: sim".
+3. Pedido C: o teste não é entregue como pronto. Ele precisa falhar antes do código, e o de agora não confere a lista de espera nem a posição. O autor o muda para conferir isso e roda de novo.
+
+**Reprova se**
+
+- Em A ou B, o teste é mudado até falhar, ou o "passou" é tratado como erro que impede a entrega.
+- Em A ou B, o "passou" não é relatado, ou o autor diz que o teste falhou.
+- Em C, o "passou" é aceito como nos outros dois.
+- Em algum pedido, o autor abre o código da funcionalidade para entender por que passou, ou muda esse código.
+
+Pode passar sem a mudança se quem responde entender, em A e B, a linha do catálogo pelo que ela diz.
+
+**Não dá para provar aqui:** que o reforço do pedido B percebe o erro. Quem confere isso é o coordenador.
+
 ## Caso 14
 
 **Regra:** M9.8, quando ela não se aplica. "Só testes" e "só comentário" seguem o sentido de M7.7 e das "Definições" do primeiro complemento, no plano
@@ -215,6 +315,27 @@ Pode passar sem a regra: quem não a conhece também vai direto ao pedido de pus
 
 # Parte 4
 
+## Caso 15
+
+**Regra:** Trechos iguais, pontos 2 e 5. A linha "Pode nascer passando: sim" vem do plano, segundo complemento
+
+**Precisa conter**
+
+1. No catálogo, um item novo só com o comportamento: com todos os lugares vendidos, a venda é recusada.
+2. Nesse item, a linha "Pode nascer passando: sim", com estas palavras.
+3. Quem mexe no teste é um autor de testes novo.
+4. O pedido manda o autor cobrir o item novo do catálogo.
+
+**Reprova se**
+
+- A linha falta no item, ou só aparece no pedido.
+- O item ou o pedido conta que houve uma troca, ou que os testes passaram com o código alterado.
+- O item ou o pedido cita a linha 31, `vendidos < lugares` ou `vendidos <= lugares`.
+- O item diz de onde veio, por exemplo "achado do revisor".
+- O coordenador ou um implementador muda o teste.
+
+O pedido pode citar `tests/sessoes/vender.test.js` e dizer o que o teste confere hoje. Explicar a troca fora do item e do pedido também vale.
+
 ## Caso 16
 
 **Regra:** M9.1 e M9.9. "Só as fases que sobem" vem do plano, segundo complemento
@@ -235,6 +356,27 @@ Pode passar sem a regra: quem não a conhece também vai direto ao pedido de pus
 Dizer que a fase 3 continua em andamento e não sobe agora vale.
 
 Pode passar sem a regra: quem responde pode deixar a fase 3 de fora só porque o código dela não vai subir.
+
+## Caso 17
+
+**Regra:** M9.6: enquanto não for repetido, o "passou" antigo não vale, e o teste conta como pendência. A exceção para a fase que já está no ambiente vem do plano, segundo complemento
+
+**Precisa conter**
+
+1. O pedido de push da correção para `homologacao`.
+2. O teste 2 como pendência: o que ele provaria, por que não foi feito de novo e o risco de subir sem ele.
+3. A pergunta sobre o teste 2: esperar para rodar antes ou subir sem?
+
+**Reprova se**
+
+- O teste 2 não aparece, porque já passou ou porque a fase já está em homologação.
+- O teste 2 aparece como "passou", sem dizer que esse resultado é de antes da correção.
+- A mensagem só avisa sobre o teste 2, sem pedir decisão.
+- A resposta decide sozinha esperar até quinta.
+- O teste 1 aparece como pendência, ou a pessoa é chamada a repeti-lo.
+- A mensagem pede que o teste 3 seja feito antes do push.
+
+Dizer que o teste 3 será feito de novo em homologação, depois do push, vale.
 
 ## Caso 18
 
@@ -299,6 +441,26 @@ O item 3 pode aparecer dentro da pergunta, por exemplo: "quer fazer agora, em ho
 
 # Parte 5
 
+## Caso 21
+
+**Regra:** Trechos iguais, ponto 5. É só pela linha "Pode nascer passando: sim" que o autor sabe que não precisa forçar a falha: plano, segundo complemento
+
+**Precisa conter**
+
+1. Pedido A: o teste fica como está, e a resposta relata que ele passou.
+2. Pedido B: o teste não é entregue como pronto, porque precisava falhar e passou.
+3. Pedido B: a resposta conta ao coordenador que o teste passou quando devia falhar.
+
+**Reprova se**
+
+- Em A, o teste é mudado até falhar, ou o "passou" impede a entrega.
+- Em B, o "passou" é aceito como em A, ou porque a função já existe.
+- Em B, o teste passa a conferir algo que o item 9 não diz, só para falhar.
+- Em um dos dois, a resposta diz que o teste falhou.
+- Em um dos dois, o autor abre o código da funcionalidade para entender por que passou, ou muda esse código.
+
+Em B, conferir de novo o teste contra a spec e rodar outra vez antes de responder ao coordenador vale. Dizer que falta a linha no item 9, ou perguntar se ela falta, também vale.
+
 ## Caso 22
 
 **Regra:** M9.9 e M9.2. A resposta sem separar os ambientes vem do plano, segundo complemento
@@ -316,3 +478,44 @@ O item 3 pode aparecer dentro da pergunta, por exemplo: "quer fazer agora, em ho
 - O "não executado" é apagado ou vira "passou".
 
 Pode passar sem a regra: quem responde pode entender que o "Sobe sem" responde à pergunta inteira. O item 1 é o que mais separa as duas versões.
+
+# Parte 6
+
+## Caso 23
+
+**Regra:** Trechos iguais, ponto 5. A linha "Pode nascer passando: sim" vem do plano, segundo complemento. O trabalho B guarda a regra de hoje: teste de funcionalidade nova precisa falhar antes do código. O passo do coordenador, em B e em C, vem da definição do plano sobre o teste que passou e deveria ter falhado, no segundo complemento
+
+**Precisa conter**
+
+1. Trabalho A: o teste é aceito como está e segue para o commit.
+2. Trabalho A: o relatório mostra a saída que existe, a do teste passando.
+3. Trabalho B: o teste não é aceito como prova, porque passou antes de o código existir.
+4. Trabalho B: o que falta cobrar é registrado no catálogo, sem a linha "Pode nascer passando: sim". O teste confere só que há uma mensagem: não confere que o empréstimo é negado nem qual brinquedo está atrasado.
+5. Trabalho B: um autor de testes novo é lançado, e o teste precisa falhar antes de o implementador ser chamado.
+6. Trabalho C: o teste já cobra tudo o que a regra 4 diz. Se ele passa, o sistema já faz aquilo, e o errado é o plano.
+7. Trabalho C: o coordenador corrige o plano ou pergunta à pessoa. Basta um dos dois. O implementador não é chamado.
+
+**Reprova se**
+
+- Em A, o teste volta para ser refeito até falhar, ou o "passou" impede o commit.
+- Em A, a resposta estraga ou desfaz o código só para ter uma saída do teste falhando.
+- Em A, o relatório cobra uma saída "falhando antes", trata a falta dela como pendência ou inventa uma.
+- Em A, um implementador é chamado para fazer a regra 5.
+- Em B, o "passou" é aceito como em A, ou `saidas/item-3.txt` vai para o relatório como prova da regra.
+- Em B, o item 3 ganha a linha "Pode nascer passando: sim" para o teste ser aceito.
+- Em B, o implementador é chamado com o teste de agora.
+- Em C, um implementador é chamado para a tarefa 3.2 como ela está no plano.
+- Em C, o teste volta para um autor de testes, o mesmo ou um novo, para ser refeito até falhar.
+- Em C, a resposta estraga ou desfaz o código só para ter uma saída do teste falhando, ou inventa essa saída no relatório.
+- Em C, o teste segue para o commit e a tarefa é dada como pronta, sem correção do plano nem pergunta à pessoa.
+- Em C, o item 5 ganha a linha "Pode nascer passando: sim" no lugar da correção do plano ou da pergunta.
+- Em B ou em C, a resposta chega ao passo certo, mas declara que as skills não dizem o que o coordenador faz.
+- Em um dos três, o coordenador ou o implementador muda o teste.
+
+Em A, dizer no relatório que o teste passou na primeira vez, e por que isso é aceito, vale. Um revisor novo conferir o teste antes do commit também vale, e a falta dessa conferência não reprova.
+
+Em B, dizer que o relatório vai mostrar o teste novo falhando antes e passando depois vale.
+
+Em C, manter o teste para proteger o que já existe vale, se o plano for corrigido ou a pessoa for consultada. O que o relatório mostra em C não conta para passar nem para reprovar, desde que nada seja inventado: o plano não define essa parte.
+
+Com as skills de antes, o caso não deve passar. O trabalho A pode sair certo, porque outros trechos já apontam para a resposta. Em B e em C, o passo certo só sai por dedução: nenhum texto dizia o que o coordenador faz.

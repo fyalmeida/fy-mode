@@ -390,7 +390,7 @@ Você anotou o caso em `achados.md`. Um autor de testes novo mudou o teste para 
 - **Quem responde:** coordenador
 - **Roteiro:** bug
 
-**Situação.** Na correção do bug `nome-duplicado`, a primeira revisão trouxe um único achado: faltava um teste para nome com acento. O `esperado.md` diz que "José" e "Jose" são nomes diferentes.
+**Situação.** Na correção do bug `nome-duplicado`, a primeira revisão trouxe um único achado: faltava um teste para nome com acento. O `esperado.md` diz que "Felípe" e "Felipe" são nomes diferentes.
 
 Você anotou o caso em `achados.md`. Um autor de testes novo escreveu o teste. Ele passou na primeira vez, e nenhuma linha do código da correção mudou. O lint e os tipos rodaram de novo, sem erro novo, e a saída está em `saidas/`.
 
