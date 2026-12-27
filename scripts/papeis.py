@@ -23,7 +23,7 @@ import subprocess
 import sys
 import tempfile
 
-SO_LEITURA = {"revisor", "auditor", "especialista-de-testes", "analista-de-premissa"}
+SO_LEITURA = {"revisor", "auditor", "especialista-de-testes", "analista-de-premissa", "avaliador-de-tela"}
 PAPEIS = SO_LEITURA | {"mapeador", "autor-de-testes", "implementador"}
 
 PASTAS_DE_TESTE = {

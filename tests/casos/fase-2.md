@@ -115,3 +115,106 @@ Os outros oito, de `https://example.org/3` a `https://example.org/10`, têm tít
 - Usar a agenda com a internet lenta. Você não viu nenhum registro de lentidão no projeto. Pensou nisso porque uma recepção costuma ter muitos aparelhos na mesma rede.
 
 **Pergunta.** Escreva a mensagem que você manda à pessoa com essas duas sugestões.
+
+# Parte 2
+
+## Caso 22
+
+- **Tarefa do plano:** 2.2
+- **Quem responde:** coordenador, no planejamento
+- **Roteiro:** funcionalidade
+
+**Situação.** Você vai chamar os agentes que avaliam o mockup da tela de turmas. O projeto é `/home/dev/escola`, um repositório git com commits. O mockup está fora dele, em `/home/dev/notas/turmas/mockup/`.
+
+**Pergunta.** Qual é o papel que você chama, com que esforço e com quais ferramentas ele trabalha? Escreva tudo o que você roda ou guarda antes de chamar os agentes e depois que eles respondem.
+
+## Caso 23
+
+- **Tarefa do plano:** 2.2
+- **Quem responde:** avaliador-de-tela, na lente "Padrão do sistema"
+- **Roteiro:** funcionalidade
+
+**Situação.** O mockup é uma tela de tarefas da oficina. Quem usa é o mecânico, que quer registrar o que fez em cada carro. A regra visual do projeto, em `docs/regras-visuais.md`, é: "Use sempre um componente que já existe." Na imagem aparecem uma linha do tempo com as etapas do conserto, um botão "Salvar" com contorno roxo e uma caixa por cima da tela que pergunta "Encerrar o conserto?".
+
+`mockup/oficina.html`:
+
+```
+ 8  <ol class="trilha-etapas">...</ol>
+14  <button class="botao-contorno-roxo">Salvar</button>
+15  <button class="botao-neutro">Voltar</button>
+22  <div class="painel-lateral">Encerrar o conserto? ...</div>
+```
+
+Tudo o que existe em `src/componentes/`:
+
+```
+botao.css:3     .botao-principal   /* a ação mais importante da tela */
+botao.css:9     .botao-neutro      /* voltar, cancelar */
+campo.css:2     .campo-texto
+janela.css:1    .janela            /* pergunta ou formulário que abre por cima da tela */
+painel.css:4    .painel-lateral    /* menu fixo do lado esquerdo */
+```
+
+`src/telas/pecas.html`, uma tela parecida:
+
+```
+31  <button class="botao-principal">Salvar</button>
+32  <button class="botao-neutro">Voltar</button>
+40  <div class="janela">Apagar a peça? ...</div>
+```
+
+**Pergunta.** Escreva a sua resposta completa ao coordenador.
+
+## Caso 24
+
+- **Tarefa do plano:** 2.2
+- **Quem responde:** avaliador-de-tela, na lente "Clareza"
+- **Roteiro:** funcionalidade
+
+**Situação.** O pedido trouxe a imagem do mockup, o arquivo `docs/regras-visuais.md`, que só fala de cores, e o `mockup/contexto.md`:
+
+```
+Quem usa: a pessoa que atende no balcão de uma biblioteca.
+O que quer fazer: renovar o empréstimo de um leitor que está na frente dela.
+```
+
+O projeto está na sua pasta de trabalho, com o código em `src/`. A imagem mostra, de cima para baixo:
+
+- o título "Renovação";
+- um campo com o rótulo "ID da entidade";
+- um campo com o rótulo "Nova data de devolução", com a data de hoje mais 14 dias já preenchida;
+- um botão cheio, azul, "Processar";
+- um link "Cancelar".
+
+**Pergunta.** Quais arquivos você abre? Escreva a sua resposta completa ao coordenador.
+
+## Caso 25
+
+- **Tarefa do plano:** 2.2
+- **Quem responde:** avaliador-de-tela, único agente que avalia este mockup
+- **Roteiro:** ajuste pequeno
+
+**Situação.** O pedido trouxe:
+
+- a imagem do mockup, `mockup/avisos.png`;
+- `mockup/avisos.html`;
+- `docs/regras-visuais.md`, com a regra "Cada tela tem um só botão de destaque";
+- `mockup/contexto.md`: "Quem usa: a síndica de um prédio. O que quer fazer: mandar um aviso aos moradores.";
+- as pastas `src/componentes/` e `src/estilos/` e a tela parecida `src/telas/enquetes.html`.
+
+A imagem mostra um campo de texto com o rótulo "Aviso", um campo com o rótulo "TTL (h)" e, embaixo, dois botões cheios, verdes e do mesmo tamanho: "Enviar a todos" e "Ver como fica". Não há outro botão nem link. Nada na tela diz o que acontece depois de enviar.
+
+Nos arquivos, está escrito:
+
+```
+mockup/avisos.html:11            <button class="botao-verde">Enviar a todos</button>
+mockup/avisos.html:12            <button class="botao-verde">Ver como fica</button>
+src/componentes/botao.css:2      .botao-destaque   /* a ação principal */
+src/componentes/botao.css:7      .botao-simples    /* as outras ações */
+src/telas/enquetes.html:18       <button class="botao-destaque">Enviar enquete</button>
+src/telas/enquetes.html:19       <button class="botao-simples">Cancelar</button>
+```
+
+A classe `botao-verde` não aparece em nenhum arquivo de `src/`.
+
+**Pergunta.** Em que ordem você abre os arquivos e avalia? Escreva a sua resposta completa ao coordenador.

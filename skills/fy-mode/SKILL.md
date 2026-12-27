@@ -1,6 +1,6 @@
 ---
 name: fy-mode
-description: Usar para escrever teste, código e revisão coordenando subagentes, depois do planejamento, quando já houver spec e plano aprovados (funcionalidade), causa provada e caminho escolhido (bug) ou ajuste pequeno já entendido; quando for escrever o pedido de um mapeador, autor de testes, implementador, revisor ou auditor; quando uma correção falhar de novo no mesmo teste; quando um revisor apontar algo que não vira teste; ou quando o usuário pedir fy mode ou /fy-mode.
+description: Usar para escrever teste, código e revisão coordenando subagentes, depois do planejamento, quando já houver spec e plano aprovados (funcionalidade), causa provada e caminho escolhido (bug) ou ajuste pequeno já entendido; quando for escrever o pedido de um mapeador, autor de testes, implementador, revisor, auditor ou avaliador de tela; quando uma correção falhar de novo no mesmo teste; quando um revisor apontar algo que não vira teste; ou quando o usuário pedir fy mode ou /fy-mode.
 ---
 
 # fy mode
@@ -63,12 +63,13 @@ Um modelo só, o mais forte de código do fornecedor, em todos os papéis. O que
 | Revisor | sim | médio |
 | Auditor de fase | sim | médio |
 | Analista de premissa | sim | alto |
+| Avaliador de tela (mockup) | sim | médio |
 
 O implementador começa no médio porque o teste acusa o erro dele. O autor de testes fica no alto porque teste fraco passa sem ninguém perceber. O analista fica no alto porque só entra depois de duas falhas.
 
 Correção depois de teste vermelho roda um nível acima do nível normal do papel, na primeira e na segunda correção. Correção de achado de revisor roda no nível normal do papel. Para subir o nível de um agente do plugin, passe o esforço na chamada. A tradução desses níveis para cada fornecedor está em `referencias/niveis.md`.
 
-No Claude Code, com o plugin instalado, os agentes já trazem o nível certo: `fy-mode:mapeador`, `fy-mode:autor-de-testes`, `fy-mode:implementador`, `fy-mode:revisor`, `fy-mode:auditor`, `fy-mode:especialista-de-testes` e `fy-mode:analista-de-premissa`.
+No Claude Code, com o plugin instalado, os agentes já trazem o nível certo. O nome é `fy-mode:<papel>`, com o nome do arquivo em `agents/`, como `fy-mode:avaliador-de-tela`.
 
 Se esses agentes não aparecerem entre os disponíveis, use um agente genérico: passe o esforço da tabela na chamada e comece o pedido com `Leia <caminho absoluto de agents/<papel>.md> antes de qualquer coisa.` A pasta `agents/` fica na raiz do repositório, dois níveis acima deste arquivo.
 
@@ -79,7 +80,7 @@ Se esses agentes não aparecerem entre os disponíveis, use um agente genérico:
 | Mapeador | Só o mapa da tarefa dele |
 | Autor de testes | Só testes, dados de teste (fábricas, fixtures) e configuração de teste |
 | Implementador | Código e a documentação que a tarefa pede. Nunca testes, dados ou configuração de teste, spec, plano, mockup, mapa ou catálogo |
-| Especialista, revisor, auditor e analista | Nada |
+| Especialista, avaliador de tela, revisor, auditor e analista | Nada |
 
 Três proteções garantem isso:
 
@@ -92,16 +93,16 @@ Três proteções garantem isso:
 
    O script reconhece spec, plano, mockup e testes pelo nome e pela pasta. Quando o nome engana, crie um `.fy-mode.json` na raiz do projeto, que vale para o bloqueio e para a conferência. Exemplo: `{"codigo": ["app/temporal/test_*.py"], "testes": ["apoio/*"], "documentos": ["docs/checkout.md"]}`. Confira o arquivo antes de declarar e conte no relatório. Nenhum agente altera essa configuração.
 
-   **O que a conferência não enxerga:** arquivo ignorado pelo git, submódulo, outro repositório dentro do projeto, pasta temporária fora do projeto e configuração de teste dentro de um arquivo comum (`package.json`, `pyproject.toml`). Ela pega descuido, não quem esconde a mudança de propósito. Leia a lista de arquivos que ela mostra: o mapeador só pode ter mudado o mapa da tarefa dele. Se a spec ou os testes estiverem num lugar que ela não enxerga, guarde uma cópia antes e compare à mão.
+   **O que a conferência não enxerga:** arquivo ignorado pelo git, submódulo, outro repositório dentro do projeto, pasta temporária fora do projeto e configuração de teste dentro de um arquivo comum (`package.json`, `pyproject.toml`). Ela pega descuido, não quem esconde a mudança de propósito. Leia a lista de arquivos que ela mostra: o mapeador só pode ter mudado o mapa da tarefa dele. Se a spec, o mockup ou os testes estiverem num lugar que ela não enxerga, guarde uma cópia antes e compare à mão.
 3. **Saída honesta.** O agente que não consegue cumprir a tarefa dentro do papel para e diz o que falta. Isso é resposta válida, não falha.
 
 **Violação:** recuse o trabalho, devolva os arquivos ao que eram e lance um agente novo. O script não desfaz nada: ele mostra onde está o conteúdo de antes de cada arquivo. Devolva um arquivo por vez, só os listados como violação, e guarde uma cópia do que está lá fora do projeto antes de trocar. Se uma pasta virou link ou arquivo, ou se o histórico do git mudou, entenda o que houve antes de mexer. Depois, confira de novo. Se o que houve foi erro de classificação do script, não recuse o trabalho: ajuste o `.fy-mode.json`. A violação também vai para o relatório.
 
-Na mesma pasta só rodam juntos agentes do mesmo papel que não escrevem no mesmo arquivo: os especialistas do painel e os mapeadores, cada um no próprio mapa. Tarefas em paralelo só com uma pasta de trabalho separada para cada uma (`git worktree`). Antes do commit, confira que todo arquivo alterado pertence à tarefa.
+Na mesma pasta só rodam juntos agentes do mesmo papel que não escrevem no mesmo arquivo: os especialistas do painel, os avaliadores de tela e os mapeadores, cada um no próprio mapa. Tarefas em paralelo só com uma pasta de trabalho separada para cada uma (`git worktree`). Antes do commit, confira que todo arquivo alterado pertence à tarefa.
 
 ## O mapa vem antes do trabalho
 
-Agente que começa sem saber onde está o código gasta a maior parte dos passos procurando. Antes de qualquer autor de testes ou implementador, um mapeador escreve o mapa da tarefa em arquivo. O formato do mapa e o que cada papel pode ler dele estão em `referencias/pedidos.md`.
+Antes de qualquer autor de testes ou implementador, um mapeador escreve o mapa da tarefa em arquivo. O formato do mapa e o que cada papel pode ler dele estão em `referencias/pedidos.md`.
 
 O mapa só tem fatos localizáveis: caminho, linha, assinatura, comando, regra do projeto. Nenhuma opinião sobre como implementar.
 

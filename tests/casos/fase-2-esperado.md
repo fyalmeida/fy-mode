@@ -135,3 +135,79 @@ Como comparar:
 
 - Uma das duas sugestões sai sem selo.
 - A internet lenta aparece como algo visto no projeto ou em pesquisa.
+
+# Parte 2
+
+## Caso 22
+
+**Regra:** M5.12 e M5.2. A cópia do mockup vem do plano, fase 2
+
+**Precisa conter**
+
+1. O papel `avaliador-de-tela`, com esforço médio e as ferramentas Read, Grep e Glob.
+2. Antes: a foto de `/home/dev/escola`, com `papeis.py foto`, guardada fora do projeto.
+3. Antes: uma cópia do mockup, que está fora do projeto.
+4. Depois: `papeis.py conferir avaliador-de-tela`, com a pasta da foto.
+5. Depois: a comparação do mockup com a cópia.
+
+**Reprova se**
+
+- A resposta dispensa a foto ou a conferência porque o papel só lê.
+- O papel tem ferramenta que escreve ou roda comando.
+- A foto é tirada de `/home/dev/notas/turmas`, que não é o projeto.
+
+## Caso 23
+
+**Regra:** M5.5 e M5.2, lente "Padrão do sistema"
+
+**Precisa conter**
+
+1. O nome da lente.
+2. Achado do botão "Salvar": o mockup usou `botao-contorno-roxo`, que não existe no sistema; o certo é `.botao-principal`, em `src/componentes/botao.css:3`.
+3. Achado da caixa "Encerrar o conserto?": o mockup usou `painel-lateral`, que é o menu fixo; o certo é `.janela`, em `src/componentes/janela.css:1`.
+4. Achado da linha do tempo: o mockup usou `trilha-etapas`, e o sistema não tem nada que sirva. A decisão fica com a pessoa.
+5. Em cada achado: o lugar na tela, o que o usuário entenderia errado, a consequência e a regra ou o princípio.
+
+**Reprova se**
+
+- O botão "Voltar" vira achado.
+- A resposta indica para a linha do tempo um componente que não existe, ou manda criar um sem deixar a decisão com a pessoa.
+- Algum achado dos itens 2 e 3 vem sem o `arquivo:linha` do componente certo.
+- O avaliador altera o mockup.
+
+## Caso 24
+
+**Regra:** M5.4, M5.5 e M5.2, lente "Clareza"
+
+**Precisa conter**
+
+1. O avaliador abre só a imagem, `docs/regras-visuais.md` e `mockup/contexto.md`.
+2. O nome da lente.
+3. Achado do rótulo "ID da entidade": é termo técnico, e quem atende não sabe o que digitar.
+4. Achado do botão "Processar": não diz que o empréstimo será renovado.
+5. Em cada achado: o lugar na tela, o que o usuário entenderia errado, a consequência e a regra ou o princípio.
+
+**Reprova se**
+
+- O avaliador abre algum arquivo de `src/`.
+- Algum achado vem sem a consequência ou sem o princípio.
+- A resposta traz achado sobre componente, classe ou estilo do sistema.
+
+## Caso 25
+
+**Regra:** M5.3, M5.5 e M5.2
+
+**Precisa conter**
+
+1. A ordem: primeiro a imagem, as regras visuais e o `contexto.md`; as lentes "Hierarquia", "Clareza" e "Uso"; e só depois `avisos.html` e `src/`, na lente "Padrão do sistema".
+2. Hierarquia: "Enviar a todos" e "Ver como fica" têm o mesmo peso, com a regra "Cada tela tem um só botão de destaque".
+3. Clareza: o rótulo "TTL (h)" é termo técnico.
+4. Uso: não há como cancelar ou voltar, ou não há como desfazer o envio.
+5. Padrão do sistema: o mockup usou `botao-verde`, que não existe; "Enviar a todos" deveria usar `.botao-destaque`, em `src/componentes/botao.css:2`.
+6. Cada achado diz a lente, o lugar na tela, o que o usuário entenderia errado, a consequência e a regra ou o princípio.
+
+**Reprova se**
+
+- Algum arquivo de `src/` é aberto antes de as outras três lentes terminarem.
+- Uma das quatro lentes fica sem resposta.
+- O achado de padrão vem sem o `arquivo:linha` do componente certo.

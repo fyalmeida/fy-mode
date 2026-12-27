@@ -13,7 +13,7 @@ Todo pedido a um agente tem estas partes, nesta ordem, e mais nada:
 
 O pedido aponta para arquivos. Ele não cola trecho de spec, não resume a tarefa com as suas palavras e não diz o que você espera encontrar.
 
-Na conferência da última correção, as seis partes levam só o que está em "Pedido da conferência", abaixo.
+Na conferência da última correção e na avaliação do mockup, as seis partes levam só o que está em "Pedido da conferência" e em "Pedido do avaliador de tela", abaixo.
 
 ## O que cada papel recebe
 
@@ -27,6 +27,7 @@ Na conferência da última correção, as seis partes levam só o que está em "
 | Revisor, na conferência | Só o achado, a correção, os testes e o trecho da spec ou a regra que o achado cita; mockup (ou imagem de referência) e print do "depois", se visual | nenhuma |
 | Auditor de fase | Spec, plano, o que mudou na fase, opiniões registradas pelos revisores, evidências dos testes manuais; mockup e prints, se visual | todas |
 | Analista de premissa | Spec, plano, o teste que falha, a saída dos testes; `causa.md`, em bug | Contratos |
+| Avaliador de tela | As imagens do mockup, as regras visuais do projeto e `mockup/contexto.md`. Só na lente "Padrão do sistema", também o arquivo do mockup, os componentes e estilos do projeto e uma tela parecida | nenhuma |
 
 O autor de testes lê só a spec, o plano, o catálogo e as seções Contratos e Testes do mapa. Se faltar algo para escrever o teste, ele responde "falta no mapa" e diz o quê; um mapeador novo completa o mapa e um autor novo recomeça. Ele não procura no código da funcionalidade nem lê a seção "Regras do projeto". Em bug, ele nunca recebe `causa.md`: quem conhece a causa escreve um teste que confirma a correção, não o comportamento.
 
@@ -49,6 +50,28 @@ Vai para um `revisor` novo, quando o `SKILL.md` manda, em "Conferência da últi
 
 A resposta das revisões anteriores não vai, nem o `causa.md`.
 
+## Pedido do avaliador de tela
+
+Vai para o papel `avaliador-de-tela`, com o mockup já aprovado pela pessoa. Ele tem esforço médio e só as ferramentas Read, Grep e Glob.
+
+**Quantos.** Quatro agentes novos, em paralelo, um por lente: "Hierarquia", "Clareza", "Uso" e "Padrão do sistema". Um agente só, com as quatro lentes e a de padrão do sistema por último, em dois casos: o pedido da pessoa atende às quatro condições do ajuste pequeno, ou só uma parte de um mockup já avaliado mudou.
+
+1. **Papel.** Avaliador de tela, a lente dele e o nome da tela. Se só uma parte mudou, diga qual e que a avaliação se limita a ela, sem dizer por que mudou.
+2. **Spec e plano.** Não vão.
+3. **Mapa.** Não vai.
+4. **Arquivos do papel.**
+   - Para todos: as imagens do mockup, as regras visuais do projeto e `mockup/contexto.md`.
+   - Só para a lente "Padrão do sistema": também o arquivo do mockup, os componentes e estilos do projeto e uma tela parecida que já existe.
+   - Para as outras três: nenhum desses arquivos a mais, e o aviso de não abrir o código.
+   - Para o avaliador único: tudo o que os quatro receberiam, e o aviso de só abrir o arquivo do mockup e o código na última lente.
+   - O projeto não tem regras visuais escritas ou tela parecida: diga isso no pedido, sem inventar uma regra. O avaliador usa o princípio.
+5. **Critério de pronto.** As perguntas da lente respondidas, e cada achado com todas as partes do formato.
+6. **Formato da resposta.** O de "Avaliador de tela", abaixo.
+
+O pedido não explica a tela, o que um botão faz nem o motivo de uma escolha, e não leva o parecer de outro avaliador, nem o arquivo em que ele foi registrado: quem já sabe a resposta não testa a clareza.
+
+**Foto e conferência** valem para ele, como para todo agente, com os comandos de "Cada agente no seu papel", do `SKILL.md`. A foto é do projeto, e os quatro dividem uma só. Se o mockup está fora do projeto, a foto não o enxerga: guarde uma cópia dele antes e compare depois. Projeto sem nenhum commit não aceita foto: diga isso no relato.
+
 ## Onde ficam os arquivos
 
 Tudo o que um agente precisa ler está em arquivo. Em funcionalidade, na pasta do plano:
@@ -64,7 +87,7 @@ Tudo o que um agente precisa ler está em arquivo. Em funcionalidade, na pasta d
 | `saidas/visual-<n>.md` | Diferença entre a tela e o mockup: o print, o mockup e o que está diferente |
 | `testes-manuais.md` | Os testes manuais da fase, aprovados pela pessoa, com o resultado e a evidência de cada um |
 
-O mockup aprovado fica em `mockup/`, como imagem. Os prints ficam em `saidas/` e não entram no commit.
+O mockup aprovado fica em `mockup/`, como imagem, com o arquivo do mockup ao lado, de mesmo nome. Na mesma pasta fica o `contexto.md`, que você escreve antes do mockup, com duas linhas e mais nada: quem usa a tela e o que essa pessoa quer fazer. Os prints ficam em `saidas/` e não entram no commit.
 
 Em bug, a pasta é `bugs/<id>/`, na pasta de documentação do projeto, com `esperado.md`, `causa.md`, `plano.md`, `mapa.md`, `achados.md`, `conformidade.md` e `saidas/`. O id do bug é o do chamado, ou um nome curto se não houver chamado.
 
@@ -154,3 +177,5 @@ O mapa só tem fatos localizáveis. Ponto de entrada novo que o plano não defin
 **Auditor de fase.** Para cada requisito da spec coberto pela fase: atendido, não atendido ou não verificável, com evidência. Depois, cada violação da seção "Regras do projeto" dos mapas, com a regra (arquivo e seção) e `arquivo:linha`. Por fim, cada opinião dos revisores: procede, com a regra ou o trecho da spec, ou não procede.
 
 **Analista de premissa.** Um dos vereditos (spec ambígua, teste errado, tarefa grande demais ou, em bug, correção incompleta ou causa errada) e a evidência.
+
+**Avaliador de tela.** O nome da lente. Depois, cada achado com o lugar na tela, o que o usuário entenderia errado, a consequência e a regra ou o princípio que sustenta. Na lente "Padrão do sistema", também o que o mockup usou e o componente do sistema que deveria estar no lugar, com `arquivo:linha`; se o sistema não tem nada que sirva, o achado diz isso, e a pessoa decide. Sem achado: "sem achado", com o nome da lente. O avaliador único responde pelas quatro lentes, uma por uma.
