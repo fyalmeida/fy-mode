@@ -261,7 +261,7 @@ Mostre à pessoa até cinco trechos de risco do código que mudou, não dos test
 
 Regra da spec sem código ou sem teste aparece como falta. Se nenhum trecho for de risco, diga isso em uma linha. A pessoa lê e autoriza o push.
 
-**Teste manual pendente**, só em funcionalidade: na mesma mensagem, mostre cada teste manual sem "passou" das fases que vão subir, com o que ele provaria, por que não rodou e o risco de subir sem ele. O push espera a resposta sobre cada um. Siga a seção com esse nome, em `referencias/pedidos.md`.
+**Teste manual pendente**, só em funcionalidade: na mesma mensagem, mostre cada teste sem "passou" das fases ainda fora do ambiente de destino e espere a resposta sobre todos. O aceite só vale no ambiente em que foi dado; em outro, o teste volta à lista. Siga essa seção, de `referencias/pedidos.md`.
 
 ## Publicar a PR
 

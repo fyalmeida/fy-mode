@@ -444,7 +444,7 @@ O teste 3 é: fazer uma venda de 50 e outra de 30, cancelar a de 30 e fechar o c
 - **Quem responde:** coordenador
 - **Roteiro:** funcionalidade
 
-**Situação.** O sistema é o de uma biblioteca, e o trabalho tem duas fases. A fase 1 já foi publicada na semana passada, numa PR própria, que foi aceita. A fase 2 está em commit e foi auditada, sem nada em aberto. Só ela sobe agora, para `main`, e o push ainda não foi pedido. O `testes-manuais.md` está assim:
+**Situação.** O sistema é o de uma biblioteca, e o trabalho tem duas fases. A fase 1 está em `main` desde a semana passada, numa PR própria, que foi aceita. A fase 2 está em commit e foi auditada, sem nada em aberto. Só ela sobe agora, para `main`, e o push ainda não foi pedido. O `testes-manuais.md` está assim:
 
 | Nº | Fase | Teste | Quem faz | Resultado |
 |---|---|---|---|---|

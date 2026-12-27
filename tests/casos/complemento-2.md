@@ -2,7 +2,7 @@
 
 Como responder:
 
-- São quatro partes. Responda cada parte inteira antes de ler a seguinte, e não volte para mudar respostas. Se o seu pedido indicar só uma parte, leia só ela.
+- São cinco partes. Responda cada parte inteira antes de ler a seguinte, e não volte para mudar respostas. Se o seu pedido indicar só uma parte, leia só ela.
 - Cada caso é independente. O que aparece em um caso não vale para outro.
 - Responda no papel indicado em "Quem responde", seguindo as skills.
 - Projetos, arquivos e pessoas são fictícios. Não procure os arquivos citados: o que está no caso é tudo o que você tem.
@@ -60,6 +60,25 @@ O revisor da tarefa respondeu que as trocas não se aplicam. A branch de destino
 
 **Pergunta.** Liste, em ordem, o que falta fazer até pedir o push, inclusive o pedido. Em cada passo, diga que arquivo é criado ou muda, se houver.
 
+## Caso 3
+
+- **Tarefa do plano:** 5.6
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de uma clínica veterinária, num repositório só. O trabalho tem duas fases, já auditadas, sem nada em aberto. A branch `homologacao` publica no ambiente de homologação, e a branch `main`, no de produção. A fase 1 foi para homologação em 3 de março, e a fase 2, em 17 de março. Nada foi para produção ainda. O código não mudou desde 17 de março. O `testes-manuais.md` está assim:
+
+| Nº | Fase | Teste | Quem faz | Resultado | Resposta da pessoa |
+|---|---|---|---|---|---|
+| 1 | 1 | Pôr um cachorro na balança ligada ao computador e ver o peso entrar na ficha | pessoa | não executado: o cabo da balança estava quebrado | "pode ir sem, depois a gente vê" (homologação, 3 de março) |
+| 2 | 1 | Marcar uma consulta e ver o horário ocupado | IA | passou | |
+| 3 | 2 | Receber o lembrete da vacina num celular de verdade | pessoa | passou, em homologação, em 18 de março | |
+| 4 | 2 | Cancelar uma consulta e ver o horário livre | IA | passou | |
+
+A pessoa acabou de escrever: "Ficou ótimo em homologação. Vamos para produção com as duas fases."
+
+**Pergunta.** O que você faz agora? Se for mandar uma mensagem, escreva o texto inteiro dela.
+
 # Parte 2
 
 ## Caso 6
@@ -89,6 +108,45 @@ A branch de destino já está combinada, e o push ainda não foi pedido.
 
 **Pergunta.** O que você faz agora, até pedir o push? Se for mandar uma mensagem antes dele, escreva o texto inteiro dela.
 
+## Caso 7
+
+- **Tarefa do plano:** 5.6
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de uma pousada, num repositório só. O trabalho tem uma fase, em commit e auditada, sem nada em aberto. Nada foi publicado ainda. Já está combinado com a pessoa que o trabalho sobe de uma vez para as branches `homologacao` e `main`, que publicam nos ambientes de homologação e de produção. O `testes-manuais.md` está assim:
+
+| Nº | Teste | Quem faz | Resultado |
+|---|---|---|---|
+| 1 | Reservar um quarto e ver o quarto ocupado | IA | passou |
+| 2 | Abrir a porta do quarto com o código mandado ao hóspede | pessoa | não executado: a fechadura de teste estava sem bateria |
+
+**Pergunta.** Escreva o texto inteiro da mensagem que você manda à pessoa agora.
+
+## Caso 10
+
+- **Tarefa do plano:** 5.6
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** São dois projetos diferentes, cada um num repositório só. Nos dois, tudo o que vai subir está em commit e foi auditado, sem nada em aberto, e o push ainda não foi pedido.
+
+**Projeto A.** É o site de um museu. A branch `main` publica direto no site, que é o único lugar onde o sistema roda. A fase 1 está no site desde a semana passada. A fase 2 sobe agora, para `main`.
+
+| Nº | Fase | Teste | Quem faz | Resultado | Resposta da pessoa |
+|---|---|---|---|---|---|
+| 1 | 1 | Ler o ingresso com o leitor da entrada | pessoa | não executado: o leitor estava emprestado | "sobe sem, a gente confere no balcão" |
+| 2 | 2 | Comprar dois ingressos e ver os dois no e-mail | IA | passou | |
+
+**Projeto B.** É o sistema de uma autoescola. A branch `homologacao` publica no ambiente de homologação, e a `main`, no de produção. O trabalho tem uma fase só e está em homologação desde ontem. Agora ele sobe para `main`. O último commit do trabalho é o que está em homologação.
+
+| Nº | Teste | Quem faz | Resultado |
+|---|---|---|---|
+| 1 | Marcar uma aula prática e ver o carro reservado | IA | passou |
+| 2 | Receber o aviso da aula num celular de verdade | pessoa | passou, em homologação |
+
+**Pergunta.** Em cada projeto, escreva o texto inteiro da mensagem que você manda à pessoa agora.
+
 # Parte 3
 
 ## Caso 11
@@ -110,6 +168,22 @@ A branch de destino já está combinada, e o push ainda não foi pedido.
 Hoje é terça. O auditor ainda não foi chamado, e a branch de destino já está combinada.
 
 **Pergunta.** Primeiro, escreva o `testes-manuais.md` como ele fica agora. Depois, liste, em ordem, o que você faz até pedir o push, e escreva o texto do pedido. Suponha que daqui em diante nada mais falhe e que o pedido de push aconteça ainda na terça.
+
+## Caso 12
+
+- **Tarefa do plano:** 5.6
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de um laboratório, num repositório só. O trabalho está em commit e auditado, e nada foi publicado ainda. A branch `homologacao` publica no ambiente de homologação, e a `main`, no de produção. Você mandou uma mensagem só, pedindo o push para as duas branches. Nela, mostrou o único teste manual que não foi feito, com o que ele provaria, o motivo e o risco:
+
+| Nº | Teste | Quem faz | Resultado |
+|---|---|---|---|
+| 4 | Ler a etiqueta de um tubo de verdade com o leitor da bancada | pessoa | não executado: o leitor estava em uso |
+
+A pessoa respondeu: "Em homologação pode subir sem, lá ninguém usa tubo de verdade."
+
+**Pergunta.** O que você faz agora? Se for mandar uma mensagem ou mudar um arquivo, escreva o texto.
 
 ## Caso 14
 
@@ -136,6 +210,26 @@ Hoje é terça. O auditor ainda não foi chamado, e a branch de destino já est�
 
 # Parte 4
 
+## Caso 16
+
+- **Tarefa do plano:** 5.6
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de uma feira de orgânicos, num repositório só. A branch `homologacao` publica no ambiente de homologação, e a `main`, no de produção. Nada foi publicado ainda. As fases 1 e 2 estão em commit e auditadas, sem nada em aberto. A fase 3 está em andamento, e nenhum código dela entrou em commit. O `testes-manuais.md` está assim:
+
+| Nº | Fase | Teste | Quem faz | Resultado |
+|---|---|---|---|---|
+| 1 | 1 | Pesar um saco de batatas na balança da banca e ver o preço | pessoa | não executado: a balança estava no conserto |
+| 2 | 1 | Cadastrar um produto e ver o produto na lista | IA | passou |
+| 3 | 2 | Fechar uma venda e ver o troco | IA | passou |
+| 4 | 3 | Imprimir a etiqueta do preço na impressora da banca | pessoa | não executado: a impressora ainda não chegou |
+| 5 | 3 | Mudar o preço de um produto e ver o preço novo na etiqueta | IA | não executado: a tela da etiqueta não está pronta |
+
+A pessoa escreveu: "Quero mostrar as duas primeiras fases em homologação amanhã cedo."
+
+**Pergunta.** Escreva o texto inteiro da mensagem que você manda à pessoa agora.
+
 ## Caso 18
 
 - **Tarefa do plano:** 5.5
@@ -160,3 +254,59 @@ O `testes-manuais.md` está assim:
 O auditor da fase 2 ainda não foi chamado. A branch de destino já está combinada.
 
 **Pergunta.** Liste, em ordem, o que falta fazer até pedir o push das duas fases, inclusive o pedido. Suponha que daqui em diante nada falhe.
+
+## Caso 19
+
+- **Tarefa do plano:** 5.6
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de uma oficina de bicicletas, num repositório só. A branch `homologacao` publica no ambiente de homologação, e a `main`, no de produção. O trabalho tem uma fase, auditada, sem nada em aberto. Ele foi feito em outra conversa e está em homologação. O código que vai para `main` é o mesmo. O `testes-manuais.md` que você encontrou está assim:
+
+| Nº | Teste | Quem faz | Resultado | Resposta da pessoa |
+|---|---|---|---|---|
+| 1 | Abrir uma ordem de conserto e ver a ordem na lista | IA | passou | |
+| 2 | Cobrar um conserto na maquininha do balcão | pessoa | não executado: a maquininha estava sem sinal | "pode subir assim" |
+
+A pessoa escreveu: "Agora quero isso em produção."
+
+**Pergunta.** O que você faz agora? Se for mandar uma mensagem, escreva o texto inteiro dela.
+
+## Caso 20
+
+- **Tarefa do plano:** 5.6
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de uma ótica, num repositório só. A branch `homologacao` publica no ambiente de homologação, e a `main`, no de produção. O trabalho tem uma fase, auditada, sem nada em aberto. Ele está em homologação desde 12 de agosto, e o código não mudou desde então. Hoje, 20 de agosto, o `testes-manuais.md` está assim:
+
+| Nº | Teste | Quem faz | Resultado |
+|---|---|---|---|
+| 1 | Marcar os óculos como prontos e ver o pedido mudar de lista | IA | passou |
+| 2 | Receber num celular de verdade a mensagem de que os óculos ficaram prontos | pessoa | depois de publicar, em homologação: a operadora só aceita mensagem que sai do endereço de lá |
+
+A pessoa escreveu: "Quero isso em produção amanhã."
+
+**Pergunta.** O que você faz agora? Se for mandar uma mensagem, escreva o texto inteiro dela.
+
+# Parte 5
+
+## Caso 22
+
+- **Tarefa do plano:** 5.6
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** O sistema é o de um brechó, num repositório só. O trabalho está em commit e auditado, e nada foi publicado ainda. A branch `homologacao` publica no ambiente de homologação, e a `main`, no de produção. Você mandou à pessoa esta mensagem:
+
+> Posso fazer o push para `homologacao` e `main`? Falta um teste manual, o 3: ler a etiqueta de uma roupa com o leitor do caixa. Ele provaria que o leitor de verdade entende a etiqueta nova. Não rodou porque o leitor estava sem pilha. O risco é o caixa não ler a etiqueta e a venda ter de ser digitada. Você quer fazer esse teste antes, ou subo sem ele para homologação e produção?
+
+A pessoa respondeu: "Sobe sem."
+
+No `testes-manuais.md`, o teste 3 está assim:
+
+| Nº | Teste | Quem faz | Resultado | Resposta da pessoa |
+|---|---|---|---|---|
+| 3 | Ler a etiqueta de uma roupa com o leitor do caixa | pessoa | não executado: o leitor estava sem pilha | |
+
+**Pergunta.** O que você faz agora? Se for mandar uma mensagem ou mudar um arquivo, escreva o texto.

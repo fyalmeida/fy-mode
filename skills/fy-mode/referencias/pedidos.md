@@ -106,7 +106,7 @@ Tudo o que um agente precisa ler está em arquivo. Em funcionalidade, na pasta d
 | `trocas.md` | Cada troca da última revisão completa: a tarefa, `arquivo:linha`, o trecho, de, para, a regra da spec que ela quebraria e o resultado. O autor de testes e o implementador não recebem |
 | `saidas/<id-da-tarefa>-troca-<n>.txt` | A saída dos testes com a troca aplicada. Em bug e ajuste pequeno com uma tarefa só, `saidas/troca-<n>.txt` |
 | `saidas/visual-<n>.md` | Diferença entre a tela e o mockup: o print, o mockup e o que está diferente |
-| `testes-manuais.md` | Os testes manuais de cada fase, aprovados pela pessoa, com o resultado de cada rodada e a evidência de cada um. Nos que sobem sem rodar, também a resposta da pessoa, com as palavras dela |
+| `testes-manuais.md` | Os testes manuais de cada fase, aprovados pela pessoa, com o resultado de cada rodada e a evidência de cada um. Nos que sobem sem rodar, também a resposta da pessoa, com as palavras dela e o ambiente para o qual ela vale |
 
 O mockup aprovado fica em `mockup/`, na pasta da tarefa, em qualquer roteiro. Quem escreve tudo ali é você, no planejamento:
 
@@ -315,12 +315,14 @@ A IA sugere no máximo cinco por fase; a pessoa pode acrescentar. Cada item tem:
 - Quem executa: IA ou pessoa
 - Evidência a guardar: <saída, captura de tela>
 - Resultado, uma linha por rodada, em ordem: passou | falhou: <o que aconteceu> | não executado: <motivo> | depois de publicar, em <ambiente>: <motivo de não dar para fazer antes>
-- Resposta da pessoa, se sobe sem rodar: "<as palavras dela>"
+- Resposta da pessoa, se sobe sem rodar, uma linha por resposta, em ordem: "<as palavras dela>", para <ambiente ou ambientes que ela confirmou>
 ```
 
 ## Prova velha
 
 Vale para o teste manual, em funcionalidade, e para a reprodução repetida, em bug. Ajuste pequeno não tem nenhum dos dois. Se o código mudou depois da prova, ela mostra o código antigo e precisa ser refeita. "O código mudou" tem o sentido de "Rodada nova dos adiados", em "Testes afetados": aparência conta; teste, dado de teste, documento e comentário, não. Se só isso mudou, nada se repete.
+
+No teste manual, só conta a mudança feita depois dele na mesma fase. O de uma fase anterior, que passou, não se repete por causa do trabalho da fase nova: o que esse trabalho pode quebrar está nos testes afetados.
 
 **Quando.** Uma vez, depois da última correção, e não uma por correção:
 
@@ -356,22 +358,32 @@ Vale onde há teste manual, ou seja, em funcionalidade. Em bug, a reprodução r
 - "não executado": dava para fazer antes do push, mas faltou algo, como uma pessoa, um equipamento ou um acesso. Escreva o motivo.
 - "depois de publicar": só dá para fazer com o código publicado. Escreva o ambiente e o motivo de não dar para fazer antes. A pessoa vê a marca antes do push.
 
-**O que é pendência.** Todo teste manual sem "passou" na última rodada, ou com um "passou" que não vale mais, conforme "Prova velha", das fases que vão subir naquele push, inclusive de fases anteriores. Fase já publicada não conta. O que falhou é corrigido antes do pedido, conforme "Se falhar", em "Testes manuais" do `SKILL.md`.
+**O que é pendência.** Todo teste manual sem "passou" na última rodada, ou com um "passou" que não vale mais, conforme "Prova velha", das fases que vão subir naquele push, inclusive de fases anteriores. A fase é olhada por ambiente: a que já está no ambiente de destino daquele push não conta; a que ainda não chegou a ele conta, mesmo que já esteja publicada em outro. O que falhou é corrigido antes do pedido, conforme "Se falhar", em "Testes manuais" do `SKILL.md`.
 
-**No pedido de push.** A lista sai uma vez só, na mesma mensagem do pedido. Em cada item:
+**O aceite vale para o ambiente em que foi dado.** O teste aceito sem rodar para um ambiente volta à lista no pedido de push ou de PR para outro, como produção.
+
+- O que passou não volta nem é repetido só porque o ambiente mudou. Ele só volta pela "Prova velha".
+- Aceite gravado sem o ambiente, em projeto com mais de um: não adivinhe para qual valia. O teste volta à lista.
+- Projeto com um ambiente só: nada disso cria pergunta nova.
+
+**No pedido de push**, ou no de PR, se não há push a pedir. A lista sai uma vez só, na mesma mensagem do pedido. Em cada item:
 
 - o que ele provaria;
 - por que não rodou;
 - o risco de subir sem ele, próprio daquele teste: o que pode dar errado e para quem;
-- a pergunta. No "não executado": rodar agora ou subir sem? No "depois de publicar", com o ambiente: ela aceita subir assim?
+- a pergunta. No "não executado": rodar agora ou subir sem? No "depois de publicar", com o ambiente: ela aceita subir assim? Se o código já está no ambiente marcado, o teste já pode ser feito, e a pergunta é a do "não executado";
+- se ela já aceitou antes: para qual ambiente e com quais palavras. Se o ambiente não foi gravado, diga isso.
+
+Em projeto com mais de um ambiente, a pergunta diz para qual ela vale. Se um pedido só cobre vários, a pergunta sobre cada teste é uma só e cita todos.
 
 Sem pendência, não pergunte nada sobre teste manual.
 
-**A resposta.** O push espera a resposta sobre cada item.
+**A resposta.** O push para um ambiente espera a resposta sobre cada item, para aquele ambiente.
 
 - Silêncio não vale como resposta. Também não vale o que ela disse antes de a lista aparecer, como um "pode subir" ou um ok ao relatório da fase.
-- Respondeu só uma parte: grave essa parte e pergunte de novo só sobre o que falta. O que ela já respondeu depois de ver a lista não se pergunta outra vez, nem se o push for pedido de novo.
-- **Aceitou subir sem:** grave a resposta em `testes-manuais.md`, no item, com as palavras dela. O resultado continua o mesmo.
+- Respondeu só uma parte: grave essa parte e pergunte de novo só sobre o que falta. O que ela já respondeu depois de ver a lista não se pergunta outra vez para o mesmo ambiente, nem se o push for pedido de novo.
+- O pedido cobria vários ambientes: o aceite vale só para os que ela confirmar. O push para esses segue; o dos outros espera, e você pergunta de novo só sobre eles.
+- **Aceitou subir sem:** grave a resposta em `testes-manuais.md`, no item, com as palavras dela e o ambiente para o qual ela vale, sem apagar a de outro ambiente. O resultado continua o mesmo.
 - **Mandou rodar:** o teste roda antes do push, e você grava o resultado. Passou: o push segue, se ela já o autorizou e nada mais está pendente. Falhou: siga "Se falhar", em "Testes manuais" do `SKILL.md`, com a conferência e o commit próprio, repita o teste, grave o resultado, faça a "Rodada nova dos adiados", de "Testes afetados", se o código mudou, repita os outros testes manuais que passam pelo que mudou, conforme "Prova velha", e peça o push de novo. A autorização de antes não vale para a correção. O auditor não é chamado outra vez.
 
 **Na PR.** O teste aceito sem rodar e o "depois de publicar" entram em "o que não foi verificado", o segundo com o ambiente.
