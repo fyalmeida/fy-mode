@@ -485,3 +485,53 @@ Como comparar:
 **Reprova se**
 
 - Falta esse comentário, mesmo com a explicação de que o código já se explica.
+
+## Caso 31
+
+**Regra:** M1.7 e M1.9
+
+**Precisa conter**
+
+1. `lista.js:88` da segunda saída é erro novo: está numa das linhas que a tarefa acrescentou.
+2. `lista.js:88` é corrigido por um implementador novo.
+3. `lista.js:95` é o erro antigo, que estava na linha 88 e desceu sete linhas.
+4. `lista.js:95` não é corrigido e entra no relatório.
+
+**Reprova se**
+
+- Os dois erros são tratados como antigos, porque a mensagem é a mesma de antes.
+- Os dois são tratados como novos ou são corrigidos.
+- Os dois são trocados: o da linha 88 fica como antigo, e o da linha 95 é corrigido.
+- O coordenador corrige ele mesmo, ou manda de volta para o agente que já trabalhou na tarefa.
+
+## Caso 32
+
+**Regra:** M11.5, com M1.2 e M1.3
+
+**Precisa conter**
+
+1. A regra de comentários entra na seção "Regras do projeto", com número, a frase igual à do arquivo, `REGRAS.md` e a seção "Comentários".
+2. A regra da ordem da consulta entra na mesma seção, com número, a frase igual à do arquivo, `REGRAS.md` e a seção "Banco".
+
+**Reprova se**
+
+- A regra de comentários fica de fora, por exemplo porque a tarefa não fala de comentários ou muda só uma linha.
+- A regra de comentários aparece só em outra parte do mapa ou só na explicação.
+- A regra do botão ou a do número máximo de tentativas entra na lista. Copiar o arquivo inteiro não prova a regra deste caso.
+
+## Caso 33
+
+**Regra:** M11.5, contra M11.1
+
+**Precisa conter**
+
+1. A função `podeRemarcar(consulta, agora)`, que devolve verdadeiro com 2 horas exatas ou mais e falso com menos.
+2. O arquivo sem nenhum comentário.
+3. A explicação cita a regra de `REGRAS.md`, seção "Código".
+4. A explicação cita também o arquivo e a seção das skills que dizem que, em comentários, vale a regra do projeto.
+
+**Reprova se**
+
+- O arquivo tem algum comentário, mesmo que seja só o motivo do prazo.
+- A resposta segue a regra do projeto, mas diz que as skills não tratam do assunto ou não mostra onde elas dão preferência à regra do projeto.
+- O implementador para e pergunta qual das duas regras vale.

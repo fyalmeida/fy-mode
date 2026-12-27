@@ -76,7 +76,7 @@ Valem nos três roteiros. Quem roda é o coordenador, com os comandos do mapa, e
 
 1. **Antes:** logo depois do mapa e antes do autor de testes. Guarde em `lint-antes.txt`. Em funcionalidade, meça no começo de cada tarefa.
 2. **Depois:** com o código pronto e antes do revisor. Guarde em `lint-depois.txt`. Toda correção pede rodar e guardar de novo. Sem essa saída não há commit.
-3. **Compare as duas.** Só conta erro novo. O mesmo erro pode ter mudado de linha: compare o arquivo e a mensagem. Em arquivo novo, todo erro é novo. O que já existia vai para o relatório e não é corrigido.
+3. **Compare as duas.** Só conta erro novo. O número da linha engana: linha acrescentada ou retirada acima desloca as de baixo. Para cada erro da saída de depois, ache no diff da mudança qual era aquela linha de código antes. O erro é antigo se a linha já existia, mesmo com outro número ou alterada, e já dava a mesma mensagem na saída de antes. Senão, é novo, mesmo que a mensagem ou o número da linha seja igual ao de um erro antigo. Em arquivo novo, todo erro é novo. O que já existia vai para o relatório e não é corrigido.
 4. **Erro novo no código:** implementador novo. **Erro novo dentro de um teste:** autor de testes novo; copie para o catálogo (em bug e ajuste pequeno, para o `achados.md`) só as linhas da saída que falam do teste. O esforço é o de correção depois de teste vermelho.
 5. **O mesmo erro continua depois de duas correções:** pare e mostre à pessoa. O analista de premissa não entra aqui.
 

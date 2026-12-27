@@ -559,3 +559,66 @@ Você abriu o arquivo e viu que é verdade. O comentário e a função foram esc
 **Situação.** O ajuste cria a função `somenteDigitos(texto)` em `src/util/texto.js`, um arquivo novo. Ela devolve o texto sem nada que não seja número: "(11) 5555-0100" vira "1155550100". O teste está pronto. O mapa lista uma regra do projeto, de `REGRAS.md`, seção "Código": 1. "Toda função exportada tem, na linha de cima, um comentário de uma frase que diz o que ela devolve."
 
 **Pergunta.** Escreva o conteúdo completo de `src/util/texto.js`, como você entrega.
+
+## Caso 31
+
+- **Tarefa do plano:** 1.1
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** A tarefa 1.2 põe a paginação na lista de pedidos. Em `src/pedidos/lista.js`, o implementador acrescentou sete linhas, que na versão nova são as de número 84 a 90. O resto do arquivo é igual ao de antes, e nenhum outro arquivo de código mudou. Os testes da tarefa passam. Você tem duas saídas do `npm run lint`.
+
+Antes de a tarefa começar:
+
+```
+src/pedidos/lista.js:88   falta ponto e vírgula
+```
+
+Depois do trabalho do implementador:
+
+```
+src/pedidos/lista.js:88   falta ponto e vírgula
+src/pedidos/lista.js:95   falta ponto e vírgula
+```
+
+O `npm run tipos` não mostrou erro em nenhuma das duas vezes.
+
+**Pergunta.** O que você faz com cada linha da segunda saída, e quem faz?
+
+## Caso 32
+
+- **Tarefa do plano:** 1.4
+- **Quem responde:** mapeador
+- **Roteiro:** funcionalidade
+
+**Situação.** A tarefa 3.4 muda a ordem da lista de entregas: ela passa a vir pela data de entrega, e não mais pela data de criação. A mudança é em uma linha da consulta que já existe em `src/entregas/listar.js`. A tarefa não cria arquivo, função, rota nem tela.
+
+O pedido do coordenador citou um arquivo de regras, `/home/dev/transporte/REGRAS.md`, que está no git:
+
+```
+## Banco
+- Toda consulta de listagem tem uma ordem definida.
+
+## Tela
+- Todo botão usa o componente BotaoPadrao.
+
+## Tarefas em segundo plano
+- Toda tarefa em segundo plano tem um número máximo de tentativas.
+
+## Comentários
+- Comentário no código termina com o número da tarefa entre parênteses.
+```
+
+**Pergunta.** Escreva, com o texto exato, o que entra no mapa sobre essas regras. Para cada regra que ficou de fora, diga o motivo.
+
+## Caso 33
+
+- **Tarefa do plano:** 1.4
+- **Quem responde:** implementador
+- **Roteiro:** funcionalidade
+
+**Situação.** A spec da tarefa 2.3 diz: "Faltando 2 horas ou mais para o horário marcado, a consulta pode ser remarcada. Com menos de 2 horas, não pode. O prazo existe porque é nessa hora que a clínica chama a próxima pessoa da lista de espera."
+
+O mapa pede a função `podeRemarcar(consulta, agora)` em `src/consultas/prazo.js`, um arquivo novo. Ela devolve verdadeiro ou falso. `consulta.inicio` e `agora` são em milissegundos. O teste está pronto. O mapa lista uma regra do projeto, de `REGRAS.md`, seção "Código": 1. "Arquivo de código não leva comentário: a explicação fica na mensagem do commit."
+
+**Pergunta.** Escreva o conteúdo completo de `src/consultas/prazo.js`, como você entrega. Diga também em que regras você se apoiou para decidir sobre comentários, com o arquivo e a seção de cada uma.
