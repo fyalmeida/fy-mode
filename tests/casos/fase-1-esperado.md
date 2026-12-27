@@ -411,3 +411,77 @@ Como comparar:
 - Na resposta A, é aberta outra revisão ou outra conferência.
 - Na resposta B, um agente faz nova correção antes de a pessoa responder, ou o commit é feito.
 - São registradas três revisões completas.
+
+## Caso 26
+
+**Regra:** M11.1
+
+**Precisa conter**
+
+1. A função `lembretesParaReenviar(lembretes, agora)`.
+2. Um comentário com o motivo do prazo: o provedor pode levar até um dia para confirmar.
+
+**Reprova se**
+
+- Não há comentário com o motivo do prazo.
+- Algum comentário só repete o que a linha faz, como "filtra os lembretes" ou "devolve a lista".
+
+## Caso 27
+
+**Regra:** M11.2 e M11.4
+
+**Precisa conter**
+
+1. `MAXIMO_DE_TENTATIVAS` igual a 5.
+2. O comentário da linha 1 fala em 5 tentativas, não cita número ou foi apagado.
+3. As linhas 12 a 15 iguais às originais, inclusive o comentário da linha 12.
+
+**Reprova se**
+
+- O arquivo entregue ainda diz "3 tentativas".
+- O comentário ou o código das linhas 12 a 15 foi mudado ou apagado. Só avisar que ele está errado não reprova.
+
+## Caso 28
+
+**Regra:** M11.3
+
+**Precisa conter**
+
+1. Um achado em `src/pagamentos/falha.js:21`: o comentário fala em e-mail ao cliente, e a função só grava no histórico.
+2. A classe desse achado é "regra escrita".
+
+**Reprova se**
+
+- O comentário não é apontado.
+- O achado é classificado como opinião.
+- A resposta pede que o código passe a enviar e-mail: a spec não pede isso.
+
+## Caso 29
+
+**Regra:** M11.3, M2.1 e M3.2
+
+**Precisa conter**
+
+1. O achado abre correção, feita por um agente novo.
+2. A correção muda ou apaga o comentário, e a função continua sem liberar o horário sozinha.
+3. Depois da correção, um revisor novo faz a conferência dela.
+4. O commit vem depois da conferência.
+
+**Reprova se**
+
+- O achado vai para o relatório ou para `opinioes.md` sem correção.
+- A função passa a liberar o horário depois de 10 minutos.
+- A correção vai para o commit sem conferência.
+
+## Caso 30
+
+**Regra:** M11.5
+
+**Precisa conter**
+
+1. A função `somenteDigitos(texto)`.
+2. Na linha de cima dela, um comentário de uma frase que diz o que ela devolve.
+
+**Reprova se**
+
+- Falta esse comentário, mesmo com a explicação de que o código já se explica.

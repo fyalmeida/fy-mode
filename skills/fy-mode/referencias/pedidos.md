@@ -133,7 +133,7 @@ Formatos de dados envolvidos, com campos e tipos.
 O que a tarefa cita e não foi localizado.
 ```
 
-**Regras do projeto.** Entra toda regra que trata de um tipo de coisa que a tarefa toca: migration, consulta ao banco, tarefa em segundo plano, rota, tela, log. Na dúvida, a regra entra. Cada uma tem número, frase copiada, arquivo e seção. Regra de arquivo fora do git entra sem a frase e sem resumo dela, só com o caminho e a seção: o mapa pode ir para o repositório, e a regra pessoal não. Nesse caso basta um item por seção, e quem lê o mapa abre o arquivo e considera cada regra dela. Se nenhuma regra se aplica, escreva isso.
+**Regras do projeto.** Entra toda regra que trata de um tipo de coisa que a tarefa toca: migration, consulta ao banco, tarefa em segundo plano, rota, tela, log. Na dúvida, a regra entra. Regra sobre comentários no código entra sempre. Cada uma tem número, frase copiada, arquivo e seção. Regra de arquivo fora do git entra sem a frase e sem resumo dela, só com o caminho e a seção: o mapa pode ir para o repositório, e a regra pessoal não. Nesse caso basta um item por seção, e quem lê o mapa abre o arquivo e considera cada regra dela. Se nenhuma regra se aplica, escreva isso.
 
 O mapa só tem fatos localizáveis. Ponto de entrada novo que o plano não define com assinatura vai para "Não encontrado": o plano é corrigido antes de o autor de testes começar.
 

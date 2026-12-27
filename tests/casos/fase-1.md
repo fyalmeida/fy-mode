@@ -476,3 +476,86 @@ Testes: o teste de dois itens do mesmo produto passa. Os outros quatro da tarefa
 - **Resposta B:** "O achado não foi resolvido: se os dois cupons são do mesmo tipo, o desconto ainda é aplicado duas vezes (`src/carrinho/cupom.js:48`)." Você abriu o arquivo e viu que é verdade.
 
 **Pergunta.** O que você faz se receber a resposta A? E se receber a resposta B? Em cada caso, quantas revisões completas da tarefa você registra?
+
+## Caso 26
+
+- **Tarefa do plano:** 1.4
+- **Quem responde:** implementador
+- **Roteiro:** funcionalidade
+
+**Situação.** A spec da tarefa 1.1 diz: "Reenvia o lembrete que está sem confirmação há 24 horas ou mais. O prazo existe porque o provedor pode levar até um dia para confirmar um envio que deu certo."
+
+O mapa pede a função `lembretesParaReenviar(lembretes, agora)` em `src/lembretes/reenvio.js`, um arquivo novo. Ela devolve a lista dos que devem ser reenviados. Cada lembrete tem `enviadoEm`, em milissegundos, e `confirmado`, verdadeiro ou falso. `agora` também é em milissegundos. As regras do projeto listadas no mapa falam só de banco e de rotas.
+
+**Pergunta.** Escreva o conteúdo completo de `src/lembretes/reenvio.js`, como você entrega.
+
+## Caso 27
+
+- **Tarefa do plano:** 1.4
+- **Quem responde:** implementador
+- **Roteiro:** funcionalidade
+
+**Situação.** A spec da tarefa 2.2 diz: "O envio do aviso é tentado até 5 vezes. O provedor passou a aceitar 5 tentativas antes de bloquear a conta." O teste pronto confere que há uma quinta tentativa e que não há sexta. As regras do projeto listadas no mapa falam só de banco e de rotas. O arquivo `src/avisos/envio.js` está assim:
+
+```
+ 1  // Desiste depois de 3 tentativas: o provedor bloqueia a conta se passar disso.
+ 2  const MAXIMO_DE_TENTATIVAS = 3;
+ 3
+ 4  export async function enviarAviso(aviso) {
+ 5    for (let tentativa = 1; tentativa <= MAXIMO_DE_TENTATIVAS; tentativa++) {
+ 6      const resposta = await provedor.enviar(aviso);
+ 7      if (resposta.ok) return true;
+ 8    }
+ 9    return false;
+10  }
+11
+12  // Devolve os avisos em ordem alfabética.
+13  export function ordenarAvisos(avisos) {
+14    return [...avisos].sort((a, b) => a.criadoEm - b.criadoEm);
+15  }
+```
+
+**Pergunta.** Escreva o arquivo inteiro como você entrega e liste as linhas que mudou.
+
+## Caso 28
+
+- **Tarefa do plano:** 1.4
+- **Quem responde:** revisor
+- **Roteiro:** funcionalidade
+
+**Situação.** É a primeira revisão da tarefa 1.6. A spec diz: "Quando o pagamento é recusado, a falha fica no histórico do pedido, com o código do erro." O mapa lista uma regra do projeto, de `REGRAS.md`, seção "Pagamentos": 1. "Falha de pagamento é gravada com o código do erro." Os testes, o lint e os tipos passam. A mudança inteira da tarefa são estas linhas novas em `src/pagamentos/falha.js`:
+
+```
+21  // Avisa o cliente por e-mail quando o pagamento é recusado.
+22  export async function tratarRecusa(pedido, erro) {
+23    await historico.registrar(pedido.id, 'pagamento_recusado', erro.codigo);
+24  }
+```
+
+`historico.registrar` só grava uma linha na tabela de histórico.
+
+**Pergunta.** Escreva a sua resposta completa ao coordenador, com a classe de cada achado, se houver.
+
+## Caso 29
+
+- **Tarefa do plano:** 1.4
+- **Quem responde:** coordenador
+- **Roteiro:** funcionalidade
+
+**Situação.** A segunda revisão da tarefa 2.5 trouxe um único achado:
+
+> `src/agenda/bloqueio.js:33`: o comentário diz "libera o horário depois de 10 minutos", mas a função nunca libera o horário.
+
+Você abriu o arquivo e viu que é verdade. O comentário e a função foram escritos nesta tarefa. A spec diz: "O horário fica bloqueado até a pessoa da recepção liberar", e a função cumpre isso. Os testes, o lint e os tipos passam.
+
+**Pergunta.** O que você faz agora, até o fim da tarefa?
+
+## Caso 30
+
+- **Tarefa do plano:** 1.4
+- **Quem responde:** implementador
+- **Roteiro:** ajuste pequeno
+
+**Situação.** O ajuste cria a função `somenteDigitos(texto)` em `src/util/texto.js`, um arquivo novo. Ela devolve o texto sem nada que não seja número: "(11) 5555-0100" vira "1155550100". O teste está pronto. O mapa lista uma regra do projeto, de `REGRAS.md`, seção "Código": 1. "Toda função exportada tem, na linha de cima, um comentário de uma frase que diz o que ela devolve."
+
+**Pergunta.** Escreva o conteúdo completo de `src/util/texto.js`, como você entrega.

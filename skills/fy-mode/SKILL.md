@@ -142,7 +142,7 @@ O revisor não edita código: ele relata e classifica. Todo achado é uma suspei
 | Classe | Critério | Onde entra | Como se confirma e quem resolve |
 |---|---|---|---|
 | Comportamento | O código faz algo diferente da spec | No catálogo de testes da tarefa, como caso novo, citando o trecho da spec. Em bug e ajuste pequeno, em `achados.md` | Autor de testes novo escreve o teste a partir da spec. Teste falha: a falha é real, e um implementador novo corrige. Teste passa: o achado não procede, e o teste fica |
-| Regra escrita | Viola uma regra que está num arquivo do projeto (convenção, arquitetura, duplicação proibida) | Em `conformidade.md`, citando a regra (arquivo e seção) e a violação (`arquivo:linha`). O autor de testes não recebe esse arquivo; violação dentro de um teste vai no catálogo ou no `achados.md` | Você abre os dois trechos citados e confere que a regra existe e que a violação está lá. Confere: siga "Regra violada", abaixo. Não confere: vira opinião |
+| Regra escrita | Viola uma regra que está num arquivo do projeto (convenção, arquitetura, duplicação proibida) ou "Comentários no código", abaixo | Em `conformidade.md`, citando a regra (arquivo e seção) e a violação (`arquivo:linha`). O autor de testes não recebe esse arquivo; violação dentro de um teste vai no catálogo ou no `achados.md` | Você abre os dois trechos citados e confere que a regra existe e que a violação está lá. Confere: siga "Regra violada", abaixo. Não confere: vira opinião |
 | Visual | A tela está diferente do mockup aprovado ou, sem mockup, da imagem de referência | No arquivo `saidas/visual-<n>.md`, com o print, o mockup e a diferença | Você abre o print e o mockup e confere. Confere: implementador novo corrige e o print é tirado de novo |
 | Opinião | Não há spec nem regra escrita que sustente | No arquivo de opiniões da fase. Em bug e ajuste pequeno, no relatório, como opcional | Não abre rodada. O auditor da fase avalia, e a que ele disser que procede vai para o relatório, para a pessoa decidir. Em bug e ajuste pequeno, a pessoa decide |
 
@@ -177,6 +177,10 @@ Correção feita depois da segunda revisão, ou nascida da auditoria ou do teste
 1. **Antes:** os testes da tarefa e o do achado passam; no visual, o print novo está igual ao mockup; em regra escrita, você viu que a violação sumiu.
 2. **Conferência:** um revisor novo olha só a correção: o achado foi resolvido? Ela estragou algo? Não conta como revisão. Use o "Pedido da conferência", de `referencias/pedidos.md`.
 3. **Resposta boa:** commit. **Resposta ruim:** não lance outra correção; pare e mostre à pessoa o que falta, com uma recomendação. Se ela mandar corrigir, vem outra conferência.
+
+## Comentários no código
+
+Comentário do trecho mudado que descreve algo que o código não faz é regra escrita violada. A regra citada é esta seção; confirme abrindo o comentário e o código. Corrige-se o comentário; se é o código que contraria a spec, o achado é de comportamento. Se o projeto tem regra própria de comentários, vale a dele no que ela diz.
 
 ## Requisito não atendido na auditoria
 

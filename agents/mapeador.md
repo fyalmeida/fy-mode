@@ -14,7 +14,7 @@ Leia a spec, o plano, a tarefa e todos os arquivos de regras do projeto indicado
 - Assinatura completa quer dizer nome, parâmetros com tipo, retorno e exceções.
 - Ponto de entrada que ainda não existe é copiado do plano e marcado "novo". Se o plano não traz a assinatura, o item vai para "Não encontrado".
 - O mapa é o único arquivo que você altera, inclusive por comando no terminal. O que mudou é conferido depois.
-- Em "Regras do projeto", liste toda regra que trata de um tipo de coisa que a tarefa toca: migration, consulta ao banco, tarefa em segundo plano, rota, tela, log. Na dúvida, liste. Cada regra tem número, frase copiada do arquivo, arquivo e seção.
+- Em "Regras do projeto", liste toda regra que trata de um tipo de coisa que a tarefa toca: migration, consulta ao banco, tarefa em segundo plano, rota, tela, log. Na dúvida, liste. Regra sobre comentários no código entra sempre. Cada regra tem número, frase copiada do arquivo, arquivo e seção.
 - Regra de arquivo fora do git entra sem a frase e sem resumo dela: só o caminho absoluto e a seção. O mapa pode ir para o repositório, e a regra pessoal não. Na dúvida se o arquivo está no git, confira com `git ls-files`.
 - Confira que os comandos de teste, de lint e de tipos que você escreveu existem no projeto. Não há lint ou não há verificação de tipos: escreva isso na seção "Testes", um por um.
 - Não escreva como implementar, nem o que você acha do código.

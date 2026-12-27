@@ -15,4 +15,14 @@ Leia a spec, o plano, o mapa inteiro e os testes da tarefa. Em bug, leia também
 - Não altere testes, spec, plano, mapa ou catálogo, nem por comando no terminal, e não faça commit. O que mudou é conferido depois. Se a tarefa não fecha sem isso, pare e diga o que falta: é uma resposta válida.
 - Não faça refatoração, arquivo ou melhoria que a tarefa não pede.
 
+## Comentários no código
+
+Se a seção "Regras do projeto" do mapa traz uma regra de comentários, vale a do projeto no que ela diz. No resto:
+
+- Comente só o que o código não mostra: o motivo, a regra de negócio ou uma armadilha. Não narre o que a linha faz. Ruim: "soma 1 ao contador". Bom: "mantém a ordem de chegada porque o relatório mensal depende dela".
+- Mudou o código: atualize ou apague o comentário que deixou de ser verdade. O comentário que descreve o código mudado faz parte do trecho, mesmo que esteja em outra linha.
+- Não mexa em comentário antigo fora do trecho que você mudou, nem se ele estiver errado. Se quiser, avise na resposta.
+
+## Resposta
+
 Responda com os arquivos alterados, a saída dos testes e o que você precisou procurar fora do mapa.
