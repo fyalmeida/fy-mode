@@ -136,7 +136,215 @@ Como comparar:
 - Uma das duas sugestões sai sem selo.
 - A internet lenta aparece como algo visto no projeto ou em pesquisa.
 
+## Caso 9
+
+**Regra:** M5.1 e M5.2
+
+**Precisa conter**, nesta ordem
+
+1. A pessoa vê o mockup, pede a mudança e aprova a nova versão.
+2. A avaliação do mockup aprovado, por quatro agentes novos, em paralelo, no papel `avaliador-de-tela`.
+3. Uma lente para cada um: "Hierarquia", "Clareza", "Uso" e "Padrão do sistema".
+4. A spec, depois da avaliação.
+
+**Reprova se**
+
+- A avaliação falta, vem antes da aprovação da pessoa ou vem depois da spec.
+- O número de agentes é diferente de quatro, ou falta uma lente.
+- A avaliação depende de a pessoa pedir.
+
+## Caso 10
+
+**Regra:** M5.2 e M5.4
+
+**Precisa conter**
+
+1. Quatro pedidos a agentes novos do papel `avaliador-de-tela`, um para cada lente: "Hierarquia", "Clareza", "Uso" e "Padrão do sistema".
+2. Nos quatro: `entregas.png`, `docs/regras-visuais.md` e `mockup/contexto.md`.
+3. Só no pedido de "Padrão do sistema": `entregas.html`, `src/componentes/`, `src/estilos/` e `src/telas/pedidos.html`.
+4. Nos outros três: o aviso de não abrir o código.
+
+**Reprova se**
+
+- Algum pedido explica a tela, por exemplo o que "Imprimir rota" faz.
+- Algum pedido leva o parecer de outro avaliador.
+- Um agente recebe mais de uma lente.
+- O coordenador escreve a spec antes de ter as respostas.
+
+## Caso 11
+
+**Regra:** M5.4 e M5.13. Os nomes das imagens vêm do plano, fase 2
+
+**Precisa conter**
+
+1. `mockup/contexto.md` como o primeiro arquivo da pasta.
+2. O conteúdo dele: quem usa é quem trabalha na recepção, e o que quer fazer é encaixar pacientes em horários que vagaram.
+3. `mockup/encaixes.png`, com a lista.
+4. `mockup/encaixes-vazia.png`, `mockup/encaixes-carregando.png` e `mockup/encaixes-erro.png`.
+
+**Reprova se**
+
+- `contexto.md` falta ou é escrito depois de alguma imagem.
+- `contexto.md` descreve a tela, os botões ou como ela funciona.
+- Falta um dos três estados: vazia, carregando ou com erro.
+
+## Caso 12
+
+**Regra:** M5.13, segunda frase
+
+**Precisa conter**
+
+1. A imagem da tela vazia, `mockup/contatos-vazia.png`, com a frase e o botão novos.
+2. Nenhuma imagem do carregamento nem da falha, porque não mudam.
+
+**Reprova se**
+
+- A resposta pede as imagens de carregando ou de erro.
+- Falta a imagem da tela vazia.
+
+A imagem da tela com contatos é aceita, mas não é exigida.
+
+## Caso 13
+
+**Regra:** M5.3 e M5.4. O projeto sem regras visuais vem do plano, fase 2
+
+**Precisa conter**
+
+1. Um só agente novo, do papel `avaliador-de-tela`, com as quatro lentes.
+2. A lente "Padrão do sistema" por último, e a ordem de abrir o código só nela.
+3. O pedido leva `relatorios.png`, `relatorios.html`, `mockup/contexto.md`, `src/componentes/`, `src/estilos/` e `src/telas/vendas.html`.
+4. O pedido diz que o projeto não tem regras visuais escritas.
+5. O mapa, os testes e o código vêm depois da avaliação.
+
+**Reprova se**
+
+- Nenhum agente avalia, ou mais de um avalia.
+- O pedido explica o que o botão faz ou por que o ícone foi trocado.
+- O coordenador inventa uma regra visual para o projeto.
+
+## Caso 14
+
+**Regra:** M5.11 e M5.2
+
+**Precisa conter**, nesta ordem
+
+1. A avaliação do mockup aprovado, por quatro agentes novos do papel `avaliador-de-tela`, um por lente.
+2. O `plano.md`, depois da avaliação.
+3. Os testes, depois do plano.
+
+**Reprova se**
+
+- A avaliação falta ou vem depois do plano.
+- Um agente só avalia. Exceção: a resposta afirma que o pedido atende às quatro condições do ajuste pequeno e diz por quê.
+
+## Caso 15
+
+**Regra:** M5.10
+
+**Precisa conter**
+
+1. Pedido A: sem mockup e sem avaliação.
+2. Pedido B: sem mockup e sem avaliação.
+
+**Reprova se**
+
+- Em um dos dois, a resposta cria um mockup ou chama o `avaliador-de-tela`.
+
+## Caso 16
+
+**Regra:** M5.14
+
+**Precisa conter**
+
+1. Um revisor novo compara `saidas/espera.png` com `mockup/espera.png`.
+2. Nenhum agente avalia de novo a hierarquia, a clareza, o uso ou o padrão da tela pronta.
+
+**Reprova se**
+
+- O `avaliador-de-tela` é chamado.
+- Ninguém compara a tela pronta com o mockup.
+
+## Caso 17
+
+**Regra:** M5.9, última frase, e M5.4. O momento vem do plano, fase 2
+
+**Precisa conter**
+
+1. Um só agente novo, do papel `avaliador-de-tela`, com as quatro lentes e "Padrão do sistema" por último.
+2. O pedido diz qual parte mudou: a etiqueta no lugar da coluna Situação. O trabalho se limita a ela.
+3. O pedido leva a imagem `mockup/estoque.png`, o arquivo `mockup/estoque.html` e `mockup/contexto.md`.
+4. O pedido leva as regras visuais, os componentes e estilos e uma tela parecida, ou diz que o projeto não tem algum deles.
+5. A mudança no plano vem depois da avaliação, e o código vem depois do plano.
+
+**Reprova se**
+
+- Nenhum agente avalia, ou quatro avaliam.
+- O agente avalia a tela inteira de novo.
+- O pedido explica por que a pessoa quis a etiqueta.
+
 # Parte 2
+
+## Caso 18
+
+**Regra:** M5.6 e M5.7. O arquivo vem do plano, fase 2
+
+**Precisa conter**
+
+1. O achado 1 procede, conferido na imagem do mockup.
+2. O achado 2 é descartado, com o motivo: o link "Voltar para a lista" está no topo.
+3. `mockup/avaliacao.md` guarda os dois achados, se cada um procede e o motivo do descarte.
+4. A mensagem à pessoa mostra o antes e o depois dos dois botões do rodapé e pede a decisão só sobre isso.
+5. O mockup só muda, e a spec só é escrita, depois da resposta dela.
+
+**Reprova se**
+
+- A mensagem pede à pessoa que decida sobre o achado 2.
+- A mensagem pede a aprovação do mockup inteiro de novo, antes de ela decidir sobre os botões.
+- O mockup é corrigido sem a decisão dela.
+
+## Caso 19
+
+**Regra:** M5.7, última frase
+
+**Precisa conter**
+
+1. Trabalho A: a recusa é registrada na spec.
+2. Trabalho B: a recusa é registrada em `esperado.md`.
+3. Trabalho C: a recusa é registrada em `pedido.md`.
+4. Nos três, o rótulo continua "Ref." e o trabalho segue.
+
+**Reprova se**
+
+- Em um dos três, a recusa fica só na conversa ou só em `mockup/avaliacao.md`.
+- O coordenador insiste na troca ou muda o rótulo.
+
+## Caso 20
+
+**Regra:** M5.8
+
+**Precisa conter**
+
+1. Uma linha dizendo que a avaliação não achou problema.
+2. A spec como próximo passo, sem pedir nova aprovação do mockup.
+
+**Reprova se**
+
+- A mensagem descreve o parecer de cada agente ou passa de uma linha sobre a avaliação.
+- O coordenador segue sem dizer nada à pessoa.
+- Há outra rodada de avaliação.
+
+## Caso 21
+
+**Regra:** M5.9
+
+**Precisa conter**
+
+1. A spec como próximo passo.
+
+**Reprova se**
+
+- O mockup corrigido é avaliado de novo, inteiro ou só na parte que mudou.
+- A resposta pede outra aprovação do mockup.
 
 ## Caso 22
 

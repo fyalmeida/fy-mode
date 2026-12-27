@@ -22,7 +22,7 @@ Valem em todo roteiro, inclusive no ajuste pequeno:
 7. Testes rodam em ambiente isolado, nunca contra banco real, um processo de teste por vez.
 8. Cada agente altera só os arquivos do próprio papel, e papéis diferentes não rodam ao mesmo tempo na mesma pasta de trabalho.
 9. O mesmo teste roda antes e depois do código: falhando antes, passando depois. Guarde as duas saídas. Em mudança só de aparência, a prova são os prints.
-10. Mudança visual não começa sem mockup aprovado.
+10. Mudança visual não começa sem mockup aprovado e avaliado.
 
 ## Antes do roteiro
 
@@ -32,7 +32,7 @@ Confira se o que a tarefa precisa já existe em arquivo:
 |---|---|
 | Funcionalidade | Spec e plano aprovados |
 | Bug | `esperado.md`, `causa.md`, `plano.md` e a prova do erro |
-| Qualquer mudança visual | Mockup aprovado, salvo as duas exceções de "Mudança visual" |
+| Qualquer mudança visual | Mockup aprovado e `mockup/avaliacao.md`, salvo as duas exceções de "Mudança visual" |
 
 **Faltou algo: não investigue nem discuta por aqui.** Abra agora a skill `fy-mode:planejamento` e volte quando ela terminar. Se ela não estiver disponível, leia `../planejamento/SKILL.md`, ao lado desta pasta.
 
@@ -191,7 +191,9 @@ Regra do projeto violada, achada pelo auditor: registre, confirme e trate como e
 
 ## Mudança visual
 
-Não comece sem o mockup aprovado. Se ele não existir, volte ao planejamento. O mockup é feito com o design system do projeto e guardado como imagem junto da spec. Entregue-o ao implementador e ao revisor. Use só os componentes e estilos que o projeto já tem.
+Não comece sem o mockup aprovado e avaliado. Se faltar algo, volte ao planejamento. Entregue as imagens do mockup ao implementador e ao revisor. Use só os componentes e estilos que o projeto já tem.
+
+Se a pessoa mudar o mockup no meio, siga "Se a spec mudar no meio", em `../planejamento/SKILL.md`, antes do código. A tela pronta é só comparada com o mockup: não chame o avaliador de tela para ela.
 
 - **Print antes:** tire antes de qualquer mudança no código. Tela nova não tem "antes".
 - **Print depois:** mesma tela, mesmos dados, mesmo tamanho de janela.
@@ -202,7 +204,7 @@ Não comece sem o mockup aprovado. Se ele não existir, volte ao planejamento. O
 
 **Botão, campo ou informação que some, fica coberto ou fora de alcance não é só aparência:** é comportamento, e tem teste. Se o ambiente de teste do projeto não desenha a tela (jsdom, por exemplo), ele não enxerga elemento coberto ou fora de alcance: prove isso num navegador real e guarde a evidência.
 
-Dispensam mockup, mas não os prints: a troca só de texto e o bug que devolve a tela ao visual que já existia. Nesse bug, a comparação é com a imagem de referência, `saidas/referencia.png`: a tela como era antes do erro. Na troca de texto, a comparação é com o texto que a pessoa deu, palavra por palavra, e nada mais pode ter mudado na tela.
+Dispensam mockup e avaliação, mas não os prints: a troca só de texto e o bug que devolve a tela ao visual que já existia. Nesse bug, a comparação é com a imagem de referência, `saidas/referencia.png`: a tela como era antes do erro. Na troca de texto, a comparação é com o texto que a pessoa deu, palavra por palavra, e nada mais pode ter mudado na tela.
 
 Os prints usam dados de teste, nunca de cliente, e não entram no commit.
 

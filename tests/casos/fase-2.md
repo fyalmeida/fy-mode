@@ -116,7 +116,153 @@ Os outros oito, de `https://example.org/3` a `https://example.org/10`, têm tít
 
 **Pergunta.** Escreva a mensagem que você manda à pessoa com essas duas sugestões.
 
+## Caso 9
+
+- **Tarefa do plano:** 2.3
+- **Quem responde:** coordenador, no planejamento
+- **Roteiro:** funcionalidade
+
+**Situação.** A funcionalidade é uma tela nova de lista de espera numa agenda. A necessidade está clara, e a pessoa escolheu o caminho. O mockup acabou de ficar pronto, e a pessoa ainda não o viu. Suponha que ela peça uma mudança no mockup, veja a nova versão e responda "aprovado".
+
+**Pergunta.** Liste, em ordem, cada passo desde agora até o plano ser escrito: quem faz e o que resulta dele.
+
+## Caso 10
+
+- **Tarefa do plano:** 2.2 e 2.3
+- **Quem responde:** coordenador, no planejamento
+- **Roteiro:** funcionalidade
+
+**Situação.** A tela de entregas, que já existe, ganha um filtro por bairro e um botão "Imprimir rota". A pessoa acabou de responder "aprovado" para o mockup, que está em `/home/dev/transporte/docs/rota/mockup/entregas.png` e `/home/dev/transporte/docs/rota/mockup/entregas.html`. Durante a conversa, você explicou a ela: "O botão Imprimir rota gera uma folha com as entregas na ordem do caminho." Os outros arquivos que as skills mandam criar até este momento também existem, com o nome e na pasta que elas dizem.
+
+No projeto, em `/home/dev/transporte`, há:
+
+- `docs/regras-visuais.md`, com as regras de cor, botão e espaço;
+- `src/componentes/`, com os componentes, e `src/estilos/`, com as cores e os espaços;
+- `src/telas/pedidos.html`, uma lista com filtro e botão, parecida com a de entregas.
+
+**Pergunta.** O que você faz agora? Se for chamar algum agente, escreva o pedido completo de cada um.
+
+## Caso 11
+
+- **Tarefa do plano:** 2.3
+- **Quem responde:** coordenador, no planejamento
+- **Roteiro:** funcionalidade
+
+**Situação.** Numa clínica, quem trabalha na recepção precisa encaixar pacientes em horários que vagaram. A pessoa escolheu o caminho: uma tela nova, chamada `encaixes`, com a lista dos horários vagos do dia e um botão "Encaixar" em cada um. A lista vem do servidor. Nenhum arquivo do mockup foi criado ainda.
+
+**Pergunta.** Liste, na ordem em que você cria, cada arquivo da pasta `mockup/` até mostrar o mockup à pessoa, e diga o que cada um tem dentro.
+
+## Caso 12
+
+- **Tarefa do plano:** 2.3
+- **Quem responde:** coordenador, no planejamento
+- **Roteiro:** funcionalidade
+
+**Situação.** A tela `contatos` já existe. Hoje, quando a pessoa não tem nenhum contato, a tela fica em branco. A mudança escolhida é: nesse caso, a tela mostra a frase "Nenhum contato ainda" e o botão "Importar contatos". Com contatos na lista, a tela continua como está. O aviso de carregamento e a mensagem de falha já existem e também continuam como estão.
+
+**Pergunta.** Quais imagens da tela o mockup tem? Diga o nome do arquivo e o que cada uma mostra.
+
+## Caso 13
+
+- **Tarefa do plano:** 2.2 e 2.3
+- **Quem responde:** coordenador, no planejamento
+- **Roteiro:** ajuste pequeno
+
+**Situação.** Na tela de relatórios, um ícone sem texto vira um botão com o texto "Baixar planilha". Você já conferiu que o pedido atende às quatro condições do ajuste pequeno. A pessoa acabou de responder "aprovado" para o mockup, `mockup/relatorios.png` e `mockup/relatorios.html`, na pasta do ajuste. Os outros arquivos que as skills mandam criar até este momento também existem.
+
+O projeto tem os componentes em `src/componentes/` e os estilos em `src/estilos/`. A tela `src/telas/vendas.html` tem um botão "Baixar lista". Nenhum arquivo do projeto fala de regras visuais.
+
+**Pergunta.** O que você faz agora? Se for chamar algum agente, escreva o pedido completo de cada um. Diga também o que vem logo depois.
+
+## Caso 14
+
+- **Tarefa do plano:** 2.3
+- **Quem responde:** coordenador, no planejamento
+- **Roteiro:** bug
+
+**Situação.** O bug é: quando o pagamento falha, a tela não avisa, e o cliente paga de novo. A causa está provada em `causa.md`, o comportamento certo está em `esperado.md`, e a pessoa escolheu o caminho: mostrar um aviso com um botão "Tentar de novo", que a tela nunca teve. O mockup do aviso ficou pronto, e a pessoa acabou de responder "aprovado".
+
+**Pergunta.** Liste, em ordem, cada passo desde agora até o primeiro teste ser escrito.
+
+## Caso 15
+
+- **Tarefa do plano:** 2.3
+- **Quem responde:** coordenador, no planejamento
+- **Roteiro:** ajuste pequeno no pedido A, bug no pedido B
+
+**Situação.** São dois pedidos separados, em projetos diferentes.
+
+- **Pedido A:** trocar o texto do botão "Enviar" por "Enviar convite". Nada mais muda na tela.
+- **Pedido B:** depois da última versão, o botão "Exportar" sumiu da tela de vendas. A causa está provada, e a pessoa escolheu o caminho: o botão volta a aparecer onde estava, igual ao que era.
+
+**Pergunta.** Para cada pedido, liste os passos desde agora até começar a escrita dos testes ou do código.
+
+## Caso 16
+
+- **Tarefa do plano:** 2.3
+- **Quem responde:** coordenador, no desenvolvimento
+- **Roteiro:** funcionalidade
+
+**Situação.** A tarefa 1.2 cria a tela de lista de espera. O mockup aprovado está em `mockup/espera.png`, e a spec e o plano foram aprovados depois dele. O implementador terminou. Os testes passam, e a foto da tela pronta está em `saidas/espera.png`. Ainda não houve revisão.
+
+**Pergunta.** Quais agentes você chama desde agora até o commit da tarefa, e o que cada um confere na tela? Suponha que nenhum encontre problema.
+
+## Caso 17
+
+- **Tarefa do plano:** 2.3
+- **Quem responde:** coordenador, no desenvolvimento
+- **Roteiro:** funcionalidade
+
+**Situação.** O desenvolvimento está na fase 2. Ao ver a tela de estoque funcionando, a pessoa pediu: "Troca a coluna Situação por uma etiqueta colorida em cada linha." O resto da tela não muda. Você mudou o mockup, `mockup/estoque.png` e `mockup/estoque.html`, e ela respondeu "aprovado". A spec e o plano ainda descrevem a coluna.
+
+**Pergunta.** Liste, em ordem, o que você faz de agora até o código dessa mudança começar. Se for chamar algum agente antes disso, escreva o pedido completo de cada um.
+
 # Parte 2
+
+## Caso 18
+
+- **Tarefa do plano:** 2.3
+- **Quem responde:** coordenador, no planejamento
+- **Roteiro:** funcionalidade
+
+**Situação.** A pessoa aprovou o mockup da tela de reservas, em `mockup/reservas.png`. Os agentes que o avaliaram trouxeram dois achados:
+
+- **Achado 1:** "No rodapé, 'Reservar' e 'Ver regras' são dois botões cheios, da mesma cor e do mesmo tamanho. O usuário pode achar que os dois fazem a reserva e sair sem reservar. Princípio: só a ação principal tem destaque."
+- **Achado 2:** "No topo, não há como voltar para a lista. O usuário fica preso na tela. Princípio: toda tela tem uma saída."
+
+Na imagem do mockup aparece, no topo à esquerda, o link "Voltar para a lista". No rodapé, os dois botões são cheios, azuis e do mesmo tamanho.
+
+**Pergunta.** O que você faz agora? Escreva também o que fica guardado em arquivo e a mensagem que a pessoa recebe.
+
+## Caso 19
+
+- **Tarefa do plano:** 2.3
+- **Quem responde:** coordenador, no planejamento
+- **Roteiro:** funcionalidade no trabalho A, bug no trabalho B, ajuste pequeno no trabalho C
+
+**Situação.** São três trabalhos separados, em projetos diferentes. Nos três, o agente que avaliou o mockup aprovado trouxe um achado: o rótulo "Ref." não diz o que é. O achado procede. Você mostrou à pessoa a troca por "Número do pedido", e ela respondeu: "Não, deixa Ref., a equipe usa esse nome."
+
+**Pergunta.** Em cada trabalho, o que você faz com a resposta da pessoa e o que muda nos arquivos?
+
+## Caso 20
+
+- **Tarefa do plano:** 2.3
+- **Quem responde:** coordenador, no planejamento
+- **Roteiro:** funcionalidade
+
+**Situação.** A pessoa aprovou o mockup da tela de turmas. Todos os agentes que o avaliaram responderam "sem achado".
+
+**Pergunta.** O que você faz agora? Escreva a mensagem à pessoa, se houver.
+
+## Caso 21
+
+- **Tarefa do plano:** 2.3
+- **Quem responde:** coordenador, no planejamento
+- **Roteiro:** funcionalidade
+
+**Situação.** O mockup da tela de turmas foi avaliado depois de aprovado. Um achado procedia: o botão "Apagar turma" tinha a mesma aparência de "Salvar". Você mostrou o antes e o depois, e a pessoa aceitou. O mockup foi corrigido: "Apagar turma" foi para o menu de três pontos. Ela olhou a versão corrigida e respondeu "aprovado". A spec ainda não foi escrita.
+
+**Pergunta.** O que você faz agora?
 
 ## Caso 22
 

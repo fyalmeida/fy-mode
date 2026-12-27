@@ -7,7 +7,7 @@ Todo pedido a um agente tem estas partes, nesta ordem, e mais nada:
 1. **Papel.** Uma linha: qual papel e qual tarefa (id do plano).
 2. **Spec e plano.** Os caminhos dos arquivos e o id da tarefa. O agente lê de lá. Em bug, os caminhos de `esperado.md` e `plano.md`. Em ajuste pequeno, o caminho de `pedido.md`.
 3. **Mapa.** O caminho do arquivo do mapa e quais seções o papel pode ler. Para o mapeador, onde escrever o mapa e o caminho absoluto deste arquivo, que tem o "Formato do mapa".
-4. **Arquivos do papel.** Para o mapeador, o caminho absoluto de todos os arquivos de regras que valem para o projeto, inclusive os que ficam fora do git. Arquivo fora do git não aparece num worktree: use o caminho de onde ele existe de verdade. Para o implementador e o revisor, os caminhos dos testes da tarefa, a imagem do mockup se a mudança for visual e, em bug, o caminho de `causa.md`. Para o revisor de mudança visual, também o print do "depois". Para o analista de premissa, em bug, também `causa.md`. Para o implementador de uma correção, também o arquivo com a saída dos testes vermelhos, o `achados.md`, o `conformidade.md` ou o `saidas/visual-<n>.md` que originou a correção; em erro de lint ou de tipos, as saídas de antes e de depois. Para o autor de testes chamado por um achado em bug ou ajuste pequeno, o `achados.md`. Para o revisor e o auditor, a referência do que mudou: as mudanças ainda não commitadas em relação ao commit base, ou o commit.
+4. **Arquivos do papel.** Para o mapeador, o caminho absoluto de todos os arquivos de regras que valem para o projeto, inclusive os que ficam fora do git. Arquivo fora do git não aparece num worktree: use o caminho de onde ele existe de verdade. Para o implementador e o revisor, os caminhos dos testes da tarefa, as imagens do mockup se a mudança for visual e, em bug, o caminho de `causa.md`. Para o revisor de mudança visual, também o print do "depois". Para o analista de premissa, em bug, também `causa.md`. Para o implementador de uma correção, também o arquivo com a saída dos testes vermelhos, o `achados.md`, o `conformidade.md` ou o `saidas/visual-<n>.md` que originou a correção; em erro de lint ou de tipos, as saídas de antes e de depois. Para o autor de testes chamado por um achado em bug ou ajuste pequeno, o `achados.md`. Para o revisor e o auditor, a referência do que mudou: as mudanças ainda não commitadas em relação ao commit base, ou o commit.
 5. **Critério de pronto.** O que precisa ser verdade para o trabalho estar feito, em termos que o agente consegue conferir.
 6. **Formato da resposta.** Copiado da seção do papel, abaixo.
 
@@ -54,7 +54,7 @@ A resposta das revisões anteriores não vai, nem o `causa.md`.
 
 Vai para o papel `avaliador-de-tela`, com o mockup já aprovado pela pessoa. Ele tem esforço médio e só as ferramentas Read, Grep e Glob.
 
-**Quantos.** Quatro agentes novos, em paralelo, um por lente: "Hierarquia", "Clareza", "Uso" e "Padrão do sistema". Um agente só, com as quatro lentes e a de padrão do sistema por último, em dois casos: o pedido da pessoa atende às quatro condições do ajuste pequeno, ou só uma parte de um mockup já avaliado mudou.
+**Quantos.** Quatro agentes novos, em paralelo, um por lente: "Hierarquia", "Clareza", "Uso" e "Padrão do sistema". Um agente só, com as quatro lentes e a de padrão do sistema por último, em dois casos: o pedido da pessoa atende às quatro condições do ajuste pequeno, ou a pessoa mudou, no meio do desenvolvimento, uma parte de um mockup já avaliado.
 
 1. **Papel.** Avaliador de tela, a lente dele e o nome da tela. Se só uma parte mudou, diga qual e que a avaliação se limita a ela, sem dizer por que mudou.
 2. **Spec e plano.** Não vão.
@@ -87,11 +87,20 @@ Tudo o que um agente precisa ler está em arquivo. Em funcionalidade, na pasta d
 | `saidas/visual-<n>.md` | Diferença entre a tela e o mockup: o print, o mockup e o que está diferente |
 | `testes-manuais.md` | Os testes manuais da fase, aprovados pela pessoa, com o resultado e a evidência de cada um |
 
-O mockup aprovado fica em `mockup/`, como imagem, com o arquivo do mockup ao lado, de mesmo nome. Na mesma pasta fica o `contexto.md`, que você escreve antes do mockup, com duas linhas e mais nada: quem usa a tela e o que essa pessoa quer fazer. Os prints ficam em `saidas/` e não entram no commit.
+O mockup aprovado fica em `mockup/`, na pasta da tarefa, em qualquer roteiro. Quem escreve tudo ali é você, no planejamento:
 
-Em bug, a pasta é `bugs/<id>/`, na pasta de documentação do projeto, com `esperado.md`, `causa.md`, `plano.md`, `mapa.md`, `achados.md`, `conformidade.md` e `saidas/`. O id do bug é o do chamado, ou um nome curto se não houver chamado.
+| Arquivo | Conteúdo |
+|---|---|
+| `contexto.md` | Escrito antes do mockup, com duas linhas e mais nada: quem usa a tela e o que essa pessoa quer fazer |
+| `<tela>.png` | A imagem, com o arquivo do mockup ao lado, de mesmo nome |
+| `<tela>-vazia.png`, `<tela>-carregando.png` e `<tela>-erro.png` | Os estados: os três em tela nova; em tela que já existe, só os que mudam |
+| `avaliacao.md` | Cada achado do avaliador de tela, se procede e o motivo do descarte; ou que não houve achado. Nenhum avaliador o recebe |
 
-Em ajuste pequeno, `pedido.md`, `mapa.md`, `achados.md`, `conformidade.md` e `saidas/` ficam numa pasta temporária fora do repositório.
+Os prints ficam em `saidas/` e não entram no commit.
+
+Em bug, a pasta é `bugs/<id>/`, na pasta de documentação do projeto, com `esperado.md`, `causa.md`, `plano.md`, `mapa.md`, `achados.md`, `conformidade.md`, `saidas/` e, se a mudança tiver mockup, `mockup/`. O id do bug é o do chamado, ou um nome curto se não houver chamado.
+
+Em ajuste pequeno, `pedido.md`, `mapa.md`, `achados.md`, `conformidade.md`, `saidas/` e, se a mudança tiver mockup, `mockup/` ficam numa pasta temporária fora do repositório.
 
 ## Lint e tipos
 
