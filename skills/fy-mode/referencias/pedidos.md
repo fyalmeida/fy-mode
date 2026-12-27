@@ -1,5 +1,21 @@
 # Pedidos e mapa
 
+- [As seis partes de todo pedido](#as-seis-partes-de-todo-pedido)
+- [O que cada papel recebe](#o-que-cada-papel-recebe)
+- [Pedido da conferência](#pedido-da-conferência)
+- [Pedido do avaliador de tela](#pedido-do-avaliador-de-tela)
+- [Onde ficam os arquivos](#onde-ficam-os-arquivos)
+- [Lint e tipos](#lint-e-tipos)
+- [Testes afetados](#testes-afetados)
+- [Teste de acesso](#teste-de-acesso)
+- [Trocas no código](#trocas-no-código)
+- [Opinião](#opinião)
+- [Formato do teste manual](#formato-do-teste-manual)
+- [Teste manual pendente](#teste-manual-pendente)
+- [PRs ligadas](#prs-ligadas)
+- [Formato do mapa](#formato-do-mapa)
+- [Formato da resposta por papel](#formato-da-resposta-por-papel)
+
 ## As seis partes de todo pedido
 
 Todo pedido a um agente tem estas partes, nesta ordem, e mais nada:
