@@ -23,7 +23,7 @@ import subprocess
 import sys
 import tempfile
 
-SO_LEITURA = {"revisor", "auditor", "especialista-de-testes", "analista-de-premissa"}
+SO_LEITURA = {"revisor", "auditor", "especialista-de-testes", "analista-de-premissa", "avaliador-de-tela"}
 PAPEIS = SO_LEITURA | {"mapeador", "autor-de-testes", "implementador"}
 
 PASTAS_DE_TESTE = {
@@ -48,7 +48,7 @@ CONFIGURACAO = ".fy-mode.json"
 
 DOCUMENTOS = {
     "spec.md", "plan.md", "plano.md", "esperado.md", "causa.md", "pedido.md", "conformidade.md",
-    "catalogo-testes.md", "testes-manuais.md", "opinioes.md", "achados.md",
+    "catalogo-testes.md", "testes-manuais.md", "opinioes.md", "achados.md", "trocas.md",
 }
 PASTAS_DE_PLANEJAMENTO = {"specs", "plans", "planos", "mockup", "mockups"}
 PASTAS_DE_DOCUMENTO = {"docs", "doc", "documentacao", "specs", "mockup", "mockups"}

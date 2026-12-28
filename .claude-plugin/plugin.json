@@ -1,7 +1,7 @@
 {
   "name": "fy-mode",
   "description": "Desenvolvimento com agentes em papéis separados: quem escreve o teste não vê o código, quem implementa não muda o teste, um terceiro revisa. Inclui a skill de planejamento.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "keywords": [
     "skills",
     "subagentes",
